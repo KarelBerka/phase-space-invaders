@@ -1,0 +1,2489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phase Space Invaders — CPK Molecular Dynamics Game</title>
+  <meta name="description" content="Interactive CPK molecular dynamics & enhanced sampling arcade game: explore vibrational, conformational, and reactive phase spaces with Velocity Verlet, Langevin thermostat, Monte Carlo, Steered MD, REMD, Metadynamics, and Multiple Walkers." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --secondary: #1c2538;
+      --border: #253047;
+      --fg: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-fg: #082f49;
+      --link: #38bdf8;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #f87171;
+      --code: #cbd5e1;
+      --canvas-bg: #0d1117;
+    }
+    html.light {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --secondary: #e2e8f0;
+      --border: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-fg: #ffffff;
+      --link: #2563eb;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --code: #1e293b;
+      --canvas-bg: #f8fafc;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.4;
+    }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1040px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .gap-sm { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    h1 { margin: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+    h2 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    p { margin: 0; }
+    .muted { color: var(--muted); }
+    .text-xs { font-size: 12px; }
+    .text-sm { font-size: 13px; }
+    .text-base { font-size: 15px; }
+    .font-semibold { font-weight: 600; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .dot-o { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #e03131; flex-shrink: 0; }
+
+    button {
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--fg);
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: background 0.12s, opacity 0.12s, border-color 0.12s;
+    }
+    button:hover:not(:disabled) { background: var(--secondary); }
+    button:disabled, input:disabled { opacity: 0.42; cursor: not-allowed; }
+    button.btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: transparent;
+    }
+    button.btn-primary:hover:not(:disabled) { opacity: 0.9; background: var(--primary); }
+
+    .lang-group { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .lang-btn {
+      border: none;
+      border-radius: 0;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .lang-btn.active { background: var(--primary); color: var(--primary-fg); }
+
+    .tabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-top: 10px; }
+    .lvl-btn { flex-shrink: 0; white-space: nowrap; }
+    .lvl-btn.active { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
+
+    .unlock-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 14px; font-size: 12px;
+    }
+    .unlock-badge {
+      background: var(--primary); color: var(--primary-fg);
+      font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 6px; flex-shrink: 0;
+    }
+
+    .hud-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+    .hud-card { padding: 8px 12px; }
+    .stab-track { width: 100%; height: 8px; border-radius: 999px; background: var(--secondary); overflow: hidden; margin-top: 6px; }
+    .stab-fill { height: 100%; border-radius: 999px; transition: width 0.1s; }
+
+    .vis-top { display: grid; grid-template-columns: 3fr 1fr; gap: 8px; }
+    .canvas-box { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; position: relative; background: var(--canvas-bg); }
+    canvas { display: block; width: 100%; touch-action: none; }
+
+    .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .arsenal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
+    .arsenal-grid button { padding: 8px 8px; text-align: center; }
+
+    .divider-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
+    }
+
+    .slider-block { margin-top: 8px; }
+    .slider-block input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px; cursor: pointer; }
+
+    .cpk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 3px; }
+
+    .overlay {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+      background: rgba(11, 15, 23, 0.78);
+      backdrop-filter: blur(5px);
+      z-index: 10;
+    }
+    html.light .overlay { background: rgba(241, 245, 249, 0.82); }
+    .overlay.hidden { display: none; }
+    .ov-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; max-width: 440px; width: 100%; text-align: center;
+      display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.35);
+    }
+    .ov-badge {
+      display: inline-block; align-self: center;
+      font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+    .ov-badge.ok   { color: var(--success); border-color: var(--success); }
+    .ov-badge.warn { color: var(--warning); border-color: var(--warning); }
+    .ov-badge.err  { color: var(--error);   border-color: var(--error); }
+    .ov-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .ov-stat { border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 12px; }
+    .ov-term {
+      text-align: left; font-size: 11.5px; line-height: 1.45;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 8px;
+      padding: 10px; color: var(--code);
+    }
+    .ov-term-head { font-weight: 700; margin-bottom: 4px; }
+    .ov-term-quote { color: var(--muted); font-style: italic; }
+
+    footer {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      font-size: 12px; color: var(--muted);
+    }
+    footer a { color: var(--link); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 720px) {
+      .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hud-card.stab-card { grid-column: span 2; }
+      .vis-top { grid-template-columns: 1fr; }
+      .controls-grid { grid-template-columns: 1fr; }
+      .arsenal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header & Process Selector -->
+    <header class="card">
+      <div class="row">
+        <div style="min-width:0">
+          <div class="gap-sm">
+            <span class="dot-o"></span>
+            <h1>Phase Space Invaders</h1>
+            <span id="hdr-pill" class="pill">CPK Molecular MD</span>
+          </div>
+          <p id="hdr-sub" class="text-xs muted" style="margin-top:3px"></p>
+        </div>
+        <div class="gap-sm">
+          <!-- Language Switcher -->
+          <div class="lang-group" role="group" aria-label="Language">
+            <button data-lang="cs" class="lang-btn">CS</button>
+            <button data-lang="en" class="lang-btn">EN</button>
+            <button data-lang="de" class="lang-btn">DE</button>
+            <button data-lang="fr" class="lang-btn">FR</button>
+          </div>
+          <button id="btn-share" title="Copy direct link in this language"></button>
+          <button id="btn-theme" title="Toggle Light/Dark theme">☀/☾</button>
+          <button id="btn-sandbox"></button>
+          <button id="btn-reset"></button>
+        </div>
+      </div>
+
+      <!-- 7 Process Tabs -->
+      <div class="tabs">
+        <button data-level="0" class="lvl-btn"></button>
+        <button data-level="1" class="lvl-btn"></button>
+        <button data-level="2" class="lvl-btn"></button>
+        <button data-level="3" class="lvl-btn"></button>
+        <button data-level="4" class="lvl-btn"></button>
+        <button data-level="5" class="lvl-btn"></button>
+        <button data-level="6" class="lvl-btn"></button>
+      </div>
+    </header>
+
+    <!-- Unlock Banner -->
+    <div class="card unlock-bar">
+      <div class="gap-sm" style="min-width:0; flex:1">
+        <span id="unlock-badge" class="unlock-badge">NEW METHOD</span>
+        <span id="unlock-text" class="truncate"></span>
+      </div>
+      <span id="unlock-hint" class="font-mono muted hide-sm" style="flex-shrink:0"></span>
+    </div>
+
+    <!-- HUD Telemetry Strip -->
+    <div class="hud-grid">
+      <div class="card hud-card">
+        <div id="lbl-hud-sampled" class="text-xs muted"></div>
+        <div id="hud-sampled" class="text-base font-semibold font-mono tabular">0 / 0</div>
+      </div>
+      <div class="card hud-card">
+        <div id="lbl-hud-steps" class="text-xs muted"></div>
+        <div id="hud-steps" class="text-base font-semibold font-mono tabular">2000</div>
+      </div>
+      <div class="card hud-card">
+        <div id="lbl-hud-temp" class="text-xs muted"></div>
+        <div id="hud-temp" class="text-base font-semibold font-mono tabular">240 K</div>
+      </div>
+      <div class="card hud-card">
+        <div id="lbl-hud-state" class="text-xs muted"></div>
+        <div id="hud-state" class="text-sm font-semibold truncate">—</div>
+      </div>
+      <div class="card hud-card stab-card">
+        <div class="row text-xs muted">
+          <span id="lbl-hud-stab"></span>
+          <span id="hud-stab-pct" class="font-mono tabular">100%</span>
+        </div>
+        <div class="stab-track">
+          <div id="hud-stab-bar" class="stab-fill" style="width:100%; background:var(--success)"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Visualization Card -->
+    <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+      <div class="row text-xs muted">
+        <span id="pot-title" class="truncate"></span>
+        <span id="toast-msg" class="font-mono font-semibold" style="color:var(--primary); flex-shrink:0"></span>
+      </div>
+      <div class="vis-top">
+        <div class="canvas-box">
+          <canvas id="pot-canvas" style="height:116px"></canvas>
+        </div>
+        <div class="canvas-box">
+          <canvas id="mol-preview" style="height:116px"></canvas>
+        </div>
+      </div>
+
+      <div class="row text-xs muted" style="padding-top:2px">
+        <span id="phase-hint"></span>
+        <span class="font-mono hide-sm">W/S: ±Δp · P: Pause</span>
+      </div>
+      <div class="canvas-box">
+        <canvas id="phase-canvas" style="height:390px"></canvas>
+        <!-- Win / Lose / Explosion Overlay -->
+        <div id="overlay" class="overlay hidden">
+          <div class="ov-card">
+            <div id="ov-badge" class="ov-badge font-mono"></div>
+            <h2 id="ov-title"></h2>
+            <p id="ov-desc" class="text-xs muted"></p>
+            <div class="ov-stats">
+              <div class="ov-stat">
+                <div id="lbl-ov-cov" class="muted"></div>
+                <div id="ov-cov" class="font-mono font-semibold text-sm">100%</div>
+              </div>
+              <div class="ov-stat">
+                <div id="lbl-ov-steps" class="muted"></div>
+                <div id="ov-steps" class="font-mono font-semibold text-sm">0</div>
+              </div>
+            </div>
+            <div class="ov-term font-mono">
+              <div id="ov-term-head" class="ov-term-head"></div>
+              <div id="ov-term-quote" class="ov-term-quote"></div>
+            </div>
+            <div class="gap-sm" style="justify-content:center; padding-top:4px">
+              <button id="ov-retry"></button>
+              <button id="ov-next" class="btn-primary"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Enhanced Sampling & MD Controls -->
+    <div class="controls-grid">
+      <!-- Action Arsenal -->
+      <div class="card">
+        <div class="row">
+          <span id="lbl-arsenal" class="text-xs font-semibold muted" style="text-transform:uppercase; letter-spacing:0.05em"></span>
+          <span id="steered-badge" class="text-xs font-mono muted"></span>
+        </div>
+        <div class="arsenal-grid">
+          <button id="btn-hill" class="btn-primary"></button>
+          <button id="btn-mc"></button>
+          <button id="btn-remd"></button>
+          <button id="btn-walkers"></button>
+          <button id="btn-auto-meta"></button>
+          <button id="btn-clear-bias"></button>
+        </div>
+        <div class="divider-row">
+          <span id="lbl-kick"></span>
+          <div class="gap-sm">
+            <button id="btn-kick-up" class="font-mono">+Δp [W]</button>
+            <button id="btn-kick-dn" class="font-mono">-Δp [S]</button>
+            <button id="btn-pause" class="font-mono"></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Simulation Parameters -->
+      <div class="card">
+        <div id="lbl-integrator" class="text-xs font-semibold muted" style="text-transform:uppercase; letter-spacing:0.05em"></div>
+
+        <div class="slider-block">
+          <div class="row text-xs">
+            <label for="sl-temp" id="lbl-temp" class="muted"></label>
+            <span id="val-temp" class="font-mono tabular">240 K</span>
+          </div>
+          <input id="sl-temp" type="range" min="10" max="900" step="10" value="240" />
+        </div>
+
+        <div class="slider-block">
+          <div class="row text-xs">
+            <label for="sl-dt" id="lbl-dt" class="muted"></label>
+            <span id="val-dt" class="font-mono tabular">1.8 fs</span>
+          </div>
+          <input id="sl-dt" type="range" min="0.5" max="4.8" step="0.1" value="1.8" />
+        </div>
+
+        <div class="divider-row">
+          <div class="gap-sm" style="gap:10px">
+            <span class="font-semibold" style="color:var(--fg)">CPK:</span>
+            <span><span class="cpk-dot" style="background:#3d444d;border:1px solid #6b7280"></span>C</span>
+            <span><span class="cpk-dot" style="background:#f1f5f9;border:1px solid #94a3b8"></span>H</span>
+            <span><span class="cpk-dot" style="background:#e03131"></span>O</span>
+            <span><span class="cpk-dot" style="background:#2f6fe4"></span>N</span>
+            <span><span class="cpk-dot" style="background:#20c997"></span>F</span>
+            <span><span class="cpk-dot" style="background:#2f9e44"></span>Cl</span>
+            <span><span class="cpk-dot" style="background:#f76707"></span>Clash</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Acknowledgements Footer -->
+    <footer class="card">
+      <span id="footer-google"></span>
+      <span id="footer-podcast"></span>
+    </footer>
+  </div>
+
+<script>
+(() => {
+  // =========================================================================
+  // INTERNATIONALIZATION (CS / EN / DE / FR) + DIRECT LANGUAGE LINK SHARING
+  // =========================================================================
+  const SUPPORTED_LANGS = ['cs', 'en', 'de', 'fr'];
+  const CANONICAL_BASE = 'https://karelberka.github.io/phase-space-invaders/';
+
+  const I18N = {
+    cs: {
+      pageTitle: 'Phase Space Invaders — Molekulární CPK simulátor',
+      pill: 'CPK Molekulární MD',
+      subtitle: 'Postupně odemykej metody molekulární dynamiky — ale pozor: moc velký krok Δt nebo extrémní síla simulaci odpálí!',
+      shareBtn: '🔗 Odkaz',
+      shareCopied: (u) => `Odkaz zkopírován (${u})`,
+      modeCampaign: 'Režim: Kampaň',
+      modeSandbox: 'Režim: Sandbox',
+      reset: 'Reset',
+      newMethod: 'NOVÁ METODA',
+      hudSampled: 'Navštívené stavy',
+      hudSteps: 'CPU rozpočet',
+      hudTemp: 'Teplota',
+      hudState: 'Aktuální stav',
+      hudStab: 'Stabilita',
+      arsenal: 'Enhanced Sampling Arzenál',
+      integrator: 'MD Integrátor & Termostat',
+      kick: 'Impuls hybnosti:',
+      pause: 'Pauza [P]',
+      resume: 'Pokračovat [P]',
+      clearBias: 'Smazat bias',
+      dtLabel: 'Časový krok (Δt) — riziko exploze nad 3.0 fs!',
+      tempUnlocked: 'Langevinův termostat (T)',
+      tempLocked: '🔒 Termostat (2. děj)',
+      mcUnlocked: 'MC skok [M]',
+      mcLocked: '🔒 MC (3. děj)',
+      steeredUnlocked: 'Steered MD: Tažení myší',
+      steeredLocked: '🔒 Steered MD (4. děj)',
+      remdOn: 'REMD Swap [R]',
+      remdOff: 'Zapnout REMD [R]',
+      remdLocked: '🔒 REMD (4. děj)',
+      walkersUnlocked: (n) => `Walkeři: ${n}/3 [V]`,
+      walkersLocked: '🔒 Walkeři (6. děj)',
+      metaUnlocked: '+ Metadynamics [Space]',
+      metaLocked: '🔒 Meta (5. děj)',
+      autoMetaOn: 'Auto-Meta: ZAP',
+      autoMetaOff: 'Auto-Meta: VYP',
+      autoMetaLocked: '🔒 Auto-Meta (6. děj)',
+      phaseSpace: 'Fázový prostor (q, p)',
+      hintMeta: 'Klik: Metadynamics',
+      hintSteered: 'Tažení: Steered MD',
+      hintRemd: 'R: REMD',
+      hintWalkers: 'V: +Walker',
+      hintBasic: 'Ovládej Δt a impulsy ±Δp (W/S)',
+      potLegend: 'V(q) [čárkovaně] · V(q)+Bias [plně]',
+      axisQ: 'q (reakční souřadnice) →',
+      ovCov: 'Pokrytí stavů',
+      ovSteps: 'Ušetřené CPU kroky',
+      ovRetry: 'Hrát znovu',
+      ovNext: (n) => `Další: ${n} →`,
+      ovRestart: 'Hrát od začátku',
+      winBadge: 'ERGODICITA SPLNĚNA',
+      winTitle: 'Všechny stavy navštíveny!',
+      winDescNext: (name, unlock) => `Děj „${name}“ dokončen! V dalším ději se odemyká: ${unlock}.`,
+      winDescFinal: 'Gratulace! Zvládl jsi všechny vibrační, konformační i reaktivní děje včetně Diels–Alderovy cykloadice.',
+      timeoutBadge: 'CPU LIMIT',
+      timeoutTitle: 'CPU rozpočet vyčerpán',
+      timeoutDesc: (s, tot) => `Trajektorie uvízla v kinetické pasti (${s}/${tot} stavů). Zkus mírně zvýšit Δt (pozor na explozi!) nebo použij odemčené metody.`,
+      crashTitle: 'Simulace vybuchla!',
+      crashDt: (dt) => `Časový krok Δt = ${dt} fs překročil limit stability nejrychlejší vibrace. Verletův integrátor explodoval!`,
+      crashDrift: (dt) => `Dlouhodobý drift energie při Δt = ${dt} fs způsobil numerickou divergenci simulace.`,
+      crashSteered: 'Příliš silné a rychlé tahání harmonickou pružinou při vysokém Δt roztrhlo integrátor!',
+      crashThermal: (t, dt) => `Extrémní teplota (${t} K) v kombinaci s velkým krokem Δt = ${dt} fs způsobila kolaps termostatu.`,
+      crashShake: (maxDt) => `Rychlost částice překročila numerický limit (|p| → ∞). Sniž časový krok Δt pod ${maxDt} fs!`,
+      crashClash: 'Překryv atomů vyvolal nekonečnou Lennard-Jonesovu repulzi a simulace vybuchla!',
+      toastLoaded: (n) => `Spuštěno: ${n}`,
+      toastSampled: (s) => `Navštíven stav: ${s}`,
+      toastHill: (q) => `Metadynamics kopec na q = ${q}`,
+      toastHillWarn: 'POZOR: Extrémní Metadynamics bias — riziko exploze!',
+      toastMcAcc: (p) => `MC skok PŘIJAT (P=${p}%)`,
+      toastMcRej: (dE, p) => `MC skok ZAMÍTNUT (ΔE=${dE}, P=${p}%)`,
+      toastRemdStart: 'REMD: Horká replika (780 K) spuštěna! Dalším [R] provedeš swap.',
+      toastRemdAcc: (p) => `REMD SWAP PŘIJAT! (P=${p}%)`,
+      toastRemdRej: (p) => `REMD swap zamítnut (P=${p}%, počkej až horká spadne do jámy)`,
+      toastWalkersAdd: (n) => `Multi-Walker: aktivní ${n}/3 lodičky (sdílí bias!)`,
+      toastWalkersReset: 'Multi-Walker: zpět na 1 lodičku (nižší spotřeba CPU)',
+      toastBiasCleared: 'Metadynamics bias smazán',
+      toastAutoMeta: (on) => `Auto-Metadynamics ${on ? 'zapnuto' : 'vypnuto'}`,
+      toastClash: 'Sterický střet! -32% stability',
+      toastSandbox: (on) => on ? 'Sandbox: všechny MD metody odemčeny' : 'Kampaň: metody se odemykají postupně',
+      toastMetaLocked: 'Metadynamics se odemkne v 5. ději (Sₙ2) — nebo zapni Sandbox',
+      footerGoogle: 'Poděkování <strong style="color:var(--fg)">Googlu</strong> za podporu a nástroje pro vývoj.',
+      footerPodcast: 'Inspirováno podcastem <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a>.',
+      tabs: ['1. Ohyb H₂O', '2. Inverze NH₃', '3. Rotace butanu', '4. Přenos H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Karbokationt', '7. Diels–Alder'],
+      levels: [
+        { name: 'Ohyb molekuly vody (H₂O)', subtitle: 'Vibrace · q = úhel H–O–H (68° → 104.5° → 172°)', unlockTitle: 'Verletův integrátor (Δt) + Impulsy ±Δp', unlockHint: 'Najdi rychlý Δt bez exploze!' },
+        { name: 'Deštníková inverze amoniaku (NH₃)', subtitle: 'Konformace · Pyramida ↑ ↔ Planární TS‡ ↔ Pyramida ↓', unlockTitle: 'Langevinův termostat (T) — ohřátí přes bariéru & chlazení', unlockHint: 'Posuvník T nebo šipky ↑/↓' },
+        { name: 'Torzní rotace butanu (C₄H₁₀)', subtitle: 'Konformace (3 jámy) · Gauche⁻ ↔ Anti ↔ Gauche⁺', unlockTitle: 'Monte Carlo skok [M] — Metropolisův teleport přes bariéry', unlockHint: 'Vyšší T zvyšuje pravděpodobnost přijetí skoku' },
+        { name: 'Přenos protonu (Zundelův kationt H₅O₂⁺)', subtitle: 'Reaktivní · H₃O⁺⋯H₂O ↔ [H₂O⋯H⁺⋯OH₂]‡ ↔ H₂O⋯H₃O⁺', unlockTitle: 'Steered MD pružina + Replica Exchange (REMD) [R]', unlockHint: 'Nech horkou repliku přeletět bariéru a prohoď se [R]' },
+        { name: 'Sₙ2 Waldenova inverze (F⁻ + CH₃Cl)', subtitle: 'Reaktivní (1-kroková) · F⁻+CH₃Cl ↔ [F⋯CH₃⋯Cl]‡ ↔ FCH₃+Cl⁻', unlockTitle: 'Metadynamics [Klik / Space] — zasypávej jámu Gaussovskými kopci!', unlockHint: 'Vyžeň molekulu přes Waldenovu bariéru' },
+        { name: 'Sₙ1 Substituce přes karbokationt (R₃C–Cl)', subtitle: 'Reaktivní (2-kroková) · R₃C–Cl → TS1‡ → planární R₃C⁺ → TS2‡ → R₃C–OH', unlockTitle: 'Multiple Walkers [V] (až 3 lodičky) + Auto-Metadynamics!', unlockHint: 'Všichni walkeři sdílí společný bias potenciál' },
+        { name: 'Diels–Alder cykloadice (Butadien + Ethen)', subtitle: 'Reaktivní exotermní · Butadien + Ethen → Pericyklický TS‡ → Cyklohexen', unlockTitle: 'Plný MD arzenál — finální exotermní výzva!', unlockHint: 'Pozor na hlubokou past cyklohexenu' }
+      ],
+      states: {
+        h2oComp: (d) => `Stlačený (${d}°)`, h2oLin: (d) => `Lineární (${d}°)`, h2oEq: (d) => `Rovnovážný (${d}°)`,
+        nh3Ts: 'Planární TS‡ (D₃ₕ)', nh3Up: 'Pyramida ↑', nh3Dn: 'Pyramida ↓',
+        butAnti: (d) => `Anti (${d}°)`, butSyn: (d) => `Syn zákryt (${d}°)`, butGm: (d) => `Gauche⁻ (${d}°)`, butGp: (d) => `Gauche⁺ (${d}°)`, butEcl: (d) => `Zákryt TS‡ (${d}°)`,
+        ptTs: 'Zundel TS‡ [O⋯H⁺⋯O]', ptL: 'H₃O⁺ ⋯ H₂O', ptR: 'H₂O ⋯ H₃O⁺',
+        sn2Ts: 'Walden TS‡ [F⋯CH₃⋯Cl]⁻', sn2R: 'F⁻ + CH₃Cl', sn2P: 'FCH₃ + Cl⁻',
+        sn1Int: 'Karbokationt R₃C⁺ (sp²)', sn1R: 'Reaktant R₃C–Cl', sn1Ts1: 'TS1‡ Disociace C⋯Cl', sn1P: 'Produkt R₃C–OH', sn1Ts2: 'TS2‡ Ataka HO⋯C',
+        daR: 'Butadien + Ethen', daTs: 'Pericyklický TS‡', daP: 'Cyklohexen (produkt)'
+      }
+    },
+
+    en: {
+      pageTitle: 'Phase Space Invaders — CPK Molecular Dynamics Game',
+      pill: 'CPK Molecular MD',
+      subtitle: 'Progressively unlock molecular dynamics methods — but watch out: a too-large time step Δt or extreme force will blow up your simulation!',
+      shareBtn: '🔗 Share',
+      shareCopied: (u) => `Link copied (${u})`,
+      modeCampaign: 'Mode: Campaign',
+      modeSandbox: 'Mode: Sandbox',
+      reset: 'Reset',
+      newMethod: 'NEW METHOD',
+      hudSampled: 'Sampled States',
+      hudSteps: 'CPU Budget',
+      hudTemp: 'Temperature',
+      hudState: 'Current State',
+      hudStab: 'Stability',
+      arsenal: 'Enhanced Sampling Arsenal',
+      integrator: 'MD Integrator & Thermostat',
+      kick: 'Momentum kick:',
+      pause: 'Pause [P]',
+      resume: 'Resume [P]',
+      clearBias: 'Clear Bias',
+      dtLabel: 'Time step (Δt) — blow-up risk above 3.0 fs!',
+      tempUnlocked: 'Langevin Thermostat (T)',
+      tempLocked: '🔒 Thermostat (Level 2)',
+      mcUnlocked: 'MC Jump [M]',
+      mcLocked: '🔒 MC (Level 3)',
+      steeredUnlocked: 'Steered MD: Drag mouse',
+      steeredLocked: '🔒 Steered MD (Level 4)',
+      remdOn: 'REMD Swap [R]',
+      remdOff: 'Enable REMD [R]',
+      remdLocked: '🔒 REMD (Level 4)',
+      walkersUnlocked: (n) => `Walkers: ${n}/3 [V]`,
+      walkersLocked: '🔒 Walkers (Level 6)',
+      metaUnlocked: '+ Metadynamics [Space]',
+      metaLocked: '🔒 Meta (Level 5)',
+      autoMetaOn: 'Auto-Meta: ON',
+      autoMetaOff: 'Auto-Meta: OFF',
+      autoMetaLocked: '🔒 Auto-Meta (Level 6)',
+      phaseSpace: 'Phase Space (q, p)',
+      hintMeta: 'Click: Metadynamics',
+      hintSteered: 'Drag: Steered MD',
+      hintRemd: 'R: REMD',
+      hintWalkers: 'V: +Walker',
+      hintBasic: 'Adjust Δt and ±Δp kicks (W/S)',
+      potLegend: 'V(q) [dashed] · V(q)+Bias [solid]',
+      axisQ: 'q (reaction coord) →',
+      ovCov: 'State Coverage',
+      ovSteps: 'CPU Steps Saved',
+      ovRetry: 'Replay',
+      ovNext: (n) => `Next: ${n} →`,
+      ovRestart: 'Play from Start',
+      winBadge: 'ERGODICITY ACHIEVED',
+      winTitle: 'All States Sampled!',
+      winDescNext: (name, unlock) => `Process “${name}” complete! Next level unlocks: ${unlock}.`,
+      winDescFinal: 'Congratulations! You mastered all vibrational, conformational, and reactive processes including Diels–Alder cycloaddition.',
+      timeoutBadge: 'CPU LIMIT',
+      timeoutTitle: 'CPU Budget Exhausted',
+      timeoutDesc: (s, tot) => `Trajectory got trapped in a local minimum (${s}/${tot} states). Try increasing Δt carefully or using unlocked sampling methods.`,
+      crashTitle: 'Simulation Blew Up!',
+      crashDt: (dt) => `Time step Δt = ${dt} fs exceeded the fastest vibration stability limit. Velocity Verlet diverged!`,
+      crashDrift: (dt) => `Sustained energy drift at Δt = ${dt} fs caused numerical divergence of the integrator.`,
+      crashSteered: 'Excessive Steered MD spring pulling force at high Δt ruptured the integrator!',
+      crashThermal: (t, dt) => `Extreme temperature (${t} K) combined with Δt = ${dt} fs caused thermostat runaway.`,
+      crashShake: (maxDt) => `Particle velocity exceeded the numerical limit (|p| → ∞). Lower Δt below ${maxDt} fs!`,
+      crashClash: 'Atomic overlap triggered infinite Lennard-Jones repulsion and blew up the simulation!',
+      toastLoaded: (n) => `Loaded: ${n}`,
+      toastSampled: (s) => `Sampled: ${s}`,
+      toastHill: (q) => `Metadynamics hill at q = ${q}`,
+      toastHillWarn: 'WARNING: Extreme Metadynamics bias — blow-up risk!',
+      toastMcAcc: (p) => `MC Jump ACCEPTED (P=${p}%)`,
+      toastMcRej: (dE, p) => `MC Jump REJECTED (ΔE=${dE}, P=${p}%)`,
+      toastRemdStart: 'REMD: Hot replica (780 K) launched! Press [R] again to swap.',
+      toastRemdAcc: (p) => `REMD SWAP ACCEPTED! (P=${p}%)`,
+      toastRemdRej: (p) => `REMD swap rejected (P=${p}%, wait for hot replica to enter a basin)`,
+      toastWalkersAdd: (n) => `Multi-Walker: ${n}/3 H₂O ships active (shared bias!)`,
+      toastWalkersReset: 'Multi-Walker: back to 1 ship (lower CPU cost)',
+      toastBiasCleared: 'Metadynamics bias cleared',
+      toastAutoMeta: (on) => `Auto-Metadynamics ${on ? 'enabled' : 'disabled'}`,
+      toastClash: 'Steric clash! -32% stability',
+      toastSandbox: (on) => on ? 'Sandbox: all MD methods unlocked' : 'Campaign: progressive unlocking active',
+      toastMetaLocked: 'Metadynamics unlocks in Level 5 (Sₙ2) — or toggle Sandbox',
+      footerGoogle: 'Thanks to <strong style="color:var(--fg)">Google</strong> for development tools and support.',
+      footerPodcast: 'Inspired by the <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a> podcast.',
+      tabs: ['1. H₂O Bend', '2. NH₃ Inversion', '3. Butane Torsion', '4. H⁺ Transfer', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder'],
+      levels: [
+        { name: 'Water Bending (H₂O)', subtitle: 'Vibration · q = H–O–H angle (68° → 104.5° → 172°)', unlockTitle: 'Velocity Verlet (Δt) + ±Δp Kicks', unlockHint: 'Find a fast Δt without blowing up!' },
+        { name: 'Ammonia Umbrella Inversion (NH₃)', subtitle: 'Conformation · Pyramid ↑ ↔ Planar TS‡ ↔ Pyramid ↓', unlockTitle: 'Langevin Thermostat (T) — heat over barriers & anneal', unlockHint: 'T slider or ↑/↓ keys' },
+        { name: 'Butane Dihedral Rotation (C₄H₁₀)', subtitle: 'Conformation (3 wells) · Gauche⁻ ↔ Anti ↔ Gauche⁺', unlockTitle: 'Monte Carlo Jump [M] — Metropolis barrier hopping', unlockHint: 'Higher T raises jump acceptance probability' },
+        { name: 'Proton Transfer (Zundel Cation H₅O₂⁺)', subtitle: 'Reactive · H₃O⁺⋯H₂O ↔ [H₂O⋯H⁺⋯OH₂]‡ ↔ H₂O⋯H₃O⁺', unlockTitle: 'Steered MD Spring + Replica Exchange (REMD) [R]', unlockHint: 'Let the hot replica cross the barrier, then swap [R]' },
+        { name: 'Sₙ2 Walden Inversion (F⁻ + CH₃Cl)', subtitle: 'Reactive (concerted) · F⁻+CH₃Cl ↔ [F⋯CH₃⋯Cl]‡ ↔ FCH₃+Cl⁻', unlockTitle: 'Metadynamics [Click / Space] — flood basins with Gaussian hills!', unlockHint: 'Push the system over the Walden barrier' },
+        { name: 'Sₙ1 Carbocation Substitution (R₃C–Cl)', subtitle: 'Reactive (2-step) · R₃C–Cl → TS1‡ → planar R₃C⁺ → TS2‡ → R₃C–OH', unlockTitle: 'Multiple Walkers [V] (up to 3 ships) + Auto-Metadynamics!', unlockHint: 'All walkers share the same bias potential' },
+        { name: 'Diels–Alder Cycloaddition (Butadiene + Ethene)', subtitle: 'Reactive exothermic · Butadiene + Ethene → Pericyclic TS‡ → Cyclohexene', unlockTitle: 'Full MD Arsenal — final exothermic challenge!', unlockHint: 'Watch out for the deep cyclohexene sink' }
+      ],
+      states: {
+        h2oComp: (d) => `Compressed (${d}°)`, h2oLin: (d) => `Linear (${d}°)`, h2oEq: (d) => `Equilibrium (${d}°)`,
+        nh3Ts: 'Planar TS‡ (D₃ₕ)', nh3Up: 'Pyramid ↑', nh3Dn: 'Pyramid ↓',
+        butAnti: (d) => `Anti (${d}°)`, butSyn: (d) => `Syn Eclipsed (${d}°)`, butGm: (d) => `Gauche⁻ (${d}°)`, butGp: (d) => `Gauche⁺ (${d}°)`, butEcl: (d) => `Eclipsed TS‡ (${d}°)`,
+        ptTs: 'Zundel TS‡ [O⋯H⁺⋯O]', ptL: 'H₃O⁺ ⋯ H₂O', ptR: 'H₂O ⋯ H₃O⁺',
+        sn2Ts: 'Walden TS‡ [F⋯CH₃⋯Cl]⁻', sn2R: 'F⁻ + CH₃Cl', sn2P: 'FCH₃ + Cl⁻',
+        sn1Int: 'Carbocation R₃C⁺ (sp²)', sn1R: 'Reactant R₃C–Cl', sn1Ts1: 'TS1‡ C⋯Cl Cleavage', sn1P: 'Product R₃C–OH', sn1Ts2: 'TS2‡ HO⋯C Attack',
+        daR: 'Butadiene + Ethene', daTs: 'Pericyclic TS‡', daP: 'Cyclohexene (Product)'
+      }
+    },
+
+    de: {
+      pageTitle: 'Phase Space Invaders — CPK-Molekulardynamik-Spiel',
+      pill: 'CPK Molekulare MD',
+      subtitle: 'Schalte schrittweise MD-Methoden frei — aber Vorsicht: ein zu großer Zeitschritt Δt oder extreme Kräfte lassen die Simulation explodieren!',
+      shareBtn: '🔗 Link',
+      shareCopied: (u) => `Link kopiert (${u})`,
+      modeCampaign: 'Modus: Kampagne',
+      modeSandbox: 'Modus: Sandbox',
+      reset: 'Reset',
+      newMethod: 'NEUE METHODE',
+      hudSampled: 'Besuchte Zustände',
+      hudSteps: 'CPU-Budget',
+      hudTemp: 'Temperatur',
+      hudState: 'Aktueller Zustand',
+      hudStab: 'Stabilität',
+      arsenal: 'Enhanced-Sampling-Arsenal',
+      integrator: 'MD-Integrator & Thermostat',
+      kick: 'Impulsstoß:',
+      pause: 'Pause [P]',
+      resume: 'Weiter [P]',
+      clearBias: 'Bias löschen',
+      dtLabel: 'Zeitschritt (Δt) — Explosionsgefahr über 3.0 fs!',
+      tempUnlocked: 'Langevin-Thermostat (T)',
+      tempLocked: '🔒 Thermostat (Level 2)',
+      mcUnlocked: 'MC-Sprung [M]',
+      mcLocked: '🔒 MC (Level 3)',
+      steeredUnlocked: 'Steered MD: Maus ziehen',
+      steeredLocked: '🔒 Steered MD (Level 4)',
+      remdOn: 'REMD-Swap [R]',
+      remdOff: 'REMD starten [R]',
+      remdLocked: '🔒 REMD (Level 4)',
+      walkersUnlocked: (n) => `Walker: ${n}/3 [V]`,
+      walkersLocked: '🔒 Walker (Level 6)',
+      metaUnlocked: '+ Metadynamics [Space]',
+      metaLocked: '🔒 Meta (Level 5)',
+      autoMetaOn: 'Auto-Meta: AN',
+      autoMetaOff: 'Auto-Meta: AUS',
+      autoMetaLocked: '🔒 Auto-Meta (Level 6)',
+      phaseSpace: 'Phasenraum (q, p)',
+      hintMeta: 'Klick: Metadynamics',
+      hintSteered: 'Ziehen: Steered MD',
+      hintRemd: 'R: REMD',
+      hintWalkers: 'V: +Walker',
+      hintBasic: 'Steuere Δt und ±Δp-Stöße (W/S)',
+      potLegend: 'V(q) [gestrichelt] · V(q)+Bias [durchgezogen]',
+      axisQ: 'q (Reaktionskoordinate) →',
+      ovCov: 'Abdeckung',
+      ovSteps: 'Gesparte CPU-Schritte',
+      ovRetry: 'Nochmal',
+      ovNext: (n) => `Weiter: ${n} →`,
+      ovRestart: 'Von vorn spielen',
+      winBadge: 'ERGODIZITÄT ERREICHT',
+      winTitle: 'Alle Zustände abgetastet!',
+      winDescNext: (name, unlock) => `Prozess „${name}“ abgeschlossen! Im nächsten Level freigeschaltet: ${unlock}.`,
+      winDescFinal: 'Glückwunsch! Du hast alle Schwingungs-, Konformations- und Reaktionsprozesse inklusive Diels–Alder gemeistert.',
+      timeoutBadge: 'CPU-LIMIT',
+      timeoutTitle: 'CPU-Budget erschöpft',
+      timeoutDesc: (s, tot) => `Die Trajektorie steckte im lokalen Minimum fest (${s}/${tot} Zustände). Erhöhe Δt vorsichtig oder nutze freigeschaltete Methoden.`,
+      crashTitle: 'Simulation explodiert!',
+      crashDt: (dt) => `Zeitschritt Δt = ${dt} fs überschritt das Stabilitätslimit der schnellsten Schwingung. Verlet-Integrator divergierte!`,
+      crashDrift: (dt) => `Anhaltende Energiedrift bei Δt = ${dt} fs führte zur numerischen Divergenz.`,
+      crashSteered: 'Zu starke Steered-MD-Federkraft bei hohem Δt hat den Integrator zerrissen!',
+      crashThermal: (t, dt) => `Extreme Temperatur (${t} K) kombiniert mit Δt = ${dt} fs führte zum Thermostat-Kollaps.`,
+      crashShake: (maxDt) => `Teilchengeschwindigkeit überschritt das numerische Limit (|p| → ∞). Senke Δt unter ${maxDt} fs!`,
+      crashClash: 'Atomüberlappung löste unendliche Lennard-Jones-Abstoßung aus — Simulation explodiert!',
+      toastLoaded: (n) => `Geladen: ${n}`,
+      toastSampled: (s) => `Zustand besucht: ${s}`,
+      toastHill: (q) => `Metadynamics-Hügel bei q = ${q}`,
+      toastHillWarn: 'WARNUNG: Extremer Metadynamics-Bias — Explosionsgefahr!',
+      toastMcAcc: (p) => `MC-Sprung AKZEPTIERT (P=${p}%)`,
+      toastMcRej: (dE, p) => `MC-Sprung ABGELEHNT (ΔE=${dE}, P=${p}%)`,
+      toastRemdStart: 'REMD: Heiße Replik (780 K) aktiv! Drücke [R] erneut für Swap.',
+      toastRemdAcc: (p) => `REMD-SWAP AKZEPTIERT! (P=${p}%)`,
+      toastRemdRej: (p) => `REMD-Swap abgelehnt (P=${p}%, warte bis heiße Replik im Tal ist)`,
+      toastWalkersAdd: (n) => `Multi-Walker: ${n}/3 H₂O-Schiffe aktiv (gemeinsamer Bias!)`,
+      toastWalkersReset: 'Multi-Walker: zurück auf 1 Schiff (weniger CPU)',
+      toastBiasCleared: 'Metadynamics-Bias gelöscht',
+      toastAutoMeta: (on) => `Auto-Metadynamics ${on ? 'aktiviert' : 'deaktiviert'}`,
+      toastClash: 'Sterischer Clash! -32% Stabilität',
+      toastSandbox: (on) => on ? 'Sandbox: alle MD-Methoden frei' : 'Kampagne: schrittweise Freischaltung',
+      toastMetaLocked: 'Metadynamics wird in Level 5 (Sₙ2) freigeschaltet — oder Sandbox aktivieren',
+      footerGoogle: 'Dank an <strong style="color:var(--fg)">Google</strong> für Entwicklungswerkzeuge und Unterstützung.',
+      footerPodcast: 'Inspiriert vom Podcast <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a>.',
+      tabs: ['1. H₂O-Biegung', '2. NH₃-Inversion', '3. Butan-Torsion', '4. H⁺-Transfer', '5. Sₙ2-Walden', '6. Sₙ1-Carbokation', '7. Diels–Alder'],
+      levels: [
+        { name: 'Wasser-Biegeschwingung (H₂O)', subtitle: 'Schwingung · q = H–O–H-Winkel (68° → 104.5° → 172°)', unlockTitle: 'Velocity-Verlet (Δt) + ±Δp-Stöße', unlockHint: 'Finde ein schnelles Δt ohne Explosion!' },
+        { name: 'Ammoniak-Regenschirminversion (NH₃)', subtitle: 'Konformation · Pyramide ↑ ↔ Planarer TS‡ ↔ Pyramide ↓', unlockTitle: 'Langevin-Thermostat (T) — über Barrieren heizen & abkühlen', unlockHint: 'T-Regler oder ↑/↓-Tasten' },
+        { name: 'Butan-Torsionsrotation (C₄H₁₀)', subtitle: 'Konformation (3 Minima) · Gauche⁻ ↔ Anti ↔ Gauche⁺', unlockTitle: 'Monte-Carlo-Sprung [M] — Metropolis-Sprünge über Barrieren', unlockHint: 'Höheres T erhöht die Akzeptanzwahrscheinlichkeit' },
+        { name: 'Protonentransfer (Zundel-Kation H₅O₂⁺)', subtitle: 'Reaktiv · H₃O⁺⋯H₂O ↔ [H₂O⋯H⁺⋯OH₂]‡ ↔ H₂O⋯H₃O⁺', unlockTitle: 'Steered-MD-Feder + Replica Exchange (REMD) [R]', unlockHint: 'Heiße Replik über Barriere lassen, dann mit [R] tauschen' },
+        { name: 'Sₙ2-Walden-Umkehr (F⁻ + CH₃Cl)', subtitle: 'Reaktiv (konzertiert) · F⁻+CH₃Cl ↔ [F⋯CH₃⋯Cl]‡ ↔ FCH₃+Cl⁻', unlockTitle: 'Metadynamics [Klick / Space] — Minima mit Gauß-Hügeln füllen!', unlockHint: 'Drücke das System über die Walden-Barriere' },
+        { name: 'Sₙ1-Substitution über Carbokation (R₃C–Cl)', subtitle: 'Reaktiv (2-stufig) · R₃C–Cl → TS1‡ → planares R₃C⁺ → TS2‡ → R₃C–OH', unlockTitle: 'Multiple Walkers [V] (bis zu 3 Schiffe) + Auto-Metadynamics!', unlockHint: 'Alle Walker teilen das gemeinsame Bias-Potenzial' },
+        { name: 'Diels–Alder-Cycloaddition (Butadien + Ethen)', subtitle: 'Reaktiv exotherm · Butadien + Ethen → Perizyklischer TS‡ → Cyclohexen', unlockTitle: 'Volles MD-Arsenal — finale exotherme Herausforderung!', unlockHint: 'Vorsicht vor dem tiefen Cyclohexen-Minimum' }
+      ],
+      states: {
+        h2oComp: (d) => `Gestaucht (${d}°)`, h2oLin: (d) => `Linear (${d}°)`, h2oEq: (d) => `Gleichgewicht (${d}°)`,
+        nh3Ts: 'Planarer TS‡ (D₃ₕ)', nh3Up: 'Pyramide ↑', nh3Dn: 'Pyramide ↓',
+        butAnti: (d) => `Anti (${d}°)`, butSyn: (d) => `Syn ekliptisch (${d}°)`, butGm: (d) => `Gauche⁻ (${d}°)`, butGp: (d) => `Gauche⁺ (${d}°)`, butEcl: (d) => `Ekliptisch TS‡ (${d}°)`,
+        ptTs: 'Zundel TS‡ [O⋯H⁺⋯O]', ptL: 'H₃O⁺ ⋯ H₂O', ptR: 'H₂O ⋯ H₃O⁺',
+        sn2Ts: 'Walden TS‡ [F⋯CH₃⋯Cl]⁻', sn2R: 'F⁻ + CH₃Cl', sn2P: 'FCH₃ + Cl⁻',
+        sn1Int: 'Carbokation R₃C⁺ (sp²)', sn1R: 'Edukt R₃C–Cl', sn1Ts1: 'TS1‡ C⋯Cl-Spaltung', sn1P: 'Produkt R₃C–OH', sn1Ts2: 'TS2‡ HO⋯C-Angriff',
+        daR: 'Butadien + Ethen', daTs: 'Perizyklischer TS‡', daP: 'Cyclohexen (Produkt)'
+      }
+    },
+
+    fr: {
+      pageTitle: 'Phase Space Invaders — Jeu de Dynamique Moléculaire CPK',
+      pill: 'DM Moléculaire CPK',
+      subtitle: 'Débloquez progressivement les méthodes de dynamique moléculaire — attention : un pas Δt trop grand ou une force extrême fera exploser la simulation !',
+      shareBtn: '🔗 Lien',
+      shareCopied: (u) => `Lien copié (${u})`,
+      modeCampaign: 'Mode : Campagne',
+      modeSandbox: 'Mode : Sandbox',
+      reset: 'Reset',
+      newMethod: 'NOUVELLE MÉTHODE',
+      hudSampled: 'États visités',
+      hudSteps: 'Budget CPU',
+      hudTemp: 'Température',
+      hudState: 'État actuel',
+      hudStab: 'Stabilité',
+      arsenal: 'Arsenal d’Échantillonnage',
+      integrator: 'Intégrateur DM & Thermostat',
+      kick: 'Impulsion :',
+      pause: 'Pause [P]',
+      resume: 'Reprendre [P]',
+      clearBias: 'Effacer biais',
+      dtLabel: 'Pas de temps (Δt) — risque d’explosion > 3.0 fs !',
+      tempUnlocked: 'Thermostat de Langevin (T)',
+      tempLocked: '🔒 Thermostat (Niv. 2)',
+      mcUnlocked: 'Saut MC [M]',
+      mcLocked: '🔒 MC (Niv. 3)',
+      steeredUnlocked: 'Steered MD : Glisser souris',
+      steeredLocked: '🔒 Steered MD (Niv. 4)',
+      remdOn: 'Échange REMD [R]',
+      remdOff: 'Activer REMD [R]',
+      remdLocked: '🔒 REMD (Niv. 4)',
+      walkersUnlocked: (n) => `Walkers : ${n}/3 [V]`,
+      walkersLocked: '🔒 Walkers (Niv. 6)',
+      metaUnlocked: '+ Métadynamique [Space]',
+      metaLocked: '🔒 Méta (Niv. 5)',
+      autoMetaOn: 'Auto-Méta : ON',
+      autoMetaOff: 'Auto-Méta : OFF',
+      autoMetaLocked: '🔒 Auto-Méta (Niv. 6)',
+      phaseSpace: 'Espace des phases (q, p)',
+      hintMeta: 'Clic : Métadynamique',
+      hintSteered: 'Glisser : Steered MD',
+      hintRemd: 'R : REMD',
+      hintWalkers: 'V : +Walker',
+      hintBasic: 'Ajustez Δt et les impulsions ±Δp (W/S)',
+      potLegend: 'V(q) [pointillés] · V(q)+Biais [plein]',
+      axisQ: 'q (coord. réactionnelle) →',
+      ovCov: 'Couverture',
+      ovSteps: 'Pas CPU économisés',
+      ovRetry: 'Rejouer',
+      ovNext: (n) => `Suivant : ${n} →`,
+      ovRestart: 'Recommencer',
+      winBadge: 'ERGODICITÉ ATTEINTE',
+      winTitle: 'Tous les états échantillonnés !',
+      winDescNext: (name, unlock) => `Processus « ${name} » terminé ! Débloqué au niveau suivant : ${unlock}.`,
+      winDescFinal: 'Bravo ! Vous avez maîtrisé tous les processus vibrationnels, conformationnels et réactifs dont la cycloaddition de Diels–Alder.',
+      timeoutBadge: 'LIMITE CPU',
+      timeoutTitle: 'Budget CPU épuisé',
+      timeoutDesc: (s, tot) => `La trajectoire est restée piégée dans un minimum local (${s}/${tot} états). Augmentez prudemment Δt ou utilisez vos méthodes débloquées.`,
+      crashTitle: 'Explosion de la simulation !',
+      crashDt: (dt) => `Le pas Δt = ${dt} fs a dépassé la limite de stabilité de la vibration la plus rapide. L’intégrateur Verlet a divergé !`,
+      crashDrift: (dt) => `Une dérive d’énergie prolongée à Δt = ${dt} fs a provoqué une divergence numérique.`,
+      crashSteered: 'Une force de ressort Steered MD excessive à grand Δt a rompu l’intégrateur !',
+      crashThermal: (t, dt) => `Température extrême (${t} K) combinée à Δt = ${dt} fs : emballement du thermostat.`,
+      crashShake: (maxDt) => `La vitesse a dépassé la limite numérique (|p| → ∞). Réduisez Δt sous ${maxDt} fs !`,
+      crashClash: 'Un chevauchement atomique a déclenché une répulsion Lennard-Jones infinie !',
+      toastLoaded: (n) => `Chargé : ${n}`,
+      toastSampled: (s) => `État visité : ${s}`,
+      toastHill: (q) => `Colline métadynamique à q = ${q}`,
+      toastHillWarn: 'ATTENTION : Biais métadynamique extrême — risque d’explosion !',
+      toastMcAcc: (p) => `Saut MC ACCEPTÉ (P=${p}%)`,
+      toastMcRej: (dE, p) => `Saut MC REJETÉ (ΔE=${dE}, P=${p}%)`,
+      toastRemdStart: 'REMD : Réplique chaude (780 K) lancée ! Appuyez sur [R] pour échanger.',
+      toastRemdAcc: (p) => `ÉCHANGE REMD ACCEPTÉ ! (P=${p}%)`,
+      toastRemdRej: (p) => `Échange REMD rejeté (P=${p}%, attendez que la réplique descende dans un puits)`,
+      toastWalkersAdd: (n) => `Multi-Walker : ${n}/3 vaisseaux H₂O actifs (biais partagé !)`,
+      toastWalkersReset: 'Multi-Walker : retour à 1 vaisseau (coût CPU réduit)',
+      toastBiasCleared: 'Biais métadynamique effacé',
+      toastAutoMeta: (on) => `Auto-Métadynamique ${on ? 'activée' : 'désactivée'}`,
+      toastClash: 'Clash stérique ! -32% stabilité',
+      toastSandbox: (on) => on ? 'Sandbox : toutes les méthodes débloquées' : 'Campagne : déblocage progressif',
+      toastMetaLocked: 'Métadynamique débloquée au Niv. 5 (Sₙ2) — ou activez Sandbox',
+      footerGoogle: 'Remerciements à <strong style="color:var(--fg)">Google</strong> pour les outils et le soutien au développement.',
+      footerPodcast: 'Inspiré par le podcast <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a>.',
+      tabs: ['1. Flexion H₂O', '2. Inversion NH₃', '3. Torsion butane', '4. Transfert H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder'],
+      levels: [
+        { name: 'Flexion de l’eau (H₂O)', subtitle: 'Vibration · q = angle H–O–H (68° → 104.5° → 172°)', unlockTitle: 'Intégrateur Verlet (Δt) + Impulsions ±Δp', unlockHint: 'Trouvez un Δt rapide sans exploser !' },
+        { name: 'Inversion parapluie de l’ammoniac (NH₃)', subtitle: 'Conformation · Pyramide ↑ ↔ TS‡ planaire ↔ Pyramide ↓', unlockTitle: 'Thermostat de Langevin (T) — chauffer & refroidir', unlockHint: 'Curseur T ou flèches ↑/↓' },
+        { name: 'Rotation dièdre du butane (C₄H₁₀)', subtitle: 'Conformation (3 puits) · Gauche⁻ ↔ Anti ↔ Gauche⁺', unlockTitle: 'Saut Monte Carlo [M] — téléportation de Metropolis', unlockHint: 'Une T plus haute augmente l’acceptation' },
+        { name: 'Transfert de proton (Cation de Zundel H₅O₂⁺)', subtitle: 'Réactif · H₃O⁺⋯H₂O ↔ [H₂O⋯H⁺⋯OH₂]‡ ↔ H₂O⋯H₃O⁺', unlockTitle: 'Ressort Steered MD + Replica Exchange (REMD) [R]', unlockHint: 'Laissez la réplique chaude franchir la barrière puis [R]' },
+        { name: 'Inversion de Walden Sₙ2 (F⁻ + CH₃Cl)', subtitle: 'Réactif (concerté) · F⁻+CH₃Cl ↔ [F⋯CH₃⋯Cl]‡ ↔ FCH₃+Cl⁻', unlockTitle: 'Métadynamique [Clic / Space] — comblez le puits de collines !', unlockHint: 'Poussez la molécule par-dessus la barrière de Walden' },
+        { name: 'Substitution Sₙ1 par carbocation (R₃C–Cl)', subtitle: 'Réactif (2 étapes) · R₃C–Cl → TS1‡ → R₃C⁺ plan → TS2‡ → R₃C–OH', unlockTitle: 'Multiple Walkers [V] (jusqu’à 3 vaisseaux) + Auto-Méta !', unlockHint: 'Tous les walkers partagent le même biais' },
+        { name: 'Cycloaddition de Diels–Alder (Butadiène + Éthène)', subtitle: 'Réactif exothermique · Butadiène + Éthène → TS‡ péricyclique → Cyclohexène', unlockTitle: 'Arsenal DM complet — défi exothermique final !', unlockHint: 'Attention au puits profond du cyclohexène' }
+      ],
+      states: {
+        h2oComp: (d) => `Comprimé (${d}°)`, h2oLin: (d) => `Linéaire (${d}°)`, h2oEq: (d) => `Équilibre (${d}°)`,
+        nh3Ts: 'TS‡ planaire (D₃ₕ)', nh3Up: 'Pyramide ↑', nh3Dn: 'Pyramide ↓',
+        butAnti: (d) => `Anti (${d}°)`, butSyn: (d) => `Syn éclipsé (${d}°)`, butGm: (d) => `Gauche⁻ (${d}°)`, butGp: (d) => `Gauche⁺ (${d}°)`, butEcl: (d) => `Éclipsé TS‡ (${d}°)`,
+        ptTs: 'Zundel TS‡ [O⋯H⁺⋯O]', ptL: 'H₃O⁺ ⋯ H₂O', ptR: 'H₂O ⋯ H₃O⁺',
+        sn2Ts: 'Walden TS‡ [F⋯CH₃⋯Cl]⁻', sn2R: 'F⁻ + CH₃Cl', sn2P: 'FCH₃ + Cl⁻',
+        sn1Int: 'Carbocation R₃C⁺ (sp²)', sn1R: 'Réactif R₃C–Cl', sn1Ts1: 'TS1‡ Rupture C⋯Cl', sn1P: 'Produit R₃C–OH', sn1Ts2: 'TS2‡ Attaque HO⋯C',
+        daR: 'Butadiène + Éthène', daTs: 'TS‡ péricyclique', daP: 'Cyclohexène (Produit)'
+      }
+    }
+  };
+
+  function detectInitialLang() {
+    const params = new URLSearchParams(window.location.search);
+    const qLang = (params.get('lang') || '').toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.includes(qLang)) return qLang;
+    const hLang = (window.location.hash || '').replace('#', '').toLowerCase().slice(0, 2);
+    if (SUPPORTED_LANGS.includes(hLang)) return hLang;
+    const nav = (navigator.language || 'en').toLowerCase().slice(0, 2);
+    return SUPPORTED_LANGS.includes(nav) ? nav : 'en';
+  }
+
+  let lang = detectInitialLang();
+  function tr() { return I18N[lang]; }
+
+  function updateUrlParams() {
+    try {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', lang);
+        if (levelIdx > 0) url.searchParams.set('level', String(levelIdx + 1));
+        else url.searchParams.delete('level');
+        if (sandboxMode) url.searchParams.set('mode', 'sandbox');
+        else url.searchParams.delete('mode');
+        window.history.replaceState(null, '', url.toString());
+      }
+    } catch (_) {}
+  }
+
+  function buildShareUrl() {
+    let base = CANONICAL_BASE;
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+      base = window.location.origin + window.location.pathname;
+    }
+    const url = new URL(base);
+    url.searchParams.set('lang', lang);
+    if (levelIdx > 0) url.searchParams.set('level', String(levelIdx + 1));
+    if (sandboxMode) url.searchParams.set('mode', 'sandbox');
+    return url.toString();
+  }
+
+  // =========================================================================
+  // CPK MOLECULAR RENDERER (3D-projected, Z-sorted Corey-Pauling-Koltun)
+  // =========================================================================
+  const CPK = {
+    C:  { base: '#3d444d', light: '#7b8594', dark: '#171a1f', r: 1.00 },
+    H:  { base: '#e9eef5', light: '#ffffff', dark: '#8d99ae', r: 0.64 },
+    O:  { base: '#e03131', light: '#ff8787', dark: '#7a1111', r: 0.96 },
+    N:  { base: '#2f6fe4', light: '#8cb4ff', dark: '#133170', r: 0.98 },
+    F:  { base: '#20c997', light: '#96f2d7', dark: '#0b6b50', r: 0.90 },
+    Cl: { base: '#2f9e44', light: '#8ce99a', dark: '#144d20', r: 1.15 },
+    P:  { base: '#f76707', light: '#ffa94d', dark: '#8c3100', r: 1.08 }
+  };
+
+  const WATER_SHIP = (() => {
+    const halfAngle = 52.25 * Math.PI / 180;
+    const d = 1.42;
+    return {
+      atoms: [
+        { el: 'O', x: -0.35, y: 0, z: 0 },
+        { el: 'H', x: -0.35 + d * Math.cos(halfAngle), y: -d * Math.sin(halfAngle), z: 0 },
+        { el: 'H', x: -0.35 + d * Math.cos(halfAngle), y:  d * Math.sin(halfAngle), z: 0 }
+      ],
+      bonds: [[0, 1, 1], [0, 2, 1]],
+      radius: 1.85
+    };
+  })();
+
+  const CLASH_MOL = {
+    atoms: [
+      { el: 'P', x: -0.42, y: 0, z: 0 },
+      { el: 'O', x: 0.42, y: 0.34, z: 0.25 },
+      { el: 'O', x: 0.34, y: -0.42, z: -0.25 }
+    ],
+    bonds: [[0, 1, 1], [0, 2, 1]],
+    radius: 1.65
+  };
+
+  // 7 Parametric State Builders (localized labels)
+  function buildWaterBendState(q) {
+    const deg = Math.max(62, Math.min(180, 104.5 + q * 28));
+    const half = (deg * 0.5) * Math.PI / 180;
+    const d = 1.38 + Math.abs(q) * 0.04;
+    const st = tr().states;
+    const dStr = deg.toFixed(0);
+    return {
+      atoms: [
+        { el: 'O', x: 0, y: -0.32 * Math.cos(half), z: 0 },
+        { el: 'H', x: -d * Math.sin(half), y: d * Math.cos(half) - 0.32 * Math.cos(half), z: 0 },
+        { el: 'H', x:  d * Math.sin(half), y: d * Math.cos(half) - 0.32 * Math.cos(half), z: 0 }
+      ],
+      bonds: [[0, 1, 1], [0, 2, 1]],
+      radius: 1.9,
+      label: deg < 88 ? st.h2oComp(dStr) : deg > 145 ? st.h2oLin(dStr) : st.h2oEq(dStr)
+    };
+  }
+
+  function buildAmmoniaInversionState(q) {
+    const hN = -Math.tanh(q / 1.15) * 0.85;
+    const hH = -hN * 0.35;
+    const rH = 1.38 - Math.abs(hN) * 0.22;
+    const atoms = [{ el: 'N', x: 0, y: hN, z: 0 }];
+    const bonds = [];
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 2 * Math.PI) / 3 + 0.35;
+      atoms.push({ el: 'H', x: rH * Math.cos(a), y: hH, z: rH * Math.sin(a) });
+      bonds.push([0, i + 1, 1]);
+    }
+    const st = tr().states;
+    const label = Math.abs(q) < 0.45 ? st.nh3Ts : q < 0 ? st.nh3Up : st.nh3Dn;
+    return { atoms, bonds, radius: 1.95, label };
+  }
+
+  function buildButaneState(q) {
+    const phi = (q / 2.8) * Math.PI;
+    const deg = Math.round(180 - Math.abs(phi * 180 / Math.PI));
+    const c2x = -0.68, c3x = 0.68;
+    const rC = 1.18, rH = 0.92;
+    const c1 = { el: 'C', x: c2x - 0.52, y: -rC, z: 0 };
+    const c4 = { el: 'C', x: c3x + 0.52, y:  rC * Math.cos(phi), z: rC * Math.sin(phi) };
+    const h2a = { el: 'H', x: c2x - 0.35, y:  rH * 0.5, z:  rH * 0.86 };
+    const h2b = { el: 'H', x: c2x - 0.35, y:  rH * 0.5, z: -rH * 0.86 };
+    const a1 = phi + (2 * Math.PI) / 3;
+    const a2 = phi - (2 * Math.PI) / 3;
+    const h3a = { el: 'H', x: c3x + 0.35, y:  rH * Math.cos(a1), z: rH * Math.sin(a1) };
+    const h3b = { el: 'H', x: c3x + 0.35, y:  rH * Math.cos(a2), z: rH * Math.sin(a2) };
+    const atoms = [{ el: 'C', x: c2x, y: 0, z: 0 }, { el: 'C', x: c3x, y: 0, z: 0 }, c1, c4, h2a, h2b, h3a, h3b];
+    const bonds = [[0, 1, 1], [0, 2, 1], [1, 3, 1], [0, 4, 1], [0, 5, 1], [1, 6, 1], [1, 7, 1]];
+    const st = tr().states;
+    let label = st.butAnti(deg);
+    if (Math.abs(q) > 2.4) label = st.butSyn(deg);
+    else if (Math.abs(q) > 1.4) label = q < 0 ? st.butGm(deg) : st.butGp(deg);
+    else if (Math.abs(q) > 0.65) label = st.butEcl(deg);
+    return { atoms, bonds, radius: 2.35, label };
+  }
+
+  function buildProtonTransferState(q) {
+    const xi = Math.tanh(q / 1.15);
+    const dO = 1.24 + 0.28 * xi * xi;
+    const xH = 0.56 * xi;
+    const atoms = [
+      { el: 'O', x: -dO, y: 0, z: 0 }, { el: 'O', x: dO, y: 0, z: 0 }, { el: 'H', x: xH, y: 0, z: 0 },
+      { el: 'H', x: -dO - 0.62, y: -0.78, z:  0.22 }, { el: 'H', x: -dO - 0.62, y: 0.78, z: -0.22 },
+      { el: 'H', x:  dO + 0.62, y: -0.78, z: -0.22 }, { el: 'H', x:  dO + 0.62, y: 0.78, z:  0.22 }
+    ];
+    const bonds = [[0, 3, 1], [0, 4, 1], [1, 5, 1], [1, 6, 1]];
+    if (xi < -0.35) { bonds.push([0, 2, 1]); bonds.push([1, 2, 0.5]); }
+    else if (xi > 0.35) { bonds.push([1, 2, 1]); bonds.push([0, 2, 0.5]); }
+    else { bonds.push([0, 2, 0.5]); bonds.push([1, 2, 0.5]); }
+    const st = tr().states;
+    const label = Math.abs(q) < 0.42 ? st.ptTs : q < 0 ? st.ptL : st.ptR;
+    return { atoms, bonds, radius: 2.55, label };
+  }
+
+  function buildSN2State(q) {
+    const xi = Math.tanh(q / 1.35);
+    const xF  = -1.32 - 1.35 * (1 - xi) * 0.5;
+    const xCl =  1.42 + 1.35 * (1 + xi) * 0.5;
+    const xH = 0.56 * xi;
+    const rH = 1.18 - Math.abs(xi) * 0.14;
+    const atoms = [{ el: 'C', x: 0, y: 0, z: 0 }, { el: 'F', x: xF, y: 0, z: 0 }, { el: 'Cl', x: xCl, y: 0, z: 0 }];
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 2 * Math.PI) / 3 + 0.25;
+      atoms.push({ el: 'H', x: xH, y: rH * Math.cos(a), z: rH * Math.sin(a) });
+    }
+    const bonds = [[0, 3, 1], [0, 4, 1], [0, 5, 1]];
+    if (xi > 0.35) bonds.push([0, 1, 1]); else if (xi > -0.65) bonds.push([0, 1, 0.5]);
+    if (xi < -0.35) bonds.push([0, 2, 1]); else if (xi < 0.65) bonds.push([0, 2, 0.5]);
+    const st = tr().states;
+    const label = Math.abs(q) < 0.45 ? st.sn2Ts : q < 0 ? st.sn2R : st.sn2P;
+    return { atoms, bonds, radius: 2.75, label };
+  }
+
+  function buildSN1State(q) {
+    const u1 = Math.max(0, Math.min(1, (q + 2.15) / 2.15));
+    const u2 = Math.max(0, Math.min(1, q / 2.15));
+    const xCl = 1.42 + u1 * 1.45;
+    const xO  = -2.78 + u2 * 1.42;
+    const xMe = -0.52 * (1 - u1) + 0.52 * u2;
+    const rMe = 1.24 - Math.abs(xMe) * 0.2;
+    const atoms = [
+      { el: 'C', x: 0, y: 0, z: 0 }, { el: 'Cl', x: xCl, y: 0, z: 0 },
+      { el: 'O', x: xO, y: 0, z: 0 }, { el: 'H', x: xO - 0.68, y: -0.55, z: 0 }
+    ];
+    for (let i = 0; i < 3; i++) {
+      const a = (i * 2 * Math.PI) / 3 + 0.3;
+      atoms.push({ el: 'C', x: xMe, y: rMe * Math.cos(a), z: rMe * Math.sin(a) });
+    }
+    const bonds = [[0, 4, 1], [0, 5, 1], [0, 6, 1], [2, 3, 1]];
+    if (u1 < 0.35) bonds.push([0, 1, 1]); else if (u1 < 0.78) bonds.push([0, 1, 0.5]);
+    if (u2 > 0.65) bonds.push([0, 2, 1]); else if (u2 > 0.22) bonds.push([0, 2, 0.5]);
+    const st = tr().states;
+    let label = st.sn1Int;
+    if (q < -1.55) label = st.sn1R;
+    else if (q < -0.55) label = st.sn1Ts1;
+    else if (q > 1.55) label = st.sn1P;
+    else if (q > 0.55) label = st.sn1Ts2;
+    return { atoms, bonds, radius: 2.9, label };
+  }
+
+  function buildDielsAlderState(q) {
+    const u = 0.5 * (1 + Math.tanh((q + 0.15) / 1.25));
+    const gap = (1 - u) * 1.45;
+    const basePts = [
+      { x: -0.52, y: -1.12, z:  0.12 * (1 - u) },
+      { x: -1.26, y: -0.58, z: -0.10 * (1 - u) },
+      { x: -1.26, y:  0.58, z: -0.10 * (1 - u) },
+      { x: -0.52, y:  1.12, z:  0.12 * (1 - u) },
+      { x:  0.65 + gap, y:  0.66, z: -0.12 * (1 - u) },
+      { x:  0.65 + gap, y: -0.66, z: -0.12 * (1 - u) }
+    ];
+    const atoms = basePts.map(p => ({ el: 'C', x: p.x, y: p.y, z: p.z }));
+    const bonds = [];
+    if (u < 0.42) {
+      bonds.push([0, 1, 2], [1, 2, 1], [2, 3, 2], [4, 5, 2]);
+      if (u > 0.18) bonds.push([0, 5, 0.5], [3, 4, 0.5]);
+    } else if (u < 0.62) {
+      bonds.push([0, 1, 1], [1, 2, 2], [2, 3, 1], [4, 5, 1], [0, 5, 0.5], [3, 4, 0.5]);
+    } else {
+      bonds.push([0, 1, 1], [1, 2, 2], [2, 3, 1], [3, 4, 1], [4, 5, 1], [5, 0, 1]);
+    }
+    const st = tr().states;
+    const label = u < 0.35 ? st.daR : u < 0.65 ? st.daTs : st.daP;
+    return { atoms, bonds, radius: 2.55, label };
+  }
+
+  function drawCPKSphere(ctx, x, y, r, el, alpha = 1) {
+    const spec = CPK[el] || CPK.C;
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    ctx.beginPath();
+    ctx.arc(x, y, r, 0, Math.PI * 2);
+    const grad = ctx.createRadialGradient(
+      x - r * 0.34, y - r * 0.34, r * 0.08,
+      x + r * 0.1, y + r * 0.1, r * 1.08
+    );
+    grad.addColorStop(0, spec.light);
+    grad.addColorStop(0.45, spec.base);
+    grad.addColorStop(1, spec.dark);
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.lineWidth = Math.max(0.6, r * 0.08);
+    ctx.strokeStyle = 'rgba(0,0,0,0.28)';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(x - r * 0.32, y - r * 0.34, r * 0.24, r * 0.15, -Math.PI / 4, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.54)';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function drawCPKMolecule(ctx, mol, cx, cy, scale, rotX, rotY, rotZ, alpha = 1, glowColor = null) {
+    const cxR = Math.cos(rotX), sxR = Math.sin(rotX);
+    const cyR = Math.cos(rotY), syR = Math.sin(rotY);
+    const czR = Math.cos(rotZ), szR = Math.sin(rotZ);
+    const proj = mol.atoms.map((a, idx) => {
+      let x1 = a.x * czR - a.y * szR;
+      let y1 = a.x * szR + a.y * czR;
+      let z1 = a.z;
+      let x2 = x1 * cyR + z1 * syR;
+      let y2 = y1;
+      let z2 = -x1 * syR + z1 * cyR;
+      let x3 = x2;
+      let y3 = y2 * cxR - z2 * sxR;
+      let z3 = y2 * sxR + z2 * cxR;
+      const persp = 1 / (1 - z3 * 0.075);
+      return {
+        idx, el: a.el,
+        sx: cx + x3 * scale * persp,
+        sy: cy + y3 * scale * persp,
+        z: z3,
+        r: (CPK[a.el]?.r || 0.9) * scale * 0.56 * persp
+      };
+    });
+
+    if (glowColor) {
+      ctx.save();
+      const g = ctx.createRadialGradient(cx, cy, scale * 0.35, cx, cy, scale * (mol.radius + 1.0));
+      g.addColorStop(0, glowColor);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.arc(cx, cy, scale * (mol.radius + 1.0), 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    const items = [];
+    for (const p of proj) items.push({ type: 'atom', z: p.z, p });
+    for (const [i, j, order] of mol.bonds) {
+      const a = proj[i], b = proj[j];
+      items.push({ type: 'bond', z: (a.z + b.z) * 0.5 - 0.04, a, b, order });
+    }
+    items.sort((u, v) => u.z - v.z);
+
+    ctx.save();
+    ctx.globalAlpha = alpha;
+    for (const it of items) {
+      if (it.type === 'bond') {
+        const { a, b, order } = it;
+        const dx = b.sx - a.sx, dy = b.sy - a.sy;
+        const len = Math.hypot(dx, dy) || 1;
+        const nx = -dy / len, ny = dx / len;
+        const w = Math.max(1.8, scale * 0.24);
+        const drawSeg = (ox, oy, width, dashed) => {
+          const mx = (a.sx + b.sx) * 0.5 + ox;
+          const my = (a.sy + b.sy) * 0.5 + oy;
+          ctx.save();
+          ctx.lineCap = 'round';
+          ctx.lineWidth = width;
+          if (dashed) ctx.setLineDash([scale * 0.32, scale * 0.26]);
+          ctx.strokeStyle = CPK[a.el].base;
+          ctx.beginPath(); ctx.moveTo(a.sx + ox, a.sy + oy); ctx.lineTo(mx, my); ctx.stroke();
+          ctx.strokeStyle = CPK[b.el].base;
+          ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(b.sx + ox, b.sy + oy); ctx.stroke();
+          ctx.restore();
+        };
+        if (order === 2) {
+          const off = w * 0.55;
+          drawSeg(nx * off, ny * off, w * 0.65, false);
+          drawSeg(-nx * off, -ny * off, w * 0.65, false);
+        } else if (order === 0.5) {
+          drawSeg(0, 0, Math.max(1.4, w * 0.72), true);
+        } else {
+          drawSeg(0, 0, w, false);
+        }
+      } else {
+        drawCPKSphere(ctx, it.p.sx, it.p.sy, it.p.r, it.p.el, alpha);
+      }
+    }
+    ctx.restore();
+  }
+
+  // =========================================================================
+  // 7 LEVELS
+  // =========================================================================
+  const Q_MIN = -3.4, Q_MAX = 3.4;
+  const P_MIN = -4.2, P_MAX = 4.2;
+
+  const LEVELS = [
+    {
+      budget: 2000, startQ: -0.9, startP: 0.4, defaultT: 240, maxSafeDt: 3.0,
+      invScale: 8.8, prevScale: 16.5,
+      V: (q) => 0.42 * q * q,
+      dV: (q) => 0.84 * q,
+      buildState: buildWaterBendState,
+      viewRot: (t, ph) => ({ rx: 0.12, ry: Math.sin(t * 0.7 + ph) * 0.25, rz: 0 }),
+      invaders: [
+        { q: -2.0, p: -1.1 }, { q: -1.3, p: 1.1 }, { q: 0.0, p: 1.7 },
+        { q: 0.0, p: -1.7 }, { q: 1.4, p: -0.4 }, { q: 2.2, p: 1.0 }
+      ]
+    },
+    {
+      budget: 2600, startQ: -1.6, startP: 0.2, defaultT: 260, maxSafeDt: 2.9,
+      invScale: 8.8, prevScale: 16.5,
+      V: (q) => 0.34 * Math.pow(q * q - 2.6, 2) + 0.05 * q,
+      dV: (q) => 1.36 * q * (q * q - 2.6) + 0.05,
+      buildState: buildAmmoniaInversionState,
+      viewRot: (t, ph) => ({ rx: 0.32, ry: t * 0.65 + ph, rz: 0 }),
+      invaders: [
+        { q: -1.65, p: 1.35 }, { q: -1.65, p: -1.35 },
+        { q: 0.0, p: 1.45 }, { q: 0.0, p: -1.45 },
+        { q: 1.65, p: 0.0 }, { q: 1.65, p: 1.5 }, { q: 1.65, p: -1.5 }, { q: 2.45, p: 0.4 }
+      ]
+    },
+    {
+      budget: 3000, startQ: -1.8, startP: 0.2, defaultT: 300, maxSafeDt: 2.9,
+      invScale: 7.8, prevScale: 14.5,
+      V: (q) => {
+        const wall = 0.045 * Math.pow(q, 4);
+        const anti = -2.4 * Math.exp(-Math.pow(q / 0.58, 2));
+        const gL   = -1.7 * Math.exp(-Math.pow((q + 1.85) / 0.55, 2));
+        const gR   = -1.7 * Math.exp(-Math.pow((q - 1.85) / 0.55, 2));
+        return wall + anti + gL + gR + 2.8;
+      },
+      dV: (q) => {
+        const wall = 0.18 * Math.pow(q, 3);
+        const dA = 2.4 * (2 * q / (0.58 * 0.58)) * Math.exp(-Math.pow(q / 0.58, 2));
+        const dL = 1.7 * (2 * (q + 1.85) / (0.55 * 0.55)) * Math.exp(-Math.pow((q + 1.85) / 0.55, 2));
+        const dR = 1.7 * (2 * (q - 1.85) / (0.55 * 0.55)) * Math.exp(-Math.pow((q - 1.85) / 0.55, 2));
+        return wall + dA + dL + dR;
+      },
+      buildState: buildButaneState,
+      viewRot: (t, ph) => ({ rx: 0.25, ry: 0.42 + Math.sin(t * 0.5 + ph) * 0.2, rz: 0 }),
+      invaders: [
+        { q: -1.85, p: 1.3 }, { q: -1.85, p: -1.3 },
+        { q: -0.95, p: 1.4 }, { q: 0.0, p: 0.0 }, { q: 0.0, p: -1.5 },
+        { q: 0.95, p: 1.4 }, { q: 1.85, p: 1.2 }, { q: 1.85, p: -1.2 }
+      ]
+    },
+    {
+      budget: 2600, startQ: -1.55, startP: 0.25, defaultT: 300, maxSafeDt: 2.8,
+      invScale: 7.4, prevScale: 13.5,
+      V: (q) => 0.28 * Math.pow(q * q - 2.35, 2),
+      dV: (q) => 1.12 * q * (q * q - 2.35),
+      buildState: buildProtonTransferState,
+      viewRot: (t, ph) => ({ rx: t * 0.55 + ph, ry: 0.16, rz: 0 }),
+      invaders: [
+        { q: -1.55, p: 1.4 }, { q: -1.55, p: -1.4 },
+        { q: 0.0, p: 1.35 }, { q: 0.0, p: -1.35 },
+        { q: 1.55, p: 0.0 }, { q: 1.55, p: 1.45 }, { q: 1.55, p: -1.45 }
+      ]
+    },
+    {
+      budget: 3200, startQ: -2.0, startP: 0.15, defaultT: 300, maxSafeDt: 2.8,
+      invScale: 7.2, prevScale: 12.6,
+      V: (q) => {
+        const wall = 0.045 * Math.pow(q, 4);
+        const w1 = -3.3 * Math.exp(-Math.pow((q + 2.0) / 0.7, 2));
+        const ts =  1.15 * Math.exp(-Math.pow(q / 0.65, 2));
+        const w2 = -3.1 * Math.exp(-Math.pow((q - 2.0) / 0.7, 2));
+        return wall + w1 + ts + w2 + 3.5;
+      },
+      dV: (q) => {
+        const wall = 0.18 * Math.pow(q, 3);
+        const d1 =  3.3 * (2 * (q + 2.0) / (0.7 * 0.7)) * Math.exp(-Math.pow((q + 2.0) / 0.7, 2));
+        const dts = -1.15 * (2 * q / (0.65 * 0.65)) * Math.exp(-Math.pow(q / 0.65, 2));
+        const d2 =  3.1 * (2 * (q - 2.0) / (0.7 * 0.7)) * Math.exp(-Math.pow((q - 2.0) / 0.7, 2));
+        return wall + d1 + dts + d2;
+      },
+      buildState: buildSN2State,
+      viewRot: (t, ph) => ({ rx: t * 0.6 + ph, ry: 0.18, rz: 0 }),
+      invaders: [
+        { q: -2.05, p: 1.5 }, { q: -2.05, p: -1.4 }, { q: -0.95, p: 1.4 },
+        { q: 0.0, p: 1.55 }, { q: 0.0, p: -1.55 }, { q: 1.05, p: -1.2 },
+        { q: 2.05, p: 0.0 }, { q: 2.05, p: 1.6 }, { q: 2.05, p: -1.6 }
+      ]
+    },
+    {
+      budget: 3600, startQ: -2.15, startP: 0.15, defaultT: 300, maxSafeDt: 2.75,
+      invScale: 6.7, prevScale: 11.8,
+      V: (q) => {
+        const wall = 0.042 * Math.pow(q, 4);
+        const rWell = -3.3 * Math.exp(-Math.pow((q + 2.15) / 0.62, 2));
+        const intW  = -1.5 * Math.exp(-Math.pow(q / 0.48, 2));
+        const pWell = -3.5 * Math.exp(-Math.pow((q - 2.15) / 0.62, 2));
+        return wall + rWell + intW + pWell + 3.8;
+      },
+      dV: (q) => {
+        const wall = 0.168 * Math.pow(q, 3);
+        const dR = 3.3 * (2 * (q + 2.15) / (0.62 * 0.62)) * Math.exp(-Math.pow((q + 2.15) / 0.62, 2));
+        const dI = 1.5 * (2 * q / (0.48 * 0.48)) * Math.exp(-Math.pow(q / 0.48, 2));
+        const dP = 3.5 * (2 * (q - 2.15) / (0.62 * 0.62)) * Math.exp(-Math.pow((q - 2.15) / 0.62, 2));
+        return wall + dR + dI + dP;
+      },
+      buildState: buildSN1State,
+      viewRot: (t, ph) => ({ rx: t * 0.55 + ph, ry: 0.18, rz: 0 }),
+      invaders: [
+        { q: -2.15, p: 1.5 }, { q: -1.1, p: 1.45 },
+        { q: 0.0, p: 0.0 }, { q: 0.0, p: 1.4 },
+        { q: 1.1, p: 1.45 }, { q: 1.1, p: -1.35 },
+        { q: 2.15, p: 0.0 }, { q: 2.15, p: 1.6 }, { q: 2.15, p: -1.5 }
+      ]
+    },
+    {
+      budget: 3400, startQ: -1.9, startP: 0.2, defaultT: 300, maxSafeDt: 2.75,
+      invScale: 7.4, prevScale: 13.5,
+      V: (q) => {
+        const wall = 0.045 * Math.pow(q, 4);
+        const rWell = -1.7 * Math.exp(-Math.pow((q + 1.85) / 0.72, 2));
+        const ts    =  1.35 * Math.exp(-Math.pow((q + 0.2) / 0.58, 2));
+        const pWell = -3.7 * Math.exp(-Math.pow((q - 1.85) / 0.75, 2));
+        return wall + rWell + ts + pWell + 3.9;
+      },
+      dV: (q) => {
+        const wall = 0.18 * Math.pow(q, 3);
+        const dR  =  1.7 * (2 * (q + 1.85) / (0.72 * 0.72)) * Math.exp(-Math.pow((q + 1.85) / 0.72, 2));
+        const dTS = -1.35 * (2 * (q + 0.2) / (0.58 * 0.58)) * Math.exp(-Math.pow((q + 0.2) / 0.58, 2));
+        const dP  =  3.7 * (2 * (q - 1.85) / (0.75 * 0.75)) * Math.exp(-Math.pow((q - 1.85) / 0.75, 2));
+        return wall + dR + dTS + dP;
+      },
+      buildState: buildDielsAlderState,
+      viewRot: (t, ph) => ({ rx: 0.45 + Math.sin(t * 0.6 + ph) * 0.25, ry: 0.28, rz: 0 }),
+      invaders: [
+        { q: -1.85, p: 1.3 }, { q: -1.85, p: -1.3 },
+        { q: -0.2, p: 1.5 }, { q: -0.2, p: -1.5 },
+        { q: 1.85, p: 0.0 }, { q: 1.85, p: 1.8 }, { q: 1.85, p: -1.8 }, { q: 2.6, p: 0.5 }
+      ]
+    }
+  ];
+
+  // =========================================================================
+  // GAME STATE
+  // =========================================================================
+  const urlParams = new URLSearchParams(window.location.search);
+  const initLvl = Math.max(0, Math.min(LEVELS.length - 1, (parseInt(urlParams.get('level'), 10) || 1) - 1));
+  let levelIdx = initLvl;
+  let highestUnlocked = initLvl;
+  let sandboxMode = urlParams.get('mode') === 'sandbox';
+
+  let walker = { q: -0.9, p: 0.4, heading: 0, roll: 0 };
+  let trail = [];
+  let extraWalkers = [];
+  let hotReplica = null;
+  let swapFlash = null;
+  let hills = [];
+  let invaders = [];
+  let clashes = [];
+  let bursts = [];
+  let debris = [];
+
+  let stepsLeft = 2000;
+  let temperature = 240;
+  let dtFs = 1.8;
+  let stability = 100;
+  let shakeAmp = 0;
+  let exploded = false;
+
+  let autoMeta = false;
+  let autoMetaTimer = 0;
+  let paused = false;
+  let gameOver = false;
+  let animTime = 0;
+
+  let dragging = false;
+  let dragStartPx = null;
+  let springTargetQ = null;
+  let springTargetP = null;
+
+  function capRank() { return sandboxMode ? 99 : Math.max(levelIdx, highestUnlocked); }
+  function hasThermostat()  { return capRank() >= 1; }
+  function hasMC()          { return capRank() >= 2; }
+  function hasSteered()     { return capRank() >= 3; }
+  function hasREMD()        { return capRank() >= 3; }
+  function hasMeta()        { return capRank() >= 4; }
+  function hasAutoMeta()    { return capRank() >= 5; }
+  function hasMultiWalker() { return capRank() >= 5; }
+
+  // DOM
+  const potCanvas = document.getElementById('pot-canvas');
+  const prevCanvas = document.getElementById('mol-preview');
+  const phaseCanvas = document.getElementById('phase-canvas');
+  const potCtx = potCanvas.getContext('2d');
+  const prevCtx = prevCanvas.getContext('2d');
+  const phaseCtx = phaseCanvas.getContext('2d');
+
+  const hudSampled = document.getElementById('hud-sampled');
+  const hudSteps = document.getElementById('hud-steps');
+  const hudTemp = document.getElementById('hud-temp');
+  const hudState = document.getElementById('hud-state');
+  const hudStabPct = document.getElementById('hud-stab-pct');
+  const hudStabBar = document.getElementById('hud-stab-bar');
+  const potTitle = document.getElementById('pot-title');
+  const phaseHint = document.getElementById('phase-hint');
+  const toastMsg = document.getElementById('toast-msg');
+  const unlockText = document.getElementById('unlock-text');
+  const unlockHint = document.getElementById('unlock-hint');
+  const steeredBadge = document.getElementById('steered-badge');
+
+  const btnHill = document.getElementById('btn-hill');
+  const btnMc = document.getElementById('btn-mc');
+  const btnRemd = document.getElementById('btn-remd');
+  const btnWalkers = document.getElementById('btn-walkers');
+  const btnAutoMeta = document.getElementById('btn-auto-meta');
+  const btnClearBias = document.getElementById('btn-clear-bias');
+  const btnSandbox = document.getElementById('btn-sandbox');
+  const btnReset = document.getElementById('btn-reset');
+  const btnShare = document.getElementById('btn-share');
+  const btnPause = document.getElementById('btn-pause');
+  const slTemp = document.getElementById('sl-temp');
+  const lblTemp = document.getElementById('lbl-temp');
+  const valTemp = document.getElementById('val-temp');
+  const slDt = document.getElementById('sl-dt');
+  const valDt = document.getElementById('val-dt');
+
+  const overlay = document.getElementById('overlay');
+  const ovBadge = document.getElementById('ov-badge');
+  const ovTitle = document.getElementById('ov-title');
+  const ovDesc = document.getElementById('ov-desc');
+  const ovCov = document.getElementById('ov-cov');
+  const ovSteps = document.getElementById('ov-steps');
+  const ovNext = document.getElementById('ov-next');
+  const ovRetry = document.getElementById('ov-retry');
+  const ovTermHead = document.getElementById('ov-term-head');
+  const ovTermQuote = document.getElementById('ov-term-quote');
+
+  const TERMINATION_QUOTES = {
+    win: [
+      { head: 'Normal termination of Gaussian 26 (l9999.exe)', quote: '"Every minimum is a local minimum until proven otherwise — nice sampling!" (PhaseSpace-G26)' },
+      { head: 'GROMACS: mdrun, version 2026.1 — Finished cleanly', quote: 'GROMACS reminds you: "It\'s just a jump to the left, and then a step to the right." (Rocky Horror / Monte Carlo)' },
+      { head: 'Normal termination of PhaseSpaceInvaders (l9999)', quote: '"In theory, theory and practice are the same. In MD, you need Metadynamics." (J. Yogi & M. Parrinello)' },
+      { head: 'GROMACS: mdrun — Finished with 0 LINCS warnings', quote: 'GROMACS reminds you: "A well-sampled free energy surface is a thing of beauty." (gcq#42)' },
+      { head: 'Normal termination of Gaussian 26 at 300.0 K', quote: '"Boltzmann smiled upon your trajectory today. Go publish before Reviewer 2 wakes up."' }
+    ],
+    crash: [
+      { head: 'Fatal error: Too many LINCS warnings (1001)', quote: 'GROMACS reminds you: "Your simulation is blowing up! Check your Δt and your life choices." (gcq#404)' },
+      { head: 'Error termination via Lnk1e in l502.exe (NaN forces)', quote: '"Nothing travels faster than light, except a water molecule at Δt = 4.5 fs." (Gaussian Crash Fortune)' },
+      { head: 'Fatal error: Atom 1 (O) moved more than the box size', quote: 'GROMACS reminds you: "Step 137: Your H₂O ship has officially entered low Earth orbit." (mdrun.log)' },
+      { head: 'Error termination request processed by link 9999', quote: '"Have you tried turning the Langevin thermostat off and on again?" (Computational Chemist\'s Prayer)' },
+      { head: 'Fatal error: One or more water molecules can not be settled', quote: 'GROMACS reminds you: "If at first you don\'t succeed, halve the time step and pray." (gcq#911)' }
+    ],
+    timeout: [
+      { head: 'SLURM: Job step aborted — Walltime / CPU limit exceeded', quote: '"Ergodicity is guaranteed as t → ∞. Unfortunately, your grant ends on Friday." (Metacentrum Wisdom)' },
+      { head: 'Error termination via Lnk1e in l9999.exe — MaxCycles exceeded', quote: 'GROMACS reminds you: "The molecule spent 100 ns admiring the bottom of the same local minimum." (gcq#108)' },
+      { head: 'GROMACS: mdrun — Reached nsteps without crossing barrier', quote: '"Boltzmann weeps quietly at your sampling. Next time bring Metadynamics or higher T!" (md.log)' },
+      { head: 'Error termination: Optimization / Sampling incomplete', quote: '"A watched trajectory never crosses the transition state." (Ancient MD Proverb)' }
+    ]
+  };
+
+  function renderTerminationQuote(kind) {
+    const pool = TERMINATION_QUOTES[kind] || TERMINATION_QUOTES.win;
+    const pick = pool[Math.floor(Math.random() * pool.length)];
+    ovTermHead.textContent = pick.head;
+    ovTermQuote.textContent = pick.quote;
+  }
+
+  let toastTimeout = null;
+  function showToast(msg) {
+    toastMsg.textContent = msg;
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => { toastMsg.textContent = ''; }, 2800);
+  }
+
+  function applyTranslations() {
+    const t = tr();
+    document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+    document.getElementById('hdr-pill').textContent = t.pill;
+    document.getElementById('hdr-sub').textContent = t.subtitle;
+    btnShare.textContent = t.shareBtn;
+    btnSandbox.textContent = sandboxMode ? t.modeSandbox : t.modeCampaign;
+    btnReset.textContent = t.reset;
+    document.getElementById('unlock-badge').textContent = t.newMethod;
+
+    document.getElementById('lbl-hud-sampled').textContent = t.hudSampled;
+    document.getElementById('lbl-hud-steps').textContent = t.hudSteps;
+    document.getElementById('lbl-hud-temp').textContent = t.hudTemp;
+    document.getElementById('lbl-hud-state').textContent = t.hudState;
+    document.getElementById('lbl-hud-stab').textContent = t.hudStab;
+
+    document.getElementById('lbl-arsenal').textContent = t.arsenal;
+    document.getElementById('lbl-integrator').textContent = t.integrator;
+    document.getElementById('lbl-kick').textContent = t.kick;
+    document.getElementById('lbl-dt').textContent = t.dtLabel;
+    btnClearBias.textContent = t.clearBias;
+    btnPause.textContent = paused ? t.resume : t.pause;
+
+    document.getElementById('lbl-ov-cov').textContent = t.ovCov;
+    document.getElementById('lbl-ov-steps').textContent = t.ovSteps;
+    ovRetry.textContent = t.ovRetry;
+
+    document.getElementById('footer-google').innerHTML = t.footerGoogle;
+    document.getElementById('footer-podcast').innerHTML = t.footerPodcast;
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.lang === lang);
+    });
+    document.querySelectorAll('.lvl-btn').forEach((b, i) => {
+      b.textContent = t.tabs[i];
+    });
+
+    const Lmeta = t.levels[levelIdx];
+    potTitle.textContent = `${Lmeta.name} — ${Lmeta.subtitle}`;
+    unlockText.textContent = Lmeta.unlockTitle;
+    unlockHint.textContent = Lmeta.unlockHint;
+
+    // Refresh invader labels in current language
+    const L = LEVELS[levelIdx];
+    for (const inv of invaders) {
+      inv.mol = L.buildState(inv.baseQ);
+    }
+
+    syncCapabilityUI();
+  }
+
+  function syncCapabilityUI() {
+    const t = tr();
+    btnSandbox.textContent = sandboxMode ? t.modeSandbox : t.modeCampaign;
+
+    slTemp.disabled = !hasThermostat();
+    lblTemp.textContent = hasThermostat() ? t.tempUnlocked : t.tempLocked;
+
+    btnMc.disabled = !hasMC();
+    btnMc.textContent = hasMC() ? t.mcUnlocked : t.mcLocked;
+
+    steeredBadge.textContent = hasSteered() ? t.steeredUnlocked : t.steeredLocked;
+
+    btnRemd.disabled = !hasREMD();
+    if (!hasREMD()) {
+      hotReplica = null;
+      btnRemd.textContent = t.remdLocked;
+    } else {
+      btnRemd.textContent = hotReplica ? t.remdOn : t.remdOff;
+    }
+
+    btnWalkers.disabled = !hasMultiWalker();
+    if (!hasMultiWalker()) {
+      extraWalkers = [];
+      btnWalkers.textContent = t.walkersLocked;
+    } else {
+      btnWalkers.textContent = t.walkersUnlocked(1 + extraWalkers.length);
+    }
+
+    btnHill.disabled = !hasMeta();
+    btnClearBias.disabled = !hasMeta();
+    btnHill.textContent = hasMeta() ? t.metaUnlocked : t.metaLocked;
+
+    btnAutoMeta.disabled = !hasAutoMeta();
+    if (!hasAutoMeta()) {
+      autoMeta = false;
+      btnAutoMeta.textContent = t.autoMetaLocked;
+    } else {
+      btnAutoMeta.textContent = autoMeta ? t.autoMetaOn : t.autoMetaOff;
+    }
+
+    const hints = [];
+    if (hasMeta()) hints.push(t.hintMeta);
+    if (hasSteered()) hints.push(t.hintSteered);
+    if (hasREMD()) hints.push(t.hintRemd);
+    if (hasMultiWalker()) hints.push(t.hintWalkers);
+    if (hints.length === 0) hints.push(t.hintBasic);
+    phaseHint.textContent = `${t.phaseSpace} — ${hints.join(' · ')}`;
+
+    document.querySelectorAll('.lvl-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === levelIdx);
+    });
+  }
+
+  function spawnHotReplica() {
+    const L = LEVELS[levelIdx];
+    hotReplica = { q: -L.startQ * 0.5, p: 1.8, heading: 0, roll: 0, T: 780, trail: [] };
+  }
+
+  function attemptREMDSwap() {
+    if (gameOver || !hasREMD()) return;
+    const t = tr();
+    if (!hotReplica) {
+      spawnHotReplica();
+      syncCapabilityUI();
+      showToast(t.toastRemdStart);
+      return;
+    }
+    const betaCold = 220 / Math.max(20, temperature);
+    const betaHot = 220 / hotReplica.T;
+    const arg = (betaCold - betaHot) * (V_total(walker.q) - V_total(hotReplica.q));
+    const prob = arg >= 0 ? 1 : Math.exp(arg);
+
+    stepsLeft = Math.max(0, stepsLeft - 15);
+    if (Math.random() < prob) {
+      const oldWq = walker.q, oldWp = walker.p;
+      const oldHq = hotReplica.q, oldHp = hotReplica.p;
+      const scaleToCold = Math.sqrt(Math.max(20, temperature) / hotReplica.T);
+      const scaleToHot = Math.sqrt(hotReplica.T / Math.max(20, temperature));
+
+      walker.q = oldHq;
+      walker.p = Math.max(P_MIN, Math.min(P_MAX, oldHp * scaleToCold));
+      hotReplica.q = oldWq;
+      hotReplica.p = Math.max(P_MIN, Math.min(P_MAX, oldWp * scaleToHot));
+
+      trail.push({ q: walker.q, p: walker.p, break: true });
+      hotReplica.trail.push({ q: hotReplica.q, p: hotReplica.p, break: true });
+      swapFlash = { q1: oldWq, p1: oldWp, q2: oldHq, p2: oldHp, alpha: 1.0 };
+      bursts.push({ q: walker.q, p: walker.p, r: 8, maxR: 54, alpha: 1, color: 'mc' });
+      showToast(t.toastRemdAcc((prob * 100).toFixed(0)));
+    } else {
+      bursts.push({ q: hotReplica.q, p: hotReplica.p, r: 6, maxR: 32, alpha: 0.8, color: 'reject' });
+      showToast(t.toastRemdRej((prob * 100).toFixed(0)));
+    }
+  }
+
+  function cycleWalkers() {
+    if (gameOver || !hasMultiWalker()) return;
+    const t = tr();
+    if (extraWalkers.length < 2) {
+      const idx = extraWalkers.length;
+      extraWalkers.push({
+        q: Math.max(Q_MIN + 0.4, Math.min(Q_MAX - 0.4, walker.q + (idx === 0 ? 1.1 : -1.1))),
+        p: (idx === 0 ? 1.2 : -1.2),
+        heading: 0, roll: 0, trail: [],
+        hue: idx === 0 ? '#06b6d4' : '#10b981'
+      });
+      showToast(t.toastWalkersAdd(1 + extraWalkers.length));
+    } else {
+      extraWalkers = [];
+      showToast(t.toastWalkersReset);
+    }
+    syncCapabilityUI();
+  }
+
+  function loadLevel(idx) {
+    levelIdx = idx;
+    const L = LEVELS[levelIdx];
+    walker = { q: L.startQ, p: L.startP, heading: 0, roll: 0 };
+    trail = [];
+    extraWalkers = [];
+    hotReplica = null;
+    swapFlash = null;
+    hills = [];
+    clashes = [];
+    bursts = [];
+    debris = [];
+    stepsLeft = L.budget;
+    stability = 100;
+    shakeAmp = 0;
+    exploded = false;
+    gameOver = false;
+    paused = false;
+    autoMeta = false;
+
+    temperature = L.defaultT;
+    slTemp.value = temperature;
+    valTemp.textContent = `${temperature} K`;
+
+    if (dtFs > 2.5) {
+      dtFs = 1.8;
+      slDt.value = dtFs;
+      valDt.textContent = `${dtFs.toFixed(1)} fs`;
+    }
+
+    overlay.classList.add('hidden');
+    invaders = L.invaders.map((inv, i) => ({
+      baseQ: inv.q, baseP: inv.p, q: inv.q, p: inv.p,
+      sampled: false, phase: i * 1.17, mol: L.buildState(inv.q)
+    }));
+
+    if (levelIdx === 3) spawnHotReplica();
+
+    applyTranslations();
+    updateUrlParams();
+    showToast(tr().toastLoaded(tr().levels[levelIdx].name));
+  }
+
+  // =========================================================================
+  // SIMULATION EXPLOSION ENGINE
+  // =========================================================================
+  function triggerExplosion(code, reason) {
+    if (gameOver) return;
+    exploded = true;
+    gameOver = true;
+    stability = 0;
+    shakeAmp = 18;
+
+    const elements = ['O', 'H', 'H', 'P', 'O', 'H', 'C'];
+    for (let i = 0; i < elements.length; i++) {
+      const ang = (i / elements.length) * Math.PI * 2 + Math.random() * 0.4;
+      const spd = 0.06 + Math.random() * 0.14;
+      debris.push({
+        el: elements[i], q: walker.q, p: walker.p,
+        vq: Math.cos(ang) * spd, vp: Math.sin(ang) * spd * 1.3,
+        alpha: 1, scale: i < 3 ? 11.5 : 6.5
+      });
+    }
+    bursts.push({ q: walker.q, p: walker.p, r: 8, maxR: 110, alpha: 1, color: 'reject' });
+    bursts.push({ q: walker.q, p: walker.p, r: 2, maxR: 75, alpha: 1, color: 'spring' });
+
+    setTimeout(() => {
+      const sampledCount = invaders.filter(i => i.sampled).length;
+      const pct = Math.round((sampledCount / invaders.length) * 100);
+      ovBadge.textContent = code;
+      ovBadge.className = 'ov-badge err font-mono';
+      ovTitle.textContent = tr().crashTitle;
+      ovDesc.textContent = reason;
+      ovCov.textContent = `${pct}%`;
+      ovSteps.textContent = `${Math.ceil(stepsLeft)}`;
+      renderTerminationQuote('crash');
+      ovNext.style.display = 'none';
+      overlay.classList.remove('hidden');
+    }, 520);
+  }
+
+  // =========================================================================
+  // PHYSICS
+  // =========================================================================
+  function V_bias(q) {
+    let sum = 0;
+    for (const h of hills) {
+      const dq = q - h.q;
+      sum += h.h * Math.exp(-(dq * dq) / (2 * h.sigma * h.sigma));
+    }
+    return sum;
+  }
+
+  function dV_bias(q) {
+    let sum = 0;
+    for (const h of hills) {
+      const dq = q - h.q;
+      const s2 = h.sigma * h.sigma;
+      sum += h.h * (-dq / s2) * Math.exp(-(dq * dq) / (2 * s2));
+    }
+    return sum;
+  }
+
+  function V_total(q) { return LEVELS[levelIdx].V(q) + V_bias(q); }
+
+  function force(q) {
+    let f = -LEVELS[levelIdx].dV(q) - dV_bias(q);
+    if (dragging && hasSteered() && springTargetQ !== null) {
+      f += -4.8 * (q - springTargetQ);
+    }
+    if (q < Q_MIN + 0.15) f += 18 * (Q_MIN + 0.15 - q);
+    if (q > Q_MAX - 0.15) f -= 18 * (q - (Q_MAX - 0.15));
+    return f;
+  }
+
+  function randNormal() {
+    let u = 0, v = 0;
+    while (u === 0) u = Math.random();
+    while (v === 0) v = Math.random();
+    return Math.sqrt(-2.0 * Math.log(u)) * Math.cos(2.0 * Math.PI * v);
+  }
+
+  function dropHill(qPos) {
+    if (gameOver || !hasMeta()) return;
+    hills.push({ q: qPos, h: 0.44, sigma: 0.34 });
+    if (hills.length > 75) hills.shift();
+    bursts.push({ q: qPos, p: walker.p, r: 6, maxR: 38, alpha: 0.9, color: 'meta' });
+    if (V_bias(qPos) > 4.8) {
+      stability = Math.max(0, stability - 12);
+      shakeAmp = Math.max(shakeAmp, 5);
+      showToast(tr().toastHillWarn);
+    } else {
+      showToast(tr().toastHill(qPos.toFixed(2)));
+    }
+  }
+
+  function attemptMonteCarlo() {
+    if (gameOver || !hasMC()) return;
+    const t = tr();
+    const unsampled = invaders.filter(i => !i.sampled);
+    let candQ = Q_MIN + 0.4 + Math.random() * (Q_MAX - Q_MIN - 0.8);
+    let candP = (Math.random() - 0.5) * 4.0;
+    if (unsampled.length > 0 && Math.random() < 0.55) {
+      const target = unsampled[Math.floor(Math.random() * unsampled.length)];
+      candQ = Math.max(Q_MIN + 0.2, Math.min(Q_MAX - 0.2, target.q + randNormal() * 0.55));
+      candP = Math.max(P_MIN + 0.3, Math.min(P_MAX - 0.3, target.p + randNormal() * 0.55));
+    }
+    const oldE = 0.5 * walker.p * walker.p + V_total(walker.q);
+    const newE = 0.5 * candP * candP + V_total(candQ);
+    const dE = newE - oldE;
+    const kT = Math.max(0.08, temperature / 220);
+    const accProb = dE <= 0 ? 1 : Math.exp(-dE / kT);
+    stepsLeft = Math.max(0, stepsLeft - 25);
+    if (Math.random() < accProb) {
+      walker.q = candQ; walker.p = candP;
+      trail.push({ q: walker.q, p: walker.p, break: true });
+      bursts.push({ q: candQ, p: candP, r: 8, maxR: 48, alpha: 1, color: 'mc' });
+      showToast(t.toastMcAcc((accProb * 100).toFixed(0)));
+    } else {
+      bursts.push({ q: candQ, p: candP, r: 6, maxR: 28, alpha: 0.7, color: 'reject' });
+      showToast(t.toastMcRej(dE.toFixed(2), (accProb * 100).toFixed(0)));
+    }
+  }
+
+  function stepMD() {
+    if (shakeAmp > 0.2) shakeAmp *= 0.88; else shakeAmp = 0;
+    for (let i = bursts.length - 1; i >= 0; i--) {
+      bursts[i].r += 2.4; bursts[i].alpha -= 0.04;
+      if (bursts[i].alpha <= 0) bursts.splice(i, 1);
+    }
+    for (const d of debris) {
+      d.q += d.vq; d.p += d.vp; d.alpha = Math.max(0, d.alpha - 0.012);
+    }
+
+    if (paused || gameOver) return;
+
+    const L = LEVELS[levelIdx];
+    const t = tr();
+    const dt = dtFs * 0.014;
+    const kT = temperature / 300.0;
+    const gamma = 0.18;
+
+    const prevQ = walker.q, prevP = walker.p;
+    const f1 = force(walker.q);
+    let pHalf = walker.p + 0.5 * dt * f1;
+    let qNew = walker.q + dt * pHalf;
+
+    let crashCode = null, crashReason = null;
+
+    if (dtFs > L.maxSafeDt) {
+      const excess = dtFs - L.maxSafeDt;
+      pHalf *= 1 + excess * 0.045;
+      stability -= excess * 0.55;
+      shakeAmp = Math.max(shakeAmp, excess * 2.2);
+
+      if (Math.random() < 0.03 * excess && clashes.length < 4) {
+        clashes.push({
+          q: Q_MIN + 0.5 + Math.random() * (Q_MAX - Q_MIN - 1.0),
+          p: (Math.random() - 0.5) * 5.2,
+          vx: (Math.random() - 0.5) * 0.035,
+          vy: (Math.random() - 0.5) * 0.035,
+          rot: Math.random() * 6
+        });
+      }
+      if (dtFs >= 4.0 && Math.random() < 0.025 * (dtFs - 3.6)) {
+        crashCode = 'LINCS WARNING · NaN FORCES';
+        crashReason = t.crashDt(dtFs.toFixed(1));
+      }
+      if (stability <= 0 && !crashCode) {
+        crashCode = 'ENERGY DRIFT · BLOW-UP';
+        crashReason = t.crashDrift(dtFs.toFixed(1));
+      }
+    } else {
+      stability = Math.min(100, stability + 0.14);
+    }
+
+    if (dragging && hasSteered() && springTargetQ !== null) {
+      const stretch = Math.abs(walker.q - springTargetQ);
+      if (stretch > 1.8 && dtFs > 2.3) {
+        stability -= 0.45 * (stretch - 1.5);
+        shakeAmp = Math.max(shakeAmp, 2.5);
+        if (stability <= 0 && !crashCode) {
+          crashCode = 'STEERED MD · BOND RUPTURE';
+          crashReason = t.crashSteered;
+        }
+      }
+    }
+
+    if (temperature >= 750 && dtFs >= 2.7) {
+      stability -= 0.35;
+      if (stability <= 0 && !crashCode) {
+        crashCode = 'THERMAL RUNAWAY';
+        crashReason = t.crashThermal(temperature, dtFs.toFixed(1));
+      }
+    }
+
+    const c = Math.exp(-gamma * dt);
+    const sigmaP = Math.sqrt(kT * (1 - c * c));
+    pHalf = c * pHalf + sigmaP * randNormal();
+
+    const f2 = force(qNew);
+    let pNew = pHalf + 0.5 * dt * f2;
+
+    if (Math.abs(pNew) > P_MAX * 1.45 || Math.abs(qNew) > Q_MAX * 1.35) {
+      if (!crashCode) {
+        crashCode = 'SHAKE / LINCS FAILURE';
+        crashReason = t.crashShake(L.maxSafeDt.toFixed(1));
+      }
+    }
+
+    if (crashCode) {
+      triggerExplosion(crashCode, crashReason);
+      return;
+    }
+
+    walker.q = Math.max(Q_MIN + 0.05, Math.min(Q_MAX - 0.05, qNew));
+    walker.p = Math.max(P_MIN, Math.min(P_MAX, pNew));
+
+    const dq = walker.q - prevQ, dp = -(walker.p - prevP);
+    if (Math.hypot(dq, dp) > 0.002) {
+      const targetAngle = Math.atan2(dp, dq);
+      let diff = targetAngle - walker.heading;
+      while (diff > Math.PI) diff -= Math.PI * 2;
+      while (diff < -Math.PI) diff += Math.PI * 2;
+      walker.heading += diff * 0.18;
+    }
+    walker.roll = Math.sin(animTime * 2.2) * 0.28;
+
+    trail.push({ q: walker.q, p: walker.p, break: false });
+    if (trail.length > 260) trail.shift();
+
+    if (swapFlash) {
+      swapFlash.alpha -= 0.04;
+      if (swapFlash.alpha <= 0) swapFlash = null;
+    }
+
+    const stepAuxWalker = (wObj, tempK) => {
+      const pQ = wObj.q, pP = wObj.p;
+      const auxF = (q) => {
+        let f = -L.dV(q) - dV_bias(q);
+        if (q < Q_MIN + 0.15) f += 18 * (Q_MIN + 0.15 - q);
+        if (q > Q_MAX - 0.15) f -= 18 * (q - (Q_MAX - 0.15));
+        return f;
+      };
+      let ph = wObj.p + 0.5 * dt * auxF(wObj.q);
+      let qn = wObj.q + dt * ph;
+      const sigA = Math.sqrt((tempK / 300.0) * (1 - c * c));
+      ph = c * ph + sigA * randNormal();
+      let pn = ph + 0.5 * dt * auxF(qn);
+      wObj.q = Math.max(Q_MIN + 0.05, Math.min(Q_MAX - 0.05, qn));
+      wObj.p = Math.max(P_MIN, Math.min(P_MAX, pn));
+      const adq = wObj.q - pQ, adp = -(wObj.p - pP);
+      if (Math.hypot(adq, adp) > 0.002) {
+        const tgt = Math.atan2(adp, adq);
+        let df = tgt - wObj.heading;
+        while (df > Math.PI) df -= Math.PI * 2;
+        while (df < -Math.PI) df += Math.PI * 2;
+        wObj.heading += df * 0.18;
+      }
+      wObj.roll = Math.sin(animTime * 2.2 + 1.1) * 0.28;
+      wObj.trail.push({ q: wObj.q, p: wObj.p, break: false });
+      if (wObj.trail.length > 150) wObj.trail.shift();
+    };
+
+    if (hotReplica) stepAuxWalker(hotReplica, hotReplica.T);
+    for (const ew of extraWalkers) stepAuxWalker(ew, temperature);
+
+    if (autoMeta && hasAutoMeta()) {
+      autoMetaTimer++;
+      if (autoMetaTimer >= 28) {
+        autoMetaTimer = 0;
+        hills.push({ q: walker.q, h: 0.28, sigma: 0.32 });
+        for (const ew of extraWalkers) hills.push({ q: ew.q, h: 0.24, sigma: 0.32 });
+        while (hills.length > 75) hills.shift();
+      }
+    }
+
+    const activeSamplers = [walker, ...extraWalkers];
+    for (const inv of invaders) {
+      inv.q = inv.baseQ + Math.sin(animTime * 1.2 + inv.phase) * 0.06;
+      inv.p = inv.baseP + Math.cos(animTime * 1.2 + inv.phase) * 0.08;
+      if (!inv.sampled) {
+        for (const smp of activeSamplers) {
+          if (Math.hypot(smp.q - inv.q, (smp.p - inv.p) * 0.82) < 0.48) {
+            inv.sampled = true;
+            bursts.push({ q: inv.q, p: inv.p, r: 8, maxR: 52, alpha: 1, color: 'hit' });
+            showToast(t.toastSampled(inv.mol.label));
+            break;
+          }
+        }
+      }
+    }
+
+    for (let i = clashes.length - 1; i >= 0; i--) {
+      const cl = clashes[i];
+      cl.q += cl.vx; cl.p += cl.vy; cl.rot += 0.08;
+      if (cl.q < Q_MIN || cl.q > Q_MAX) cl.vx *= -1;
+      if (cl.p < P_MIN || cl.p > P_MAX) cl.vy *= -1;
+      if (Math.hypot(walker.q - cl.q, walker.p - cl.p) < 0.45) {
+        clashes.splice(i, 1);
+        stability -= 32;
+        shakeAmp = Math.max(shakeAmp, 9);
+        walker.p += (Math.random() - 0.5) * 2.4;
+        bursts.push({ q: walker.q, p: walker.p, r: 8, maxR: 48, alpha: 1, color: 'reject' });
+        showToast(t.toastClash);
+        if (stability <= 0) {
+          triggerExplosion('STERIC CLASH · r → 0', t.crashClash);
+          return;
+        }
+      }
+    }
+
+    const stepCost = 1 + (hotReplica ? 0.35 : 0) + extraWalkers.length * 0.45;
+    stepsLeft = Math.max(0, stepsLeft - stepCost);
+
+    const sampledCount = invaders.filter(i => i.sampled).length;
+    if (sampledCount === invaders.length) endGameWin();
+    else if (stepsLeft <= 0) endGameTimeout();
+  }
+
+  function endGameWin() {
+    gameOver = true;
+    const t = tr();
+    if (levelIdx + 1 > highestUnlocked && levelIdx + 1 < LEVELS.length) highestUnlocked = levelIdx + 1;
+    syncCapabilityUI();
+
+    const nextMeta = t.levels[levelIdx + 1];
+    ovBadge.textContent = t.winBadge;
+    ovBadge.className = 'ov-badge ok font-mono';
+    ovTitle.textContent = t.winTitle;
+    ovDesc.textContent = nextMeta
+      ? t.winDescNext(t.levels[levelIdx].name, nextMeta.unlockTitle)
+      : t.winDescFinal;
+    ovCov.textContent = '100%';
+    ovSteps.textContent = `${Math.ceil(stepsLeft)}`;
+    renderTerminationQuote('win');
+    ovNext.style.display = '';
+    ovNext.textContent = nextMeta ? t.ovNext(t.tabs[levelIdx + 1].replace(/^\d+\.\s*/, '')) : t.ovRestart;
+    overlay.classList.remove('hidden');
+  }
+
+  function endGameTimeout() {
+    gameOver = true;
+    const t = tr();
+    const sampledCount = invaders.filter(i => i.sampled).length;
+    const pct = Math.round((sampledCount / invaders.length) * 100);
+    ovBadge.textContent = t.timeoutBadge;
+    ovBadge.className = 'ov-badge warn font-mono';
+    ovTitle.textContent = t.timeoutTitle;
+    ovDesc.textContent = t.timeoutDesc(sampledCount, invaders.length);
+    ovCov.textContent = `${pct}%`;
+    ovSteps.textContent = '0';
+    renderTerminationQuote('timeout');
+    ovNext.style.display = 'none';
+    overlay.classList.remove('hidden');
+  }
+
+  // =========================================================================
+  // RENDERING
+  // =========================================================================
+  function getThemeColors() {
+    const isLight = document.documentElement.classList.contains('light');
+    return isLight ? {
+      bg: '#f8fafc', grid: 'rgba(15,23,42,0.08)', axis: 'rgba(15,23,42,0.28)',
+      text: '#334155', potTrue: '#64748b', potBias: '#2563eb',
+      biasFill: 'rgba(37,99,235,0.16)', contour: 'rgba(37,99,235,0.13)',
+      trail: '#2563eb', hit: '#16a34a', meta: '#2563eb',
+      mc: '#9333ea', reject: '#dc2626', spring: '#ea580c'
+    } : {
+      bg: '#0d1117', grid: 'rgba(148,163,184,0.10)', axis: 'rgba(148,163,184,0.34)',
+      text: '#cbd5e1', potTrue: '#94a3b8', potBias: '#38bdf8',
+      biasFill: 'rgba(56,189,248,0.18)', contour: 'rgba(56,189,248,0.14)',
+      trail: '#38bdf8', hit: '#4ade80', meta: '#38bdf8',
+      mc: '#c084fc', reject: '#f87171', spring: '#fb923c'
+    };
+  }
+
+  function resizeCanvases() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    for (const c of [potCanvas, prevCanvas, phaseCanvas]) {
+      const rect = c.getBoundingClientRect();
+      const w = Math.max(120, Math.floor(rect.width * dpr));
+      const h = Math.max(80, Math.floor(rect.height * dpr));
+      if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    }
+  }
+
+  function qToX(q, w) { return ((q - Q_MIN) / (Q_MAX - Q_MIN)) * w; }
+  function pToY(p, h) { return ((P_MAX - p) / (P_MAX - P_MIN)) * h; }
+  function xToQ(x, w) { return Q_MIN + (x / w) * (Q_MAX - Q_MIN); }
+  function yToP(y, h) { return P_MAX - (y / h) * (P_MAX - P_MIN); }
+
+  function drawPotential(T) {
+    const w = potCanvas.width, h = potCanvas.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    potCtx.clearRect(0, 0, w, h);
+    potCtx.fillStyle = T.bg;
+    potCtx.fillRect(0, 0, w, h);
+
+    const L = LEVELS[levelIdx];
+    const vMin = -0.3, vMax = 6.2;
+    const vToY = (v) => h - ((v - vMin) / (vMax - vMin)) * (h - 14 * dpr) - 6 * dpr;
+
+    potCtx.strokeStyle = T.grid;
+    potCtx.lineWidth = 1;
+    for (let v = 0; v <= 5; v += 1.5) {
+      const y = vToY(v);
+      potCtx.beginPath(); potCtx.moveTo(0, y); potCtx.lineTo(w, y); potCtx.stroke();
+    }
+
+    const steps = 160;
+    potCtx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
+      const x = (i / steps) * w;
+      const y = vToY(Math.min(vMax, V_total(q)));
+      if (i === 0) potCtx.moveTo(x, y); else potCtx.lineTo(x, y);
+    }
+    for (let i = steps; i >= 0; i--) {
+      const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
+      const x = (i / steps) * w;
+      const y = vToY(Math.min(vMax, L.V(q)));
+      potCtx.lineTo(x, y);
+    }
+    potCtx.closePath();
+    potCtx.fillStyle = T.biasFill;
+    potCtx.fill();
+
+    potCtx.save();
+    potCtx.setLineDash([5 * dpr, 4 * dpr]);
+    potCtx.strokeStyle = T.potTrue;
+    potCtx.lineWidth = 1.6 * dpr;
+    potCtx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
+      const x = (i / steps) * w;
+      const y = vToY(Math.min(vMax, L.V(q)));
+      if (i === 0) potCtx.moveTo(x, y); else potCtx.lineTo(x, y);
+    }
+    potCtx.stroke();
+    potCtx.restore();
+
+    potCtx.strokeStyle = T.potBias;
+    potCtx.lineWidth = 2.2 * dpr;
+    potCtx.beginPath();
+    for (let i = 0; i <= steps; i++) {
+      const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
+      const x = (i / steps) * w;
+      const y = vToY(Math.min(vMax, V_total(q)));
+      if (i === 0) potCtx.moveTo(x, y); else potCtx.lineTo(x, y);
+    }
+    potCtx.stroke();
+
+    if (!exploded) {
+      const wx = qToX(walker.q, w);
+      const wy = vToY(Math.min(vMax - 0.3, V_total(walker.q))) - 7 * dpr;
+      drawCPKMolecule(potCtx, WATER_SHIP, wx, wy, 5.4 * dpr, 0, 0, -Math.PI / 2, 1);
+    }
+
+    potCtx.fillStyle = T.text;
+    potCtx.font = `${11 * dpr}px ui-monospace, SFMono-Regular, monospace`;
+    potCtx.fillText(tr().potLegend, 8 * dpr, 15 * dpr);
+  }
+
+  function drawLiveMoleculePreview(T) {
+    const w = prevCanvas.width, h = prevCanvas.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    prevCtx.clearRect(0, 0, w, h);
+    prevCtx.fillStyle = T.bg;
+    prevCtx.fillRect(0, 0, w, h);
+
+    const L = LEVELS[levelIdx];
+    const currentMol = L.buildState(walker.q);
+    const rot = L.viewRot(animTime, 0);
+    drawCPKMolecule(prevCtx, currentMol, w * 0.5, h * 0.52, L.prevScale * dpr, rot.rx, rot.ry, rot.rz, 1, 'rgba(56,189,248,0.16)');
+
+    prevCtx.fillStyle = T.text;
+    prevCtx.font = `${11 * dpr}px ui-monospace, SFMono-Regular, monospace`;
+    prevCtx.fillText(`q = ${walker.q.toFixed(2)}`, 8 * dpr, 15 * dpr);
+    prevCtx.fillText(currentMol.label, 8 * dpr, h - 7 * dpr);
+    hudState.textContent = currentMol.label;
+  }
+
+  function drawPhaseSpace(T) {
+    const w = phaseCanvas.width, h = phaseCanvas.height;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    phaseCtx.save();
+    phaseCtx.clearRect(0, 0, w, h);
+    phaseCtx.fillStyle = T.bg;
+    phaseCtx.fillRect(0, 0, w, h);
+
+    if (shakeAmp > 0.2) {
+      phaseCtx.translate((Math.random() - 0.5) * shakeAmp * dpr, (Math.random() - 0.5) * shakeAmp * dpr);
+    }
+
+    const L = LEVELS[levelIdx];
+    const cols = 42, rows = 26;
+    const cw = w / cols, ch = h / rows;
+    for (let r = 0; r < rows; r++) {
+      const p = yToP((r + 0.5) * ch, h);
+      const ke = 0.5 * p * p;
+      for (let c = 0; c < cols; c++) {
+        const q = xToQ((c + 0.5) * cw, w);
+        const E = ke + L.V(q);
+        if (Math.abs((E % 1.1) - 0.55) < 0.075) {
+          phaseCtx.fillStyle = T.contour;
+          phaseCtx.fillRect(c * cw, r * ch, cw + 0.5, ch + 0.5);
+        }
+      }
+    }
+
+    const x0 = qToX(0, w), y0 = pToY(0, h);
+    phaseCtx.strokeStyle = T.axis;
+    phaseCtx.lineWidth = 1.2 * dpr;
+    phaseCtx.beginPath();
+    phaseCtx.moveTo(0, y0); phaseCtx.lineTo(w, y0);
+    phaseCtx.moveTo(x0, 0); phaseCtx.lineTo(x0, h);
+    phaseCtx.stroke();
+
+    phaseCtx.fillStyle = T.text;
+    phaseCtx.font = `${12 * dpr}px ui-monospace, SFMono-Regular, monospace`;
+    phaseCtx.fillText('p (+)', x0 + 6 * dpr, 16 * dpr);
+    phaseCtx.textAlign = 'right';
+    phaseCtx.fillText(tr().axisQ, w - 8 * dpr, y0 - 7 * dpr);
+    phaseCtx.textAlign = 'left';
+
+    if (trail.length > 1) {
+      phaseCtx.lineCap = 'round';
+      for (let i = 1; i < trail.length; i++) {
+        if (trail[i].break) continue;
+        const a = i / trail.length;
+        phaseCtx.strokeStyle = stability < 45 ? T.reject : T.trail;
+        phaseCtx.globalAlpha = a * 0.65;
+        phaseCtx.lineWidth = (1.2 + a * 2.2) * dpr;
+        phaseCtx.beginPath();
+        phaseCtx.moveTo(qToX(trail[i - 1].q, w), pToY(trail[i - 1].p, h));
+        phaseCtx.lineTo(qToX(trail[i].q, w), pToY(trail[i].p, h));
+        phaseCtx.stroke();
+      }
+      phaseCtx.globalAlpha = 1;
+    }
+
+    if (dragging && hasSteered() && springTargetQ !== null && !exploded) {
+      const wx = qToX(walker.q, w), wy = pToY(walker.p, h);
+      const tx = qToX(springTargetQ, w), ty = pToY(springTargetP, h);
+      phaseCtx.save();
+      phaseCtx.strokeStyle = T.spring;
+      phaseCtx.lineWidth = 2.2 * dpr;
+      phaseCtx.setLineDash([4 * dpr, 4 * dpr]);
+      phaseCtx.beginPath(); phaseCtx.moveTo(wx, wy); phaseCtx.lineTo(tx, ty); phaseCtx.stroke();
+      phaseCtx.setLineDash([]);
+      phaseCtx.beginPath(); phaseCtx.arc(tx, ty, 6 * dpr, 0, Math.PI * 2); phaseCtx.stroke();
+      phaseCtx.restore();
+    }
+
+    const invScale = L.invScale * dpr;
+    for (const inv of invaders) {
+      const ix = qToX(inv.q, w), iy = pToY(inv.p, h);
+      const rot = L.viewRot(animTime, inv.phase);
+      if (inv.sampled) {
+        drawCPKMolecule(phaseCtx, inv.mol, ix, iy, invScale * 0.82, rot.rx, rot.ry, rot.rz, 0.24);
+        phaseCtx.save();
+        phaseCtx.strokeStyle = T.hit;
+        phaseCtx.globalAlpha = 0.55;
+        phaseCtx.lineWidth = 1.5 * dpr;
+        phaseCtx.beginPath(); phaseCtx.arc(ix, iy, 17 * dpr, 0, Math.PI * 2); phaseCtx.stroke();
+        phaseCtx.restore();
+      } else {
+        drawCPKMolecule(phaseCtx, inv.mol, ix, iy, invScale, rot.rx, rot.ry, rot.rz, 1, 'rgba(56, 189, 248, 0.22)');
+      }
+    }
+
+    for (const cl of clashes) {
+      drawCPKMolecule(phaseCtx, CLASH_MOL, qToX(cl.q, w), pToY(cl.p, h), 8.2 * dpr, cl.rot, cl.rot * 0.7, cl.rot * 0.5, 1, 'rgba(247,103,7,0.38)');
+    }
+
+    for (const b of bursts) {
+      phaseCtx.save();
+      phaseCtx.strokeStyle = T[b.color] || T.meta;
+      phaseCtx.globalAlpha = Math.max(0, b.alpha);
+      phaseCtx.lineWidth = 2.6 * dpr;
+      phaseCtx.beginPath(); phaseCtx.arc(qToX(b.q, w), pToY(b.p, h), b.r * dpr, 0, Math.PI * 2); phaseCtx.stroke();
+      phaseCtx.restore();
+    }
+
+    for (const d of debris) {
+      if (d.alpha <= 0) continue;
+      drawCPKSphere(phaseCtx, qToX(d.q, w), pToY(d.p, h), d.scale * dpr, d.el, d.alpha);
+    }
+
+    if (hotReplica && !exploded) {
+      if (hotReplica.trail.length > 1) {
+        phaseCtx.save();
+        phaseCtx.setLineDash([4 * dpr, 3 * dpr]);
+        phaseCtx.strokeStyle = '#f59e0b';
+        phaseCtx.lineWidth = 1.6 * dpr;
+        phaseCtx.globalAlpha = 0.45;
+        phaseCtx.beginPath();
+        for (let i = 0; i < hotReplica.trail.length; i++) {
+          const tx = qToX(hotReplica.trail[i].q, w), ty = pToY(hotReplica.trail[i].p, h);
+          if (i === 0 || hotReplica.trail[i].break) phaseCtx.moveTo(tx, ty);
+          else phaseCtx.lineTo(tx, ty);
+        }
+        phaseCtx.stroke();
+        phaseCtx.restore();
+      }
+      const hx = qToX(hotReplica.q, w), hy = pToY(hotReplica.p, h);
+      drawCPKMolecule(phaseCtx, WATER_SHIP, hx, hy, 10.6 * dpr, hotReplica.roll, 0.15, hotReplica.heading, 0.72, 'rgba(245,158,11,0.42)');
+      phaseCtx.save();
+      phaseCtx.fillStyle = '#f59e0b';
+      phaseCtx.font = `bold ${10 * dpr}px ui-monospace, SFMono-Regular, monospace`;
+      phaseCtx.fillText('HOT 780K', hx - 22 * dpr, hy - 18 * dpr);
+      phaseCtx.restore();
+    }
+
+    if (!exploded) {
+      for (let wi = 0; wi < extraWalkers.length; wi++) {
+        const ew = extraWalkers[wi];
+        if (ew.trail.length > 1) {
+          phaseCtx.save();
+          phaseCtx.strokeStyle = ew.hue;
+          phaseCtx.lineWidth = 1.6 * dpr;
+          phaseCtx.globalAlpha = 0.48;
+          phaseCtx.beginPath();
+          for (let i = 0; i < ew.trail.length; i++) {
+            const tx = qToX(ew.trail[i].q, w), ty = pToY(ew.trail[i].p, h);
+            if (i === 0 || ew.trail[i].break) phaseCtx.moveTo(tx, ty);
+            else phaseCtx.lineTo(tx, ty);
+          }
+          phaseCtx.stroke();
+          phaseCtx.restore();
+        }
+        const aura = wi === 0 ? 'rgba(6,182,212,0.38)' : 'rgba(16,185,129,0.38)';
+        drawCPKMolecule(phaseCtx, WATER_SHIP, qToX(ew.q, w), pToY(ew.p, h), 10.8 * dpr, ew.roll, 0.15, ew.heading, 0.92, aura);
+      }
+    }
+
+    if (swapFlash) {
+      phaseCtx.save();
+      phaseCtx.strokeStyle = '#c084fc';
+      phaseCtx.globalAlpha = Math.max(0, swapFlash.alpha);
+      phaseCtx.lineWidth = 3.2 * dpr;
+      phaseCtx.setLineDash([6 * dpr, 4 * dpr]);
+      phaseCtx.beginPath();
+      phaseCtx.moveTo(qToX(swapFlash.q1, w), pToY(swapFlash.p1, h));
+      phaseCtx.lineTo(qToX(swapFlash.q2, w), pToY(swapFlash.p2, h));
+      phaseCtx.stroke();
+      phaseCtx.restore();
+    }
+
+    if (!exploded) {
+      const glow = stability < 45 ? 'rgba(239,68,68,0.55)' : 'rgba(224,49,49,0.28)';
+      drawCPKMolecule(phaseCtx, WATER_SHIP, qToX(walker.q, w), pToY(walker.p, h), 12.2 * dpr, walker.roll, 0.15, walker.heading, 1, glow);
+    }
+
+    if (stability < 45) {
+      phaseCtx.save();
+      phaseCtx.strokeStyle = 'rgba(239,68,68,0.55)';
+      phaseCtx.lineWidth = 8 * dpr;
+      phaseCtx.strokeRect(0, 0, w, h);
+      phaseCtx.restore();
+    }
+    phaseCtx.restore();
+  }
+
+  function updateHUD() {
+    const sampledCount = invaders.filter(i => i.sampled).length;
+    hudSampled.textContent = `${sampledCount} / ${invaders.length}`;
+    hudSteps.textContent = `${Math.ceil(stepsLeft)}`;
+    hudTemp.textContent = `${temperature} K`;
+    const sPct = Math.max(0, Math.round(stability));
+    hudStabPct.textContent = `${sPct}%`;
+    hudStabBar.style.width = `${sPct}%`;
+    hudStabBar.style.background = sPct > 60 ? 'var(--success)' : sPct > 30 ? 'var(--warning)' : 'var(--error)';
+  }
+
+  function loop() {
+    animTime += 0.016;
+    resizeCanvases();
+    stepMD();
+    const T = getThemeColors();
+    drawPotential(T);
+    drawLiveMoleculePreview(T);
+    drawPhaseSpace(T);
+    updateHUD();
+    requestAnimationFrame(loop);
+  }
+
+  // =========================================================================
+  // INTERACTIONS
+  // =========================================================================
+  function getCanvasCoords(e) {
+    const rect = phaseCanvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const x = (e.clientX - rect.left) * dpr;
+    const y = (e.clientY - rect.top) * dpr;
+    return { x, y, q: xToQ(x, phaseCanvas.width), p: yToP(y, phaseCanvas.height) };
+  }
+
+  phaseCanvas.addEventListener('pointerdown', (e) => {
+    if (gameOver) return;
+    phaseCanvas.setPointerCapture(e.pointerId);
+    const pt = getCanvasCoords(e);
+    dragging = true;
+    dragStartPx = { x: e.clientX, y: e.clientY };
+    springTargetQ = pt.q;
+    springTargetP = pt.p;
+  });
+
+  phaseCanvas.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const pt = getCanvasCoords(e);
+    springTargetQ = pt.q;
+    springTargetP = pt.p;
+  });
+
+  phaseCanvas.addEventListener('pointerup', (e) => {
+    if (!dragging) return;
+    const dist = Math.hypot(e.clientX - dragStartPx.x, e.clientY - dragStartPx.y);
+    const pt = getCanvasCoords(e);
+    dragging = false;
+    springTargetQ = null;
+    springTargetP = null;
+    if (dist < 8) {
+      if (hasMeta()) dropHill(pt.q);
+      else showToast(tr().toastMetaLocked);
+    }
+  });
+
+  // Language switcher buttons
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      lang = btn.dataset.lang;
+      applyTranslations();
+      updateUrlParams();
+    });
+  });
+
+  // Copy direct language link
+  btnShare.addEventListener('click', () => {
+    const url = buildShareUrl();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(() => {
+        showToast(tr().shareCopied(`?lang=${lang}`));
+      }).catch(() => {
+        showToast(url);
+      });
+    } else {
+      showToast(url);
+    }
+  });
+
+  // Light / Dark theme toggle
+  document.getElementById('btn-theme').addEventListener('click', () => {
+    document.documentElement.classList.toggle('light');
+  });
+
+  document.querySelectorAll('.lvl-btn').forEach(btn => {
+    btn.addEventListener('click', () => loadLevel(Number(btn.dataset.level)));
+  });
+
+  btnSandbox.addEventListener('click', () => {
+    sandboxMode = !sandboxMode;
+    syncCapabilityUI();
+    updateUrlParams();
+    showToast(tr().toastSandbox(sandboxMode));
+  });
+
+  btnReset.addEventListener('click', () => loadLevel(levelIdx));
+  ovRetry.addEventListener('click', () => loadLevel(levelIdx));
+  ovNext.addEventListener('click', () => loadLevel((levelIdx + 1) % LEVELS.length));
+
+  const dropAllWalkerHills = () => {
+    if (!hasMeta()) return;
+    dropHill(walker.q);
+    for (const ew of extraWalkers) {
+      hills.push({ q: ew.q, h: 0.32, sigma: 0.34 });
+      bursts.push({ q: ew.q, p: ew.p, r: 6, maxR: 32, alpha: 0.85, color: 'meta' });
+    }
+    while (hills.length > 75) hills.shift();
+  };
+
+  btnHill.addEventListener('click', dropAllWalkerHills);
+  btnMc.addEventListener('click', attemptMonteCarlo);
+  btnRemd.addEventListener('click', attemptREMDSwap);
+  btnWalkers.addEventListener('click', cycleWalkers);
+  btnClearBias.addEventListener('click', () => {
+    if (!hasMeta()) return;
+    hills = [];
+    showToast(tr().toastBiasCleared);
+  });
+
+  btnAutoMeta.addEventListener('click', () => {
+    if (!hasAutoMeta()) return;
+    autoMeta = !autoMeta;
+    syncCapabilityUI();
+    showToast(tr().toastAutoMeta(autoMeta));
+  });
+
+  document.getElementById('btn-kick-up').addEventListener('click', () => { if (!gameOver) walker.p = Math.min(P_MAX, walker.p + 0.9); });
+  document.getElementById('btn-kick-dn').addEventListener('click', () => { if (!gameOver) walker.p = Math.max(P_MIN, walker.p - 0.9); });
+  btnPause.addEventListener('click', () => {
+    if (gameOver) return;
+    paused = !paused;
+    btnPause.textContent = paused ? tr().resume : tr().pause;
+  });
+
+  slTemp.addEventListener('input', () => {
+    if (!hasThermostat()) return;
+    temperature = Number(slTemp.value);
+    valTemp.textContent = `${temperature} K`;
+  });
+
+  slDt.addEventListener('input', () => {
+    dtFs = Number(slDt.value);
+    valDt.textContent = `${dtFs.toFixed(1)} fs`;
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (gameOver) return;
+    if (e.code === 'Space') { e.preventDefault(); dropAllWalkerHills(); }
+    else if (e.key === 'm' || e.key === 'M') { if (hasMC()) attemptMonteCarlo(); }
+    else if (e.key === 'r' || e.key === 'R') { if (hasREMD()) attemptREMDSwap(); }
+    else if (e.key === 'v' || e.key === 'V') { if (hasMultiWalker()) cycleWalkers(); }
+    else if (e.key === 'w' || e.key === 'W') { walker.p = Math.min(P_MAX, walker.p + 0.9); }
+    else if (e.key === 's' || e.key === 'S') { walker.p = Math.max(P_MIN, walker.p - 0.9); }
+    else if (e.key === 'p' || e.key === 'P') {
+      paused = !paused;
+      btnPause.textContent = paused ? tr().resume : tr().pause;
+    } else if (e.key === 'ArrowUp' && hasThermostat()) {
+      e.preventDefault();
+      temperature = Math.min(900, temperature + 50);
+      slTemp.value = temperature;
+      valTemp.textContent = `${temperature} K`;
+    } else if (e.key === 'ArrowDown' && hasThermostat()) {
+      e.preventDefault();
+      temperature = Math.max(10, temperature - 50);
+      slTemp.value = temperature;
+      valTemp.textContent = `${temperature} K`;
+    }
+  });
+
+  loadLevel(levelIdx);
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
