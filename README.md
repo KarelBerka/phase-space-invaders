@@ -9,10 +9,10 @@ Interactive **CPK molecular dynamics & enhanced sampling** browser game. Pilot a
 - 🇩🇪 **Deutsch**: https://karelberka.github.io/phase-space-invaders/?lang=de
 - 🇫🇷 **Français**: https://karelberka.github.io/phase-space-invaders/?lang=fr
 
-You can also deep-link a specific process (`&level=1..30`) or Sandbox mode (`&mode=sandbox`), e.g.:
-`https://karelberka.github.io/phase-space-invaders/?lang=en&level=30&mode=sandbox`
+You can also deep-link a specific process (`&level=1..50`), **Random System mode** (`&level=random`), or Sandbox mode (`&mode=sandbox`), e.g.:
+`https://karelberka.github.io/phase-space-invaders/?lang=en&level=random`
 
-## 30 Molecular Processes & Progressive Unlocks
+## 50 Molecular Processes + Procedural Random System
 
 1. **Water Bending ($\text{H}_2\text{O}$)** — Velocity Verlet ($\Delta t$) + momentum kicks ($\pm\Delta p$)
 2. **Ammonia Umbrella Inversion ($\text{NH}_3$)** — *Unlocks:* Langevin Thermostat ($T$)
@@ -43,7 +43,28 @@ You can also deep-link a specific process (`&level=1..30`) or Sandbox mode (`&mo
 27. **Epoxide Ring Opening (Oxirane)** — Massive exothermic payoff from 3-membered ring strain release
 28. **Host–Guest Complexation (18-Crown-6 + $\text{K}^+$)** — Supramolecular capture in a 6-oxygen coordination cage
 29. **Crystal Nucleation (Gas $\to$ Critical Nucleus $\to$ Crystal)** — Classical nucleation barrier
-30. **Allosteric Protein Switch ($\text{T} \leftrightarrow \text{R}$)** — Grand Finale 5-well allosteric landscape
+30. **Allosteric Protein Switch ($\text{T} \leftrightarrow \text{R}$)** — 5-well allosteric landscape
+31. **Unimolecular E1 Elimination ($t$-BuCl)** — $t$-BuCl $\to$ planar $t$-$\text{Bu}^+$ carbocation $\to$ isobutene + HCl
+32. **Michael 1,4-Conjugate Addition** — Enolate + $\alpha,\beta$-unsaturated ketone $\to$ 1,5-dicarbonyl
+33. **Wittig Olefination (Oxaphosphetane)** — Phosphorus ylide + aldehyde $\to$ 4-membered ring $\to$ alkene + $\text{Ph}_3\text{P=O}$
+34. **Grignard Addition ($\text{CH}_3\text{MgBr} + \text{C=O}$)** — $\text{Mg}^{2+}$-coordinated nucleophilic methyl addition
+35. **Fischer Esterification ($\text{RCOOH} + \text{ROH}$)** — Symmetric 3-well equilibrium via tetrahedral $sp^3$ intermediate
+36. **Claisen [3,3]-Sigmatropic Rearrangement** — Allyl vinyl ether $\to$ chair $\text{TS}^\ddagger$ $\to$ $\gamma,\delta$-unsaturated carbonyl
+37. **Electrocyclization (1,3,5-Hexatriene)** — Woodward–Hoffmann 6 $\pi$-electron disrotatory ring closure
+38. **Curtius Rearrangement (Acyl Azide $\to$ Isocyanate)** — Exergonic $\text{N}_2$ departure driving alkyl migration
+39. **Radical Chlorination of Methane ($\text{Cl}\cdot + \text{CH}_4$)** — Linear H-abstraction $\text{TS}^\ddagger$ to planar $\cdot\text{CH}_3$
+40. **Alkene Ozonolysis (Criegee Mechanism)** — 3-well alkene + $\text{O}_3$ $\to$ molozonide $\to$ final ozonide
+41. **Urea Hydrolysis (Urease)** — Enzymatic 3-well cleavage to carbamate $\to$ $2\,\text{NH}_3 + \text{CO}_2$
+42. **PLP Transamination (Schiff Base)** — Aldimine $\leftrightarrow$ resonance-stabilized quinonoid $\leftrightarrow$ ketimine
+43. **Carbonic Anhydrase ($\text{Zn}^{2+}\text{–OH}^- + \text{CO}_2$)** — Metalloenzyme bending linear $\text{CO}_2$ into bicarbonate
+44. **Grotthuss Proton Wire ($3\times\text{H}_2\text{O}$)** — Ultrafast 3-well proton relay along hydrogen bonds
+45. **Ion Hydration Shell Exchange ($\text{K}^+$)** — Associative water ligand exchange around $[\text{K}(\text{H}_2\text{O})_4]^+$
+46. **$\alpha$-Helix–Coil Zipping** — Cooperative 4-well hydrogen-bond zipping
+47. **RNA Hairpin Stem-Loop Folding** — Rugged 4-well landscape with kinetic mispairing traps
+48. **Adatom Surface Diffusion on $\text{Pt}(111)$** — Periodic 5-well crystal lattice hopping
+49. **Catalytic $\text{CO}$ Oxidation on Platinum** — Langmuir–Hinshelwood $\text{CO}^* + \text{O}^* \to \text{CO}_2(\text{g})$
+50. **Molecular Motor (5-State Ratchet)** — Level 50 Master 5-well asymmetric Brownian enzyme cascade
+- **🎲 Random System (`?level=random`)** — Procedurally generates a fresh 2–5 well free-energy landscape with 1–2 barriers and a randomized 3D CPK molecular cluster to fill with the full enhanced-sampling arsenal!
 
 ## Features
 
