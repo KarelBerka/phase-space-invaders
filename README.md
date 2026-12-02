@@ -32,7 +32,7 @@ You can also deep-link a specific process (`&level=1..7`) or Sandbox mode (`&mod
 
 ## Acknowledgements
 
-- Thanks to **Google** for development tools and support.
+- This work was supported in part by complimentary access to [Google Antigravity](https://antigravity.google/) and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.
 - Inspired by the **[Phase Space Invaders](https://phasespaceinvaders.com)** podcast.
 
 ## License
