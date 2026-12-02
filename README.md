@@ -12,7 +12,7 @@ Interactive **CPK molecular dynamics & enhanced sampling** browser game. Pilot a
 You can also deep-link a specific process (`&level=1..7`) or Sandbox mode (`&mode=sandbox`), e.g.:
 `https://karelberka.github.io/phase-space-invaders/?lang=en&level=5&mode=sandbox`
 
-## 7 Molecular Processes & Progressive Unlocks
+## 10 Molecular Processes & Progressive Unlocks
 
 1. **Water Bending ($\text{H}_2\text{O}$)** — Velocity Verlet ($\Delta t$) + momentum kicks ($\pm\Delta p$)
 2. **Ammonia Umbrella Inversion ($\text{NH}_3$)** — *Unlocks:* Langevin Thermostat ($T$)
@@ -20,7 +20,10 @@ You can also deep-link a specific process (`&level=1..7`) or Sandbox mode (`&mod
 4. **Proton Transfer (Zundel Cation $\text{H}_5\text{O}_2^+$)** — *Unlocks:* Steered MD Spring (drag) + Replica Exchange MD (`R`)
 5. **$\text{S}_\text{N}2$ Walden Inversion ($\text{F}^- + \text{CH}_3\text{Cl}$)** — *Unlocks:* Metadynamics Gaussian Hills (`Click` / `Space`)
 6. **$\text{S}_\text{N}1$ Carbocation Substitution ($\text{R}_3\text{C–Cl}$)** — *Unlocks:* Multiple Walkers (`V`, up to 3 $\text{H}_2\text{O}$ ships sharing bias) + Auto-Metadynamics
-7. **Diels–Alder Cycloaddition (Butadiene + Ethene $\to$ Cyclohexene)** — Full MD arsenal
+7. **Diels–Alder Cycloaddition (Butadiene + Ethene $\to$ Cyclohexene)** — Exothermic pericyclic challenge
+8. **Chlorocyclohexane Ring Flip** — Chair (axial) $\leftrightarrow$ Half-Chair $\text{TS}^\ddagger$ $\leftrightarrow$ Twist-Boat $\leftrightarrow$ Chair (equatorial)
+9. **Cis–Trans Isomerization (1,2-Dichloroethene)** — High $\text{C=C}$ $\pi$-bond rotation barrier ($90^\circ$ twist $\text{TS}^\ddagger$)
+10. **Membrane Permeation (Lipid Bilayer)** — Bulk water $\to$ headgroup interface $\to$ hydrophobic core desolvation barrier $\to$ bulk water
 
 ## Features
 
