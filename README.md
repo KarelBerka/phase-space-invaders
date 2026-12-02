@@ -9,10 +9,10 @@ Interactive **CPK molecular dynamics & enhanced sampling** browser game. Pilot a
 - 🇩🇪 **Deutsch**: https://karelberka.github.io/phase-space-invaders/?lang=de
 - 🇫🇷 **Français**: https://karelberka.github.io/phase-space-invaders/?lang=fr
 
-You can also deep-link a specific process (`&level=1..50`), **Random System mode** (`&level=random`), or Sandbox mode (`&mode=sandbox`), e.g.:
-`https://karelberka.github.io/phase-space-invaders/?lang=en&level=random`
+You can also deep-link a specific process (`&level=1..55`), **Random System mode** (`&level=random`), **Blind / Fog-of-War Random mode** (`&level=blind`), or Sandbox mode (`&mode=sandbox`), e.g.:
+`https://karelberka.github.io/phase-space-invaders/?lang=en&level=blind`
 
-## 50 Molecular Processes + Procedural Random System
+## 55 Molecular Processes (50 Curated + 5 Secret Fog-of-War) + Random & Blind Modes
 
 1. **Water Bending ($\text{H}_2\text{O}$)** — Velocity Verlet ($\Delta t$) + momentum kicks ($\pm\Delta p$)
 2. **Ammonia Umbrella Inversion ($\text{NH}_3$)** — *Unlocks:* Langevin Thermostat ($T$)
@@ -64,7 +64,13 @@ You can also deep-link a specific process (`&level=1..50`), **Random System mode
 48. **Adatom Surface Diffusion on $\text{Pt}(111)$** — Periodic 5-well crystal lattice hopping
 49. **Catalytic $\text{CO}$ Oxidation on Platinum** — Langmuir–Hinshelwood $\text{CO}^* + \text{O}^* \to \text{CO}_2(\text{g})$
 50. **Molecular Motor (5-State Ratchet)** — Level 50 Master 5-well asymmetric Brownian enzyme cascade
-- **🎲 Random System (`?level=random`)** — Procedurally generates a fresh 2–5 well free-energy landscape with 1–2 barriers and a randomized 3D CPK molecular cluster to fill with the full enhanced-sampling arsenal!
+51. **🔒 Secret System #1** *(Fog of War)* — Unknown free-energy landscape $V(q)$ & hidden phase space; identity revealed upon 100% sampling!
+52. **🔒 Secret System #2** *(Fog of War)* — Hidden multi-well landscape; progressively uncovered by walkers & hot replica
+53. **🔒 Secret System #3** *(Fog of War)* — Hidden symmetric barrier; discover the mirror basin through metadynamics
+54. **🔒 Secret System #4** *(Fog of War)* — Hidden deep cryptic pocket behind an unexpected barrier
+55. **🔒 Secret System #5** *(Fog of War Master)* — Rugged 4-well unknown landscape; full Fog-of-War challenge
+- **🎲 Random System (`?level=random`)** — Procedurally generates a fresh 2–5 well free-energy landscape with 1–2 barriers and a randomized 3D CPK molecular cluster
+- **🕵️ Blind Random System (`?level=blind`)** — Procedural Random System with **Free-Energy Fog of War**: $V(q)$, phase-space contours, and distant target states start hidden and reveal themselves only where your walkers explore!
 
 ## Features
 

@@ -256,6 +256,7 @@
         <select id="lvl-select" aria-label="Select molecular process"></select>
         <button id="btn-next-lvl" title="Next level">▶</button>
         <button id="btn-random" class="btn-primary">🎲 Random</button>
+        <button id="btn-blind" class="btn-primary" style="background:linear-gradient(135deg,#7c3aed,#db2777);border-color:#a855f7">🕵️ Blind</button>
       </div>
     </header>
 
@@ -520,7 +521,16 @@
       randomSub: (w, b) => `Procedurální krajina · ${w} energetických jam, ${b} bariér — zaplň celý fázový prostor!`,
       randomUnlock: 'Plný arzenál odemčen — zaplň náhodný potenciál!',
       randomHint: 'Klikni znovu na 🎲 Náhodný pro vygenerování nové krajiny a molekuly',
-      tabs: ['1. Ohyb H₂O', '2. Inverze NH₃', '3. Rotace butanu', '4. Přenos H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Karbokationt', '7. Diels–Alder', '8. Cyklohexan', '9. Cis–Trans', '10. Membrána', '11. Keto–Enol', '12. E2 Eliminace', '13. Odvázání ligandu', '14. Sbalování peptidu', '15. Peptidová vazba ω', '16. SₑAr Benzen', '17. Enzym (TS)', '18. Disulfid S–S', '19. Iontový kanál K⁺', '20. DNA Base Flip', '21. Hydrolýza ATP', '22. Aldolová adice', '23. Copeův přesmyk', '24. Hem + O₂', '25. π–π Stacking', '26. Marcusův ET', '27. Otevření epoxidu', '28. Korunový ether', '29. Nukleace krystalu', '30. Allosterie T↔R', '31. E1 Eliminace', '32. Michaelova adice', '33. Wittigova reakce', '34. Grignardova adice', '35. Fischerova esterif.', '36. Claisenův přesmyk', '37. Elektrocyklizace', '38. Curtiův přesmyk', '39. Radikál. chlorace', '40. Ozonolýza', '41. Hydrolýza močoviny', '42. PLP Transaminace', '43. Karboanhydráza', '44. Grotthussův drát', '45. Hydratace iontu', '46. α-Helix Zipping', '47. RNA Vlásenka', '48. Difuze na Pt(111)', '49. Oxidace CO na Pt', '50. Molekulární motor'],
+      blindBtn: '🕵️ Naslepo',
+      blindOpt: (seed) => `🕵️ Utajený náhodný #${seed}`,
+      blindNext: '🕵️ Další utajený systém →',
+      blindName: (seed) => `🔒 Utajený náhodný systém #${seed}`,
+      blindSub: 'Mlha volné energie · Potenciál V(q) i fázový prostor jsou skryté — objev je samplingem!',
+      blindUnlock: 'Utajený režim (Fog of War) — objevuj V(q) postupně!',
+      blindHint: 'Krajina se odkrývá tam, kam proniknou tvé walkery, horká replika a kopce metadynamiky',
+      fogDiscovered: (pct) => `🔒 Objeveno V(q): ${pct}%`,
+      secretRevealed: (real) => `🔓 ODHALENO: ${real}!`,
+      tabs: ['1. Ohyb H₂O', '2. Inverze NH₃', '3. Rotace butanu', '4. Přenos H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Karbokationt', '7. Diels–Alder', '8. Cyklohexan', '9. Cis–Trans', '10. Membrána', '11. Keto–Enol', '12. E2 Eliminace', '13. Odvázání ligandu', '14. Sbalování peptidu', '15. Peptidová vazba ω', '16. SₑAr Benzen', '17. Enzym (TS)', '18. Disulfid S–S', '19. Iontový kanál K⁺', '20. DNA Base Flip', '21. Hydrolýza ATP', '22. Aldolová adice', '23. Copeův přesmyk', '24. Hem + O₂', '25. π–π Stacking', '26. Marcusův ET', '27. Otevření epoxidu', '28. Korunový ether', '29. Nukleace krystalu', '30. Allosterie T↔R', '31. E1 Eliminace', '32. Michaelova adice', '33. Wittigova reakce', '34. Grignardova adice', '35. Fischerova esterif.', '36. Claisenův přesmyk', '37. Elektrocyklizace', '38. Curtiův přesmyk', '39. Radikál. chlorace', '40. Ozonolýza', '41. Hydrolýza močoviny', '42. PLP Transaminace', '43. Karboanhydráza', '44. Grotthussův drát', '45. Hydratace iontu', '46. α-Helix Zipping', '47. RNA Vlásenka', '48. Difuze na Pt(111)', '49. Oxidace CO na Pt', '50. Molekulární motor', '51. 🔒 Utajený #1', '52. 🔒 Utajený #2', '53. 🔒 Utajený #3', '54. 🔒 Utajený #4', '55. 🔒 Utajený #5'],
       levels: [
         { name: 'Ohyb molekuly vody (H₂O)', subtitle: 'Vibrace · q = úhel H–O–H (68° → 104.5° → 172°)', unlockTitle: 'Verletův integrátor (Δt) + Impulsy ±Δp', unlockHint: 'Najdi rychlý Δt bez exploze!' },
         { name: 'Deštníková inverze amoniaku (NH₃)', subtitle: 'Konformace · Pyramida ↑ ↔ Planární TS‡ ↔ Pyramida ↓', unlockTitle: 'Langevinův termostat (T) — ohřátí přes bariéru & chlazení', unlockHint: 'Posuvník T nebo šipky ↑/↓' },
@@ -571,7 +581,12 @@
         { name: 'Sbalování RNA vlásenky (Stem-Loop)', subtitle: '4 jámy · Rozbalená RNA ↔ Chybný pár ↔ Zárodek ↔ Vlásenka', unlockTitle: 'Členitá krajina RNA s lokálními kinetickými pastmi!', unlockHint: 'Kombinuj REMD [R] a Metadynamiku pro útěk z chybného párování' },
         { name: 'Povrchová difuze adatomu na Pt(111)', subtitle: '5 jam · Periodické přeskakování atomu po 5 krystalových místech', unlockTitle: '5-jámový periodický potenciál kovového povrchu!', unlockHint: 'Rozmísti 3 walkery [V] podél krystalové mřížky platiny' },
         { name: 'Katalytická oxidace CO na platině', subtitle: '3 jámy · CO* + O* (adsorb.) → Povrchový TS‡ → CO₂ (plyn)', unlockTitle: 'Langmuir–Hinshelwoodův mechanismus automobilového katalyzátoru!', unlockHint: 'Překonej povrchovou bariéru a vypusť lineární CO₂ do plynu' },
-        { name: 'Molekulární motor (5-stavová ráčna)', subtitle: 'Level 50 Master (5 jam) · Asymetrický kaskádový cyklus enzymu', unlockTitle: 'Level 50 — Master výzva: 5-jámová molekulární ráčna!', unlockHint: 'Zkombinuj Multi-Walkers [V], REMD [R] i Auto-Metadynamiku!' }
+        { name: 'Molekulární motor (5-stavová ráčna)', subtitle: 'Level 50 Master (5 jam) · Asymetrický kaskádový cyklus enzymu', unlockTitle: 'Level 50 — Master výzva: 5-jámová molekulární ráčna!', unlockHint: 'Zkombinuj Multi-Walkers [V], REMD [R] i Auto-Metadynamiku!' },
+        { name: '🔒 Utajený systém #1', revealName: 'Mutagenní tautomerie DNA (G–C ↔ G*–C*)', subtitle: 'Mlha volné energie · Neznámý potenciál V(q) — zmapuj ho naslepo!', unlockTitle: 'Fog of War: Fázový prostor i V(q) se odhalují až při samplingu!', unlockHint: 'Použij Metadynamiku, REMD [R] a Multi-Walkers [V] k objevení skryté jámy' },
+        { name: '🔒 Utajený systém #2', revealName: 'Migrace vakance v krystalu (3 jámy)', subtitle: 'Mlha volné energie · Skrytý víceminimový profil — objev všechny jámy!', unlockTitle: 'Fog of War: Nevidíš bariéry, dokud na ně nenarazíš!', unlockHint: 'Sleduj dýchání CPK molekuly a mapuj neznámý terén' },
+        { name: '🔒 Utajený systém #3', revealName: 'Dvojitý přenos protonu (Dimer HCOOH)', subtitle: 'Mlha volné energie · Skrytý symetrický tunel — objev druhou stranu!', unlockTitle: 'Fog of War: Zmapuj volnou energii přes vysokou bariéru!', unlockHint: 'Zasyp startovní jámu kopci a odhal zrcadlovou polovinu' },
+        { name: '🔒 Utajený systém #4', revealName: 'Kryptická vazebná kapsa proteinu', subtitle: 'Mlha volné energie · Hluboká skrytá kapsa za nečekanou bariérou!', unlockTitle: 'Fog of War: Najdi utajenou kryptickou kapsu v krajině!', unlockHint: 'Nenech se zmást mělkou jámou — hledej dál pomocí REMD [R] a biasu' },
+        { name: '🔒 Utajený systém #5', revealName: 'Amyloidní konverze prionu (4 jámy)', subtitle: 'Mlha volné energie · Členitá 4-jámová neznámá krajina — finální záhada!', unlockTitle: 'Fog of War Master: Objev kompletní skrytou krajinu 4 stavů!', unlockHint: 'Nasaď 3 walkery [V], horkou repliku [R] i Auto-Metadynamiku!' }
       ],
       states: {
         h2oComp: (d) => `Stlačený (${d}°)`, h2oLin: (d) => `Lineární (${d}°)`, h2oEq: (d) => `Rovnovážný (${d}°)`,
@@ -718,7 +733,16 @@
       randomSub: (w, b) => `Procedural landscape · ${w} energy wells, ${b} barriers — fill the phase space!`,
       randomUnlock: 'Full arsenal unlocked — fill the random potential!',
       randomHint: 'Click 🎲 Random again to generate a fresh landscape & molecule',
-      tabs: ['1. H₂O Bend', '2. NH₃ Inversion', '3. Butane Torsion', '4. H⁺ Transfer', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Keto–Enol', '12. E2 Elimination', '13. Ligand Unbinding', '14. Peptide Folding', '15. Peptide Bond ω', '16. SₑAr Benzene', '17. Enzyme (TS)', '18. Disulfide S–S', '19. K⁺ Ion Channel', '20. DNA Base Flip', '21. ATP Hydrolysis', '22. Aldol Addition', '23. Cope Shift', '24. Heme + O₂', '25. π–π Stacking', '26. Marcus ET', '27. Epoxide Ring', '28. Crown Ether', '29. Nucleation', '30. Allostery T↔R', '31. E1 Elimination', '32. Michael 1,4-Add', '33. Wittig Olefination', '34. Grignard Addition', '35. Fischer Esterif.', '36. Claisen [3,3]', '37. Electrocyclization', '38. Curtius Shift', '39. Radical Cl•', '40. Ozonolysis', '41. Urea Hydrolysis', '42. PLP Transamin.', '43. Carbonic Anhydr.', '44. Grotthuss Wire', '45. Ion Hydration', '46. α-Helix Zipping', '47. RNA Hairpin', '48. Pt(111) Diffusion', '49. CO Oxidation Pt', '50. Molecular Motor'],
+      blindBtn: '🕵️ Blind',
+      blindOpt: (seed) => `🕵️ Blind Random #${seed}`,
+      blindNext: '🕵️ Next Blind System →',
+      blindName: (seed) => `🔒 Blind Random System #${seed}`,
+      blindSub: 'Free-Energy Fog of War · V(q) & phase space are hidden — discover them by sampling!',
+      blindUnlock: 'Blind Mode (Fog of War) — uncover V(q) progressively!',
+      blindHint: 'The landscape reveals itself wherever your walkers, hot replica, and bias explore',
+      fogDiscovered: (pct) => `🔒 Discovered V(q): ${pct}%`,
+      secretRevealed: (real) => `🔓 REVEALED: ${real}!`,
+      tabs: ['1. H₂O Bend', '2. NH₃ Inversion', '3. Butane Torsion', '4. H⁺ Transfer', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Keto–Enol', '12. E2 Elimination', '13. Ligand Unbinding', '14. Peptide Folding', '15. Peptide Bond ω', '16. SₑAr Benzene', '17. Enzyme (TS)', '18. Disulfide S–S', '19. K⁺ Ion Channel', '20. DNA Base Flip', '21. ATP Hydrolysis', '22. Aldol Addition', '23. Cope Shift', '24. Heme + O₂', '25. π–π Stacking', '26. Marcus ET', '27. Epoxide Ring', '28. Crown Ether', '29. Nucleation', '30. Allostery T↔R', '31. E1 Elimination', '32. Michael 1,4-Add', '33. Wittig Olefination', '34. Grignard Addition', '35. Fischer Esterif.', '36. Claisen [3,3]', '37. Electrocyclization', '38. Curtius Shift', '39. Radical Cl•', '40. Ozonolysis', '41. Urea Hydrolysis', '42. PLP Transamin.', '43. Carbonic Anhydr.', '44. Grotthuss Wire', '45. Ion Hydration', '46. α-Helix Zipping', '47. RNA Hairpin', '48. Pt(111) Diffusion', '49. CO Oxidation Pt', '50. Molecular Motor', '51. 🔒 Secret #1', '52. 🔒 Secret #2', '53. 🔒 Secret #3', '54. 🔒 Secret #4', '55. 🔒 Secret #5'],
       levels: [
         { name: 'Water Bending (H₂O)', subtitle: 'Vibration · q = H–O–H angle (68° → 104.5° → 172°)', unlockTitle: 'Velocity Verlet (Δt) + ±Δp Kicks', unlockHint: 'Find a fast Δt without blowing up!' },
         { name: 'Ammonia Umbrella Inversion (NH₃)', subtitle: 'Conformation · Pyramid ↑ ↔ Planar TS‡ ↔ Pyramid ↓', unlockTitle: 'Langevin Thermostat (T) — heat over barriers & anneal', unlockHint: 'T slider or ↑/↓ keys' },
@@ -769,7 +793,12 @@
         { name: 'RNA Hairpin Stem-Loop Folding', subtitle: '4 wells · Unfolded RNA ↔ Mispair Trap ↔ Nucleus ↔ Hairpin', unlockTitle: 'Rugged RNA landscape with kinetic misfolding traps!', unlockHint: 'Combine REMD [R] and Metadynamics to escape mispaired traps' },
         { name: 'Adatom Surface Diffusion on Pt(111)', subtitle: '5 wells · Periodic hopping across 5 crystal lattice sites', unlockTitle: '5-well periodic metal surface potential!', unlockHint: 'Spread 3 walkers [V] across the platinum crystal lattice' },
         { name: 'Catalytic CO Oxidation on Platinum', subtitle: '3 wells · CO* + O* (adsorbed) → Surface TS‡ → CO₂ (gas)', unlockTitle: 'Langmuir–Hinshelwood automotive catalytic converter!', unlockHint: 'Cross the surface barrier to desorb linear CO₂ gas' },
-        { name: 'Molecular Motor (5-State Ratchet)', subtitle: 'Level 50 Master (5 wells) · Asymmetric Brownian enzyme cascade', unlockTitle: 'Level 50 — Master Challenge: 5-well molecular ratchet!', unlockHint: 'Combine Multi-Walkers [V], REMD [R], and Auto-Metadynamics!' }
+        { name: 'Molecular Motor (5-State Ratchet)', subtitle: 'Level 50 Master (5 wells) · Asymmetric Brownian enzyme cascade', unlockTitle: 'Level 50 — Master Challenge: 5-well molecular ratchet!', unlockHint: 'Combine Multi-Walkers [V], REMD [R], and Auto-Metadynamics!' },
+        { name: '🔒 Secret System #1', revealName: 'Mutagenic DNA Tautomerism (G–C ↔ G*–C*)', subtitle: 'Free-Energy Fog of War · Unknown V(q) — map the landscape blindly!', unlockTitle: 'Fog of War: Phase space & V(q) only appear as you sample!', unlockHint: 'Use Metadynamics, REMD [R], and Multi-Walkers [V] to uncover the hidden well' },
+        { name: '🔒 Secret System #2', revealName: 'Crystal Vacancy Migration (3 wells)', subtitle: 'Free-Energy Fog of War · Hidden multi-well profile — uncover every basin!', unlockTitle: 'Fog of War: You cannot see barriers until you hit them!', unlockHint: 'Watch the CPK molecule morph as you chart unknown terrain' },
+        { name: '🔒 Secret System #3', revealName: 'Double Proton Transfer (Formic Acid Dimer)', subtitle: 'Free-Energy Fog of War · Hidden symmetric tunnel — discover the far side!', unlockTitle: 'Fog of War: Map the free energy across a hidden high barrier!', unlockHint: 'Fill the starting basin with hills to reveal its mirror twin' },
+        { name: '🔒 Secret System #4', revealName: 'Cryptic Protein Binding Pocket', subtitle: 'Free-Energy Fog of War · Deep hidden pocket behind an unexpected gate!', unlockTitle: 'Fog of War: Find the secret cryptic pocket in the landscape!', unlockHint: 'Do not stop at the shallow basin — push further with REMD [R] & bias' },
+        { name: '🔒 Secret System #5', revealName: 'Prion Amyloid Conversion (4 wells)', subtitle: 'Free-Energy Fog of War · Rugged 4-well unknown landscape — final mystery!', unlockTitle: 'Fog of War Master: Uncover the full 4-state hidden landscape!', unlockHint: 'Deploy 3 walkers [V], hot replica [R], and Auto-Metadynamics!' }
       ],
       states: {
         h2oComp: (d) => `Compressed (${d}°)`, h2oLin: (d) => `Linear (${d}°)`, h2oEq: (d) => `Equilibrium (${d}°)`,
@@ -916,7 +945,16 @@
       randomSub: (w, b) => `Prozedurale Landschaft · ${w} Minima, ${b} Barrieren — fülle den Phasenraum!`,
       randomUnlock: 'Volles Arsenal freigeschaltet — fülle das Zufallspotential!',
       randomHint: 'Klicke erneut auf 🎲 Zufällig für eine neue Landschaft & ein neues Molekül',
-      tabs: ['1. H₂O-Biegung', '2. NH₃-Inversion', '3. Butan-Torsion', '4. H⁺-Transfer', '5. Sₙ2-Walden', '6. Sₙ1-Carbokation', '7. Diels–Alder', '8. Cyclohexan', '9. Cis–Trans', '10. Membran', '11. Keto–Enol', '12. E2-Eliminierung', '13. Ligand-Dissoz.', '14. Peptidfaltung', '15. Peptidbindung ω', '16. SₑAr Benzol', '17. Enzym (TS)', '18. Disulfid S–S', '19. K⁺-Ionenkanal', '20. DNA Base Flip', '21. ATP-Hydrolyse', '22. Aldoladdition', '23. Cope-Umlagerung', '24. Häm + O₂', '25. π–π Stacking', '26. Marcus-ET', '27. Epoxidöffnung', '28. Kronenether', '29. Nukleation', '30. Allosterie T↔R', '31. E1-Eliminierung', '32. Michael-1,4-Add.', '33. Wittig-Olefin.', '34. Grignard-Add.', '35. Fischer-Ester.', '36. Claisen-[3,3]', '37. Elektrozyklis.', '38. Curtius-Umlag.', '39. Radikal-Cl•', '40. Ozonolyse', '41. Harnstoff-Hydr.', '42. PLP-Transamin.', '43. Carboanhydrase', '44. Grotthuss-Draht', '45. Ionen-Hydrat.', '46. α-Helix-Zipping', '47. RNA-Haarnadel', '48. Pt(111)-Diffusion', '49. CO-Oxidation Pt', '50. Molekularmotor'],
+      blindBtn: '🕵️ Blind',
+      blindOpt: (seed) => `🕵️ Geheimes Zufallssystem #${seed}`,
+      blindNext: '🕵️ Nächstes Geheimsystem →',
+      blindName: (seed) => `🔒 Geheimes Zufallssystem #${seed}`,
+      blindSub: 'Nebel der freien Energie · V(q) & Phasenraum sind verborgen — entdecke sie!',
+      blindUnlock: 'Geheimmodus (Fog of War) — decke V(q) Schritt für Schritt auf!',
+      blindHint: 'Die Landschaft wird dort sichtbar, wo deine Walker, heiße Replik & Bias hinwandern',
+      fogDiscovered: (pct) => `🔒 Entdeckt V(q): ${pct}%`,
+      secretRevealed: (real) => `🔓 ENTHÜLLT: ${real}!`,
+      tabs: ['1. H₂O-Biegung', '2. NH₃-Inversion', '3. Butan-Torsion', '4. H⁺-Transfer', '5. Sₙ2-Walden', '6. Sₙ1-Carbokation', '7. Diels–Alder', '8. Cyclohexan', '9. Cis–Trans', '10. Membran', '11. Keto–Enol', '12. E2-Eliminierung', '13. Ligand-Dissoz.', '14. Peptidfaltung', '15. Peptidbindung ω', '16. SₑAr Benzol', '17. Enzym (TS)', '18. Disulfid S–S', '19. K⁺-Ionenkanal', '20. DNA Base Flip', '21. ATP-Hydrolyse', '22. Aldoladdition', '23. Cope-Umlagerung', '24. Häm + O₂', '25. π–π Stacking', '26. Marcus-ET', '27. Epoxidöffnung', '28. Kronenether', '29. Nukleation', '30. Allosterie T↔R', '31. E1-Eliminierung', '32. Michael-1,4-Add.', '33. Wittig-Olefin.', '34. Grignard-Add.', '35. Fischer-Ester.', '36. Claisen-[3,3]', '37. Elektrozyklis.', '38. Curtius-Umlag.', '39. Radikal-Cl•', '40. Ozonolyse', '41. Harnstoff-Hydr.', '42. PLP-Transamin.', '43. Carboanhydrase', '44. Grotthuss-Draht', '45. Ionen-Hydrat.', '46. α-Helix-Zipping', '47. RNA-Haarnadel', '48. Pt(111)-Diffusion', '49. CO-Oxidation Pt', '50. Molekularmotor', '51. 🔒 Geheim #1', '52. 🔒 Geheim #2', '53. 🔒 Geheim #3', '54. 🔒 Geheim #4', '55. 🔒 Geheim #5'],
       levels: [
         { name: 'Wasser-Biegeschwingung (H₂O)', subtitle: 'Schwingung · q = H–O–H-Winkel (68° → 104.5° → 172°)', unlockTitle: 'Velocity-Verlet (Δt) + ±Δp-Stöße', unlockHint: 'Finde ein schnelles Δt ohne Explosion!' },
         { name: 'Ammoniak-Regenschirminversion (NH₃)', subtitle: 'Konformation · Pyramide ↑ ↔ Planarer TS‡ ↔ Pyramide ↓', unlockTitle: 'Langevin-Thermostat (T) — über Barrieren heizen & abkühlen', unlockHint: 'T-Regler oder ↑/↓-Tasten' },
@@ -967,7 +1005,12 @@
         { name: 'RNA-Haarnadelfaltung (Stem-Loop)', subtitle: '4 Minima · Entfaltete RNA ↔ Fehlpaarung ↔ Keim ↔ Haarnadel', unlockTitle: 'Raue RNA-Landschaft mit kinetischen Fehlpaarungsfallen!', unlockHint: 'Kombiniere REMD [R] und Metadynamics zur Flucht aus Fallen' },
         { name: 'Adatom-Oberflächendiffusion auf Pt(111)', subtitle: '5 Minima · Periodisches Hüpfen über 5 Kristallplätze', unlockTitle: 'Periodisches 5-Minima-Potential auf Metalloberfläche!', unlockHint: 'Verteile 3 Walker [V] über das Platin-Kristallgitter' },
         { name: 'Katalytische CO-Oxidation auf Platin', subtitle: '3 Minima · CO* + O* (adsorb.) → Oberflächen-TS‡ → CO₂ (Gas)', unlockTitle: 'Langmuir–Hinshelwood im Autoabgaskatalysator!', unlockHint: 'Überwinde die Oberflächenbarriere und setze CO₂ frei' },
-        { name: 'Molekularmotor (5-Zustands-Ratsche)', subtitle: 'Level 50 Master (5 Minima) · Asymmetrische Enzymkaskade', unlockTitle: 'Level 50 — Master-Challenge: 5-Minima-Molekularratsche!', unlockHint: 'Kombiniere Multi-Walker [V], REMD [R] und Auto-Metadynamics!' }
+        { name: 'Molekularmotor (5-Zustands-Ratsche)', subtitle: 'Level 50 Master (5 Minima) · Asymmetrische Enzymkaskade', unlockTitle: 'Level 50 — Master-Challenge: 5-Minima-Molekularratsche!', unlockHint: 'Kombiniere Multi-Walker [V], REMD [R] und Auto-Metadynamics!' },
+        { name: '🔒 Geheimes System #1', revealName: 'Mutagene DNA-Tautomerie (G–C ↔ G*–C*)', subtitle: 'Nebel der freien Energie · Unbekanntes V(q) — kartiere es blind!', unlockTitle: 'Fog of War: Phasenraum & V(q) erscheinen erst beim Sampling!', unlockHint: 'Nutze Metadynamics, REMD [R] und Multi-Walker [V] für das versteckte Minimum' },
+        { name: '🔒 Geheimes System #2', revealName: 'Kristall-Leerstellenwanderung (3 Minima)', subtitle: 'Nebel der freien Energie · Verborgenes Mehrminima-Profil!', unlockTitle: 'Fog of War: Barrieren siehst du erst, wenn du auf sie triffst!', unlockHint: 'Beobachte das CPK-Molekül beim Erkunden des unbekannten Geländes' },
+        { name: '🔒 Geheimes System #3', revealName: 'Doppelter Protonentransfer (Ameisensäure-Dimer)', subtitle: 'Nebel der freien Energie · Verborgener symmetrischer Tunnel!', unlockTitle: 'Fog of War: Kartiere die freie Energie über die hohe Barriere!', unlockHint: 'Fülle das Startminimum mit Hügeln, um das Spiegelbild zu enthüllen' },
+        { name: '🔒 Geheimes System #4', revealName: 'Kryptische Protein-Bindetasche', subtitle: 'Nebel der freien Energie · Tiefe verborgene Tasche hinter einem Tor!', unlockTitle: 'Fog of War: Finde die geheime kryptische Bindetasche!', unlockHint: 'Bleib nicht im flachen Minimum — suche weiter mit REMD [R] & Bias' },
+        { name: '🔒 Geheimes System #5', revealName: 'Prion-Amyloid-Konversion (4 Minima)', subtitle: 'Nebel der freien Energie · Raue unbekannte 4-Minima-Landschaft!', unlockTitle: 'Fog of War Master: Entdecke die komplette 4-Zustands-Landschaft!', unlockHint: 'Setze 3 Walker [V], heiße Replik [R] und Auto-Metadynamics ein!' }
       ],
       states: {
         h2oComp: (d) => `Gestaucht (${d}°)`, h2oLin: (d) => `Linear (${d}°)`, h2oEq: (d) => `Gleichgewicht (${d}°)`,
@@ -1114,7 +1157,16 @@
       randomSub: (w, b) => `Paysage procédural · ${w} puits, ${b} barrières — remplissez l’espace des phases !`,
       randomUnlock: 'Arsenal complet débloqué — remplissez le potentiel aléatoire !',
       randomHint: 'Cliquez à nouveau sur 🎲 Aléatoire pour générer un nouveau paysage',
-      tabs: ['1. Flexion H₂O', '2. Inversion NH₃', '3. Torsion butane', '4. Transfert H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Céto–Énol', '12. Élimination E2', '13. Dissoc. ligand', '14. Repliement', '15. Liaison ω', '16. SₑAr Benzène', '17. Enzyme (TS)', '18. Disulfure S–S', '19. Canal K⁺', '20. DNA Base Flip', '21. Hydrolyse ATP', '22. Aldolisation', '23. Réarr. Cope', '24. Hème + O₂', '25. π–π Stacking', '26. Transfert e⁻', '27. Époxyde', '28. Éther couronne', '29. Nucléation', '30. Allostérie T↔R', '31. Élimination E1', '32. Michael 1,4', '33. Oléfin. Wittig', '34. Add. Grignard', '35. Estérif. Fischer', '36. Claisen [3,3]', '37. Électrocycl.', '38. Réarr. Curtius', '39. Chloration Cl•', '40. Ozonolyse', '41. Hydrolyse urée', '42. Transamin. PLP', '43. Anhydrase carb.', '44. Fil Grotthuss', '45. Hydratation K⁺', '46. Hélice α', '47. Épingle ARN', '48. Diffusion Pt(111)', '49. Oxydation CO', '50. Moteur moléc.'],
+      blindBtn: '🕵️ Aveugle',
+      blindOpt: (seed) => `🕵️ Aléatoire caché #${seed}`,
+      blindNext: '🕵️ Nouveau système caché →',
+      blindName: (seed) => `🔒 Système aléatoire caché #${seed}`,
+      blindSub: 'Brouillard d’énergie libre · V(q) et l’espace des phases sont cachés — découvrez-les !',
+      blindUnlock: 'Mode caché (Fog of War) — révélez V(q) au fil de l’échantillonnage !',
+      blindHint: 'Le paysage se dévoile là où vos walkers, la réplique chaude et le biais explorent',
+      fogDiscovered: (pct) => `🔒 V(q) découvert : ${pct}%`,
+      secretRevealed: (real) => `🔓 RÉVÉLÉ : ${real} !`,
+      tabs: ['1. Flexion H₂O', '2. Inversion NH₃', '3. Torsion butane', '4. Transfert H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Céto–Énol', '12. Élimination E2', '13. Dissoc. ligand', '14. Repliement', '15. Liaison ω', '16. SₑAr Benzène', '17. Enzyme (TS)', '18. Disulfure S–S', '19. Canal K⁺', '20. DNA Base Flip', '21. Hydrolyse ATP', '22. Aldolisation', '23. Réarr. Cope', '24. Hème + O₂', '25. π–π Stacking', '26. Transfert e⁻', '27. Époxyde', '28. Éther couronne', '29. Nucléation', '30. Allostérie T↔R', '31. Élimination E1', '32. Michael 1,4', '33. Oléfin. Wittig', '34. Add. Grignard', '35. Estérif. Fischer', '36. Claisen [3,3]', '37. Électrocycl.', '38. Réarr. Curtius', '39. Chloration Cl•', '40. Ozonolyse', '41. Hydrolyse urée', '42. Transamin. PLP', '43. Anhydrase carb.', '44. Fil Grotthuss', '45. Hydratation K⁺', '46. Hélice α', '47. Épingle ARN', '48. Diffusion Pt(111)', '49. Oxydation CO', '50. Moteur moléc.', '51. 🔒 Secret #1', '52. 🔒 Secret #2', '53. 🔒 Secret #3', '54. 🔒 Secret #4', '55. 🔒 Secret #5'],
       levels: [
         { name: 'Flexion de l’eau (H₂O)', subtitle: 'Vibration · q = angle H–O–H (68° → 104.5° → 172°)', unlockTitle: 'Intégrateur Verlet (Δt) + Impulsions ±Δp', unlockHint: 'Trouvez un Δt rapide sans exploser !' },
         { name: 'Inversion parapluie de l’ammoniac (NH₃)', subtitle: 'Conformation · Pyramide ↑ ↔ TS‡ planaire ↔ Pyramide ↓', unlockTitle: 'Thermostat de Langevin (T) — chauffer & refroidir', unlockHint: 'Curseur T ou flèches ↑/↓' },
@@ -1165,7 +1217,12 @@
         { name: 'Repliement en épingle ARN (Stem-Loop)', subtitle: '4 puits · ARN déplié ↔ Piège mésapparié ↔ Germe ↔ Épingle', unlockTitle: 'Paysage ARN rugueux avec pièges cinétiques !', unlockHint: 'Combinez REMD [R] et Métadynamique pour fuir les pièges' },
         { name: 'Diffusion d’adatome sur Pt(111)', subtitle: '5 puits · Sauts périodiques sur 5 sites du réseau cristallin', unlockTitle: 'Potentiel périodique à 5 puits sur surface métallique !', unlockHint: 'Répartissez 3 walkers [V] le long du réseau de platine' },
         { name: 'Oxydation catalytique de CO sur Pt', subtitle: '3 puits · CO* + O* (adsorbés) → TS‡ surface → CO₂ (gaz)', unlockTitle: 'Mécanisme de Langmuir–Hinshelwood du pot catalytique !', unlockHint: 'Franchissez la barrière de surface pour libérer CO₂ gaz' },
-        { name: 'Moteur moléculaire (Cliquet à 5 états)', subtitle: 'Niveau 50 Master (5 puits) · Cascade enzymatique asymétrique', unlockTitle: 'Niveau 50 — Défi Master : cliquet moléculaire à 5 puits !', unlockHint: 'Combinez Multi-Walkers [V], REMD [R] et Auto-Métadynamique !' }
+        { name: 'Moteur moléculaire (Cliquet à 5 états)', subtitle: 'Niveau 50 Master (5 puits) · Cascade enzymatique asymétrique', unlockTitle: 'Niveau 50 — Défi Master : cliquet moléculaire à 5 puits !', unlockHint: 'Combinez Multi-Walkers [V], REMD [R] et Auto-Métadynamique !' },
+        { name: '🔒 Système secret #1', revealName: 'Tautomérie mutagène de l’ADN (G–C ↔ G*–C*)', subtitle: 'Brouillard d’énergie libre · V(q) inconnu — cartographiez-le à l’aveugle !', unlockTitle: 'Fog of War : L’espace des phases & V(q) se révèlent en explorant !', unlockHint: 'Utilisez Métadynamique, REMD [R] et Multi-Walkers [V] pour le puits caché' },
+        { name: '🔒 Système secret #2', revealName: 'Migration de lacune cristalline (3 puits)', subtitle: 'Brouillard d’énergie libre · Profil multipuits caché — découvrez chaque bassin !', unlockTitle: 'Fog of War : Impossible de voir les barrières avant de les franchir !', unlockHint: 'Observez la molécule CPK tout en explorant ce terrain inconnu' },
+        { name: '🔒 Système secret #3', revealName: 'Double transfert de proton (Dimère HCOOH)', subtitle: 'Brouillard d’énergie libre · Tunnel symétrique caché — découvrez l’autre côté !', unlockTitle: 'Fog of War : Cartographiez l’énergie libre au-delà de la barrière !', unlockHint: 'Remplissez le puits de départ pour révéler son jumeau miroir' },
+        { name: '🔒 Système secret #4', revealName: 'Poche cryptique de liaison protéique', subtitle: 'Brouillard d’énergie libre · Poche profonde cachée derrière une barrière !', unlockTitle: 'Fog of War : Trouvez la poche cryptique secrète dans le paysage !', unlockHint: 'Ne vous arrêtez pas au puits peu profond — poussez avec REMD [R] et biais' },
+        { name: '🔒 Système secret #5', revealName: 'Conversion amyloïde du prion (4 puits)', subtitle: 'Brouillard d’énergie libre · Paysage rugueux inconnu à 4 puits — mystère final !', unlockTitle: 'Fog of War Master : Révélez tout le paysage caché à 4 états !', unlockHint: 'Déployez 3 walkers [V], réplique chaude [R] et Auto-Métadynamique !' }
       ],
       states: {
         h2oComp: (d) => `Comprimé (${d}°)`, h2oLin: (d) => `Linéaire (${d}°)`, h2oEq: (d) => `Équilibre (${d}°)`,
@@ -1241,7 +1298,7 @@
       if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         const url = new URL(window.location.href);
         url.searchParams.set('lang', lang);
-        if (activeRandomLevel) url.searchParams.set('level', 'random');
+        if (activeRandomLevel) url.searchParams.set('level', activeRandomLevel.fogOfWar ? 'blind' : 'random');
         else if (levelIdx > 0) url.searchParams.set('level', String(levelIdx + 1));
         else url.searchParams.delete('level');
         if (sandboxMode) url.searchParams.set('mode', 'sandbox');
@@ -1258,7 +1315,7 @@
     }
     const url = new URL(base);
     url.searchParams.set('lang', lang);
-    if (activeRandomLevel) url.searchParams.set('level', 'random');
+    if (activeRandomLevel) url.searchParams.set('level', activeRandomLevel.fogOfWar ? 'blind' : 'random');
     else if (levelIdx > 0) url.searchParams.set('level', String(levelIdx + 1));
     if (sandboxMode) url.searchParams.set('mode', 'sandbox');
     return url.toString();
@@ -3490,13 +3547,56 @@
         { q:  0.0, p: 0.0 }, { q:  0.6, p: -1.55 }, { q:  1.2, p: 0.0 }, { q:  1.8, p: 1.55 },
         { q:  2.4, p: 0.0 }, { q:  2.4, p: 1.75 }, { q:  2.4, p: -1.65 }
       ]
+    },
+    // 51. Secret #1 — Mutagenic DNA G-C Tautomerism (Fog of War)
+    {
+      fogOfWar: true, budget: 2900, startQ: -1.9, startP: 0.3, defaultT: 260, maxSafeDt: 2.9, invScale: 6.2, prevScale: 11.8,
+      ...makeGaussLandscape(0.042, [[-1.9, -3.7, 0.52], [0.1, 1.55, 0.42], [2.0, -2.2, 0.50]], 4.0),
+      buildState: (q) => ({ ...buildBaseFlipState(q), label: gameOver ? buildBaseFlipState(q).label : tr().states.randState(q) }),
+      viewRot: (t, ph) => ({ rx: 0.28, ry: Math.sin(t * 0.55 + ph) * 0.32, rz: 0 }),
+      invaders: [{ q: -1.9, p: 1.5 }, { q: -1.9, p: -1.45 }, { q: -0.6, p: 1.4 }, { q: 0.1, p: 0.0 }, { q: 1.1, p: -1.4 }, { q: 2.0, p: 0.0 }, { q: 2.0, p: 1.55 }, { q: 2.0, p: -1.5 }]
+    },
+    // 52. Secret #2 — Crystal Vacancy Migration (3 asymmetric wells, Fog of War)
+    {
+      fogOfWar: true, budget: 3100, startQ: -2.15, startP: 0.25, defaultT: 260, maxSafeDt: 2.9, invScale: 6.2, prevScale: 11.8,
+      ...makeGaussLandscape(0.038, [[-2.15, -3.1, 0.46], [-0.15, -2.4, 0.44], [2.1, -3.5, 0.48], [-1.15, 1.2, 0.34], [1.0, 0.9, 0.36]], 3.85),
+      buildState: (q) => ({ ...buildPtDiffusionState(q), label: gameOver ? buildPtDiffusionState(q).label : tr().states.randState(q) }),
+      viewRot: (t, ph) => ({ rx: 0.22, ry: Math.sin(t * 0.5 + ph) * 0.28, rz: 0 }),
+      invaders: [{ q: -2.15, p: 1.5 }, { q: -1.15, p: -1.4 }, { q: -0.15, p: 0.0 }, { q: -0.15, p: 1.55 }, { q: 1.0, p: -1.45 }, { q: 2.1, p: 0.0 }, { q: 2.1, p: 1.6 }, { q: 2.1, p: -1.55 }]
+    },
+    // 53. Secret #3 — Formic Acid Dimer Double Proton Transfer (Fog of War)
+    {
+      fogOfWar: true, budget: 2900, startQ: -2.0, startP: 0.3, defaultT: 260, maxSafeDt: 2.9, invScale: 6.2, prevScale: 11.8,
+      ...makeGaussLandscape(0.04, [[-2.0, -3.45, 0.48], [0.0, 1.85, 0.42], [2.0, -3.45, 0.48]], 3.75),
+      buildState: (q) => ({ ...buildGrotthussState(q), label: gameOver ? buildGrotthussState(q).label : tr().states.randState(q) }),
+      viewRot: (t, ph) => ({ rx: 0.24, ry: Math.sin(t * 0.6 + ph) * 0.3, rz: 0 }),
+      invaders: [{ q: -2.0, p: 1.55 }, { q: -2.0, p: -1.5 }, { q: -0.9, p: 1.45 }, { q: 0.0, p: 0.0 }, { q: 0.9, p: -1.45 }, { q: 2.0, p: 0.0 }, { q: 2.0, p: 1.55 }, { q: 2.0, p: -1.5 }]
+    },
+    // 54. Secret #4 — Cryptic Protein Binding Pocket (Hidden Deep Well, Fog of War)
+    {
+      fogOfWar: true, budget: 3200, startQ: -2.1, startP: 0.25, defaultT: 265, maxSafeDt: 2.8, invScale: 6.3, prevScale: 12.0,
+      ...makeGaussLandscape(0.038, [[-2.1, -2.3, 0.56], [-0.4, 1.7, 0.40], [0.85, -1.9, 0.42], [2.2, -4.1, 0.46]], 4.25),
+      buildState: (q) => ({ ...buildLigandUnbindingState(q), label: gameOver ? buildLigandUnbindingState(q).label : tr().states.randState(q) }),
+      viewRot: (t, ph) => ({ rx: 0.26, ry: Math.sin(t * 0.55 + ph) * 0.32, rz: 0 }),
+      invaders: [{ q: -2.1, p: 1.5 }, { q: -0.4, p: 0.0 }, { q: 0.85, p: 0.0 }, { q: 0.85, p: -1.5 }, { q: 1.55, p: 1.5 }, { q: 2.2, p: 0.0 }, { q: 2.2, p: 1.65 }, { q: 2.2, p: -1.6 }]
+    },
+    // 55. Secret #5 — Prion Amyloid Conversion (4 rugged wells, Fog of War Master)
+    {
+      fogOfWar: true, budget: 3600, startQ: -2.3, startP: 0.25, defaultT: 270, maxSafeDt: 2.8, invScale: 6.0, prevScale: 11.4,
+      ...makeGaussLandscape(0.035, [[-2.3, -2.9, 0.44], [-0.8, -2.2, 0.40], [0.75, -2.6, 0.40], [2.3, -4.05, 0.46], [0.0, 1.15, 0.35]], 4.2),
+      buildState: (q) => ({ ...buildHelixState(q), label: gameOver ? buildHelixState(q).label : tr().states.randState(q) }),
+      viewRot: (t, ph) => ({ rx: 0.3, ry: Math.sin(t * 0.55 + ph) * 0.35, rz: 0 }),
+      invaders: [
+        { q: -2.3, p: 1.5 }, { q: -1.55, p: -1.45 }, { q: -0.8, p: 0.0 }, { q: 0.0, p: 1.55 },
+        { q: 0.75, p: 0.0 }, { q: 1.55, p: -1.5 }, { q: 2.3, p: 0.0 }, { q: 2.3, p: 1.65 }, { q: 2.3, p: -1.6 }
+      ]
     }
   ];
 
   // =========================================================================
   // PROCEDURAL RANDOM SYSTEM GENERATOR
   // =========================================================================
-  function generateRandomLevel() {
+  function generateRandomLevel(blind = false) {
     const seed = Math.floor(1000 + Math.random() * 9000);
     const nWells = 2 + Math.floor(Math.random() * 4); // 2..5 wells
     const nBarriers = 1 + Math.floor(Math.random() * 2); // 1..2 barriers
@@ -3549,10 +3649,11 @@
 
     return {
       isRandom: true,
+      fogOfWar: !!blind,
       seed,
       nWells,
       nBarriers,
-      budget: 2600 + nWells * 220,
+      budget: 2700 + nWells * 240 + (blind ? 350 : 0),
       startQ: wellQs[0],
       startP: 0.3,
       defaultT: 260,
@@ -3573,6 +3674,7 @@
   const urlParams = new URLSearchParams(window.location.search);
   const rawLevelParam = (urlParams.get('level') || '').toLowerCase();
   const initIsRandom = rawLevelParam === 'random';
+  const initIsBlind = rawLevelParam === 'blind';
   const initLvl = Math.max(0, Math.min(LEVELS.length - 1, (parseInt(rawLevelParam, 10) || 1) - 1));
   let levelIdx = initLvl;
   let activeRandomLevel = null;
@@ -3580,6 +3682,61 @@
   let sandboxMode = urlParams.get('mode') === 'sandbox';
 
   function currentLevel() { return activeRandomLevel || LEVELS[levelIdx]; }
+
+  // Fog-of-War discovery buffers (for Secret / Blind levels)
+  const FOG_Q_BINS = 161;
+  const FOG_COLS = 42, FOG_ROWS = 26;
+  let fogQ = new Float32Array(FOG_Q_BINS);
+  let fogPhase = new Float32Array(FOG_COLS * FOG_ROWS);
+
+  function resetFog() {
+    fogQ.fill(0);
+    fogPhase.fill(0);
+  }
+
+  function revealFogAt(q, p, qRad = 0.52, pRad = 1.15) {
+    const L = currentLevel();
+    if (!L.fogOfWar) return;
+    for (let i = 0; i < FOG_Q_BINS; i++) {
+      const qi = Q_MIN + (i / (FOG_Q_BINS - 1)) * (Q_MAX - Q_MIN);
+      const d = Math.abs(qi - q) / qRad;
+      if (d < 1.35) {
+        const v = Math.max(0, Math.min(1, 1 - d * 0.78));
+        if (v > fogQ[i]) fogQ[i] = v;
+      }
+    }
+    for (let r = 0; r < FOG_ROWS; r++) {
+      const pr = P_MAX - ((r + 0.5) / FOG_ROWS) * (P_MAX - P_MIN);
+      const dp = (pr - p) / pRad;
+      if (Math.abs(dp) > 1.45) continue;
+      for (let c = 0; c < FOG_COLS; c++) {
+        const qc = Q_MIN + ((c + 0.5) / FOG_COLS) * (Q_MAX - Q_MIN);
+        const dq = (qc - q) / (qRad * 1.25);
+        const dist = Math.hypot(dq, dp);
+        if (dist < 1.4) {
+          const v = Math.max(0, Math.min(1, 1 - dist * 0.72));
+          const idx = r * FOG_COLS + c;
+          if (v > fogPhase[idx]) fogPhase[idx] = v;
+        }
+      }
+    }
+    for (const inv of invaders) {
+      if (!inv.revealed && Math.hypot((inv.q - q) / 0.95, (inv.p - p) / 1.45) < 1.0) {
+        inv.revealed = true;
+      }
+    }
+  }
+
+  function discoveredQPercent() {
+    let seen = 0, total = 0;
+    for (let i = 0; i < FOG_Q_BINS; i++) {
+      const qi = Q_MIN + (i / (FOG_Q_BINS - 1)) * (Q_MAX - Q_MIN);
+      if (qi < -2.7 || qi > 2.7) continue;
+      total++;
+      if (fogQ[i] >= 0.4) seen++;
+    }
+    return total ? Math.round((seen / total) * 100) : 100;
+  }
 
   let walker = { q: -0.9, p: 0.4, heading: 0, roll: 0 };
   let trail = [];
@@ -3644,6 +3801,7 @@
   const btnPrevLvl = document.getElementById('btn-prev-lvl');
   const btnNextLvl = document.getElementById('btn-next-lvl');
   const btnRandom = document.getElementById('btn-random');
+  const btnBlind = document.getElementById('btn-blind');
 
   const btnHill = document.getElementById('btn-hill');
   const btnMc = document.getElementById('btn-mc');
@@ -3744,6 +3902,7 @@
       b.classList.toggle('active', b.dataset.lang === lang);
     });
     btnRandom.textContent = t.randomBtn;
+    btnBlind.textContent = t.blindBtn;
     lvlSelect.innerHTML = '';
     t.tabs.forEach((label, i) => {
       const opt = document.createElement('option');
@@ -3753,18 +3912,26 @@
     });
     if (activeRandomLevel) {
       const opt = document.createElement('option');
-      opt.value = 'random';
-      opt.textContent = t.randomOpt(activeRandomLevel.seed);
+      opt.value = activeRandomLevel.fogOfWar ? 'blind' : 'random';
+      opt.textContent = activeRandomLevel.fogOfWar
+        ? t.blindOpt(activeRandomLevel.seed)
+        : t.randomOpt(activeRandomLevel.seed);
       lvlSelect.appendChild(opt);
-      lvlSelect.value = 'random';
+      lvlSelect.value = opt.value;
     } else {
       lvlSelect.value = String(levelIdx);
     }
 
     if (activeRandomLevel) {
-      potTitle.textContent = `${t.randomName(activeRandomLevel.seed)} — ${t.randomSub(activeRandomLevel.nWells, activeRandomLevel.nBarriers)}`;
-      unlockText.textContent = t.randomUnlock;
-      unlockHint.textContent = t.randomHint;
+      if (activeRandomLevel.fogOfWar) {
+        potTitle.textContent = `${t.blindName(activeRandomLevel.seed)} — ${t.blindSub}`;
+        unlockText.textContent = t.blindUnlock;
+        unlockHint.textContent = t.blindHint;
+      } else {
+        potTitle.textContent = `${t.randomName(activeRandomLevel.seed)} — ${t.randomSub(activeRandomLevel.nWells, activeRandomLevel.nBarriers)}`;
+        unlockText.textContent = t.randomUnlock;
+        unlockHint.textContent = t.randomHint;
+      }
     } else {
       const Lmeta = t.levels[levelIdx];
       potTitle.textContent = `${Lmeta.name} — ${Lmeta.subtitle}`;
@@ -3829,7 +3996,7 @@
     if (hints.length === 0) hints.push(t.hintBasic);
     phaseHint.textContent = `${t.phaseSpace} — ${hints.join(' · ')}`;
 
-    lvlSelect.value = activeRandomLevel ? 'random' : String(levelIdx);
+    lvlSelect.value = activeRandomLevel ? (activeRandomLevel.fogOfWar ? 'blind' : 'random') : String(levelIdx);
   }
 
   function spawnHotReplica() {
@@ -3942,8 +4109,13 @@
     overlay.classList.add('hidden');
     invaders = L.invaders.map((inv, i) => ({
       baseQ: inv.q, baseP: inv.p, q: inv.q, p: inv.p,
-      sampled: false, phase: i * 1.17, mol: L.buildState(inv.q)
+      sampled: false, revealed: !L.fogOfWar, phase: i * 1.17, mol: L.buildState(inv.q)
     }));
+
+    resetFog();
+    if (L.fogOfWar) {
+      revealFogAt(walker.q, walker.p, 0.72, 1.35);
+    }
 
     if (!activeRandomLevel && levelIdx === 3) spawnHotReplica();
 
@@ -3958,12 +4130,13 @@
     showToast(tr().toastLoaded(tr().levels[levelIdx].name));
   }
 
-  function loadRandomLevel(reuseExisting = false) {
+  function loadRandomLevel(reuseExisting = false, blind = false) {
     if (!reuseExisting || !activeRandomLevel) {
-      activeRandomLevel = generateRandomLevel();
+      activeRandomLevel = generateRandomLevel(blind);
     }
     initLevelState(activeRandomLevel);
-    showToast(tr().toastLoaded(tr().randomName(activeRandomLevel.seed)));
+    const t = tr();
+    showToast(t.toastLoaded(activeRandomLevel.fogOfWar ? t.blindName(activeRandomLevel.seed) : t.randomName(activeRandomLevel.seed)));
   }
 
   // =========================================================================
@@ -4230,6 +4403,12 @@
     if (hotReplica) stepAuxWalker(hotReplica, hotReplica.T);
     for (const ew of extraWalkers) stepAuxWalker(ew, temperature);
 
+    if (L.fogOfWar) {
+      revealFogAt(walker.q, walker.p, 0.56, 1.15);
+      for (const ew of extraWalkers) revealFogAt(ew.q, ew.p, 0.52, 1.05);
+      if (hotReplica) revealFogAt(hotReplica.q, hotReplica.p, 0.48, 1.0);
+    }
+
     if (autoMeta && hasAutoMeta()) {
       autoMetaTimer++;
       if (autoMetaTimer >= 28) {
@@ -4299,18 +4478,23 @@
     ovBadge.className = 'ov-badge ok font-mono';
     ovTitle.textContent = t.winTitle;
     if (activeRandomLevel) {
-      ovDesc.textContent = t.winDescNext(t.randomName(activeRandomLevel.seed), t.randomUnlock);
+      const rName = activeRandomLevel.fogOfWar ? t.blindName(activeRandomLevel.seed) : t.randomName(activeRandomLevel.seed);
+      const rUnlock = activeRandomLevel.fogOfWar ? t.blindUnlock : t.randomUnlock;
+      ovDesc.textContent = t.winDescNext(rName, rUnlock);
     } else {
-      ovDesc.textContent = nextMeta
-        ? t.winDescNext(t.levels[levelIdx].name, nextMeta.unlockTitle)
-        : t.winDescFinal;
+      const curMeta = t.levels[levelIdx];
+      const revealPrefix = curMeta.revealName ? `${t.secretRevealed(curMeta.revealName)} ` : '';
+      if (curMeta.revealName) potTitle.textContent = `${curMeta.revealName} — ${curMeta.subtitle}`;
+      ovDesc.textContent = revealPrefix + (nextMeta
+        ? t.winDescNext(curMeta.revealName || curMeta.name, nextMeta.unlockTitle)
+        : t.winDescFinal);
     }
     ovCov.textContent = '100%';
     ovSteps.textContent = `${Math.ceil(stepsLeft)}`;
     renderTerminationQuote('win');
     ovNext.style.display = '';
     ovNext.textContent = activeRandomLevel
-      ? t.randomNext
+      ? (activeRandomLevel.fogOfWar ? t.blindNext : t.randomNext)
       : (nextMeta ? t.ovNext(t.tabs[levelIdx + 1].replace(/^\d+\.\s*/, '')) : t.ovRestart);
     overlay.classList.remove('hidden');
   }
@@ -4374,6 +4558,8 @@
     potCtx.fillRect(0, 0, w, h);
 
     const L = currentLevel();
+    const isFog = !!(L.fogOfWar && !gameOver);
+    const isLight = document.documentElement.classList.contains('light');
     const vMin = -0.3, vMax = 6.2;
     const vToY = (v) => h - ((v - vMin) / (vMax - vMin)) * (h - 14 * dpr) - 6 * dpr;
 
@@ -4385,33 +4571,48 @@
     }
 
     const steps = 160;
-    potCtx.beginPath();
-    for (let i = 0; i <= steps; i++) {
-      const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
-      const x = (i / steps) * w;
-      const y = vToY(Math.min(vMax, V_total(q)));
-      if (i === 0) potCtx.moveTo(x, y); else potCtx.lineTo(x, y);
+    if (!isFog) {
+      potCtx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
+        const x = (i / steps) * w;
+        const y = vToY(Math.min(vMax, V_total(q)));
+        if (i === 0) potCtx.moveTo(x, y); else potCtx.lineTo(x, y);
+      }
+      for (let i = steps; i >= 0; i--) {
+        const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
+        const x = (i / steps) * w;
+        const y = vToY(Math.min(vMax, L.V(q)));
+        potCtx.lineTo(x, y);
+      }
+      potCtx.closePath();
+      potCtx.fillStyle = T.biasFill;
+      potCtx.fill();
+    } else {
+      // Fill bias only over discovered q-slices
+      potCtx.fillStyle = T.biasFill;
+      const dx = w / steps;
+      for (let i = 0; i < steps; i++) {
+        if (fogQ[i] <= 0.18) continue;
+        const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
+        const yTot = vToY(Math.min(vMax, V_total(q)));
+        const yRaw = vToY(Math.min(vMax, L.V(q)));
+        if (yRaw > yTot) potCtx.fillRect((i / steps) * w, yTot, dx + 0.8, yRaw - yTot);
+      }
     }
-    for (let i = steps; i >= 0; i--) {
-      const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
-      const x = (i / steps) * w;
-      const y = vToY(Math.min(vMax, L.V(q)));
-      potCtx.lineTo(x, y);
-    }
-    potCtx.closePath();
-    potCtx.fillStyle = T.biasFill;
-    potCtx.fill();
 
     potCtx.save();
     potCtx.setLineDash([5 * dpr, 4 * dpr]);
     potCtx.strokeStyle = T.potTrue;
     potCtx.lineWidth = 1.6 * dpr;
     potCtx.beginPath();
+    let penDown = false;
     for (let i = 0; i <= steps; i++) {
+      if (isFog && fogQ[i] <= 0.18) { penDown = false; continue; }
       const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
       const x = (i / steps) * w;
       const y = vToY(Math.min(vMax, L.V(q)));
-      if (i === 0) potCtx.moveTo(x, y); else potCtx.lineTo(x, y);
+      if (!penDown) { potCtx.moveTo(x, y); penDown = true; } else potCtx.lineTo(x, y);
     }
     potCtx.stroke();
     potCtx.restore();
@@ -4419,13 +4620,35 @@
     potCtx.strokeStyle = T.potBias;
     potCtx.lineWidth = 2.2 * dpr;
     potCtx.beginPath();
+    penDown = false;
     for (let i = 0; i <= steps; i++) {
+      if (isFog && fogQ[i] <= 0.18) { penDown = false; continue; }
       const q = Q_MIN + (i / steps) * (Q_MAX - Q_MIN);
       const x = (i / steps) * w;
       const y = vToY(Math.min(vMax, V_total(q)));
-      if (i === 0) potCtx.moveTo(x, y); else potCtx.lineTo(x, y);
+      if (!penDown) { potCtx.moveTo(x, y); penDown = true; } else potCtx.lineTo(x, y);
     }
     potCtx.stroke();
+
+    if (isFog) {
+      const dx = w / steps;
+      for (let i = 0; i < steps; i++) {
+        const vis = fogQ[i];
+        if (vis < 0.88) {
+          potCtx.fillStyle = isLight
+            ? `rgba(203, 213, 225, ${(1 - vis) * 0.72})`
+            : `rgba(8, 13, 28, ${(1 - vis) * 0.78})`;
+          potCtx.fillRect(i * dx, 0, dx + 0.8, h);
+        }
+      }
+      potCtx.fillStyle = isLight ? 'rgba(100,116,139,0.55)' : 'rgba(148,163,184,0.35)';
+      potCtx.font = `bold ${13 * dpr}px ui-monospace, SFMono-Regular, monospace`;
+      potCtx.textAlign = 'center';
+      for (let i = 10; i < steps - 6; i += 20) {
+        if (fogQ[i] < 0.25) potCtx.fillText('?', (i / steps) * w, h * 0.56);
+      }
+      potCtx.textAlign = 'left';
+    }
 
     if (!exploded) {
       const wx = qToX(walker.q, w);
@@ -4436,6 +4659,12 @@
     potCtx.fillStyle = T.text;
     potCtx.font = `${11 * dpr}px ui-monospace, SFMono-Regular, monospace`;
     potCtx.fillText(tr().potLegend, 8 * dpr, 15 * dpr);
+    if (L.fogOfWar) {
+      potCtx.textAlign = 'right';
+      potCtx.fillStyle = '#c084fc';
+      potCtx.fillText(tr().fogDiscovered(gameOver ? 100 : discoveredQPercent()), w - 8 * dpr, 15 * dpr);
+      potCtx.textAlign = 'left';
+    }
   }
 
   function drawLiveMoleculePreview(T) {
@@ -4470,17 +4699,30 @@
     }
 
     const L = currentLevel();
+    const isFog = !!(L.fogOfWar && !gameOver);
+    const isLight = document.documentElement.classList.contains('light');
     const cols = 42, rows = 26;
     const cw = w / cols, ch = h / rows;
     for (let r = 0; r < rows; r++) {
       const p = yToP((r + 0.5) * ch, h);
       const ke = 0.5 * p * p;
       for (let c = 0; c < cols; c++) {
-        const q = xToQ((c + 0.5) * cw, w);
-        const E = ke + L.V(q);
-        if (Math.abs((E % 1.1) - 0.55) < 0.075) {
-          phaseCtx.fillStyle = T.contour;
-          phaseCtx.fillRect(c * cw, r * ch, cw + 0.5, ch + 0.5);
+        const vis = isFog ? fogPhase[r * cols + c] : 1;
+        if (vis > 0.22) {
+          const q = xToQ((c + 0.5) * cw, w);
+          const E = ke + L.V(q);
+          if (Math.abs((E % 1.1) - 0.55) < 0.075) {
+            phaseCtx.fillStyle = T.contour;
+            phaseCtx.globalAlpha = vis;
+            phaseCtx.fillRect(c * cw, r * ch, cw + 0.5, ch + 0.5);
+            phaseCtx.globalAlpha = 1;
+          }
+        }
+        if (isFog && vis < 0.92) {
+          phaseCtx.fillStyle = isLight
+            ? `rgba(203, 213, 225, ${(1 - vis) * 0.72})`
+            : `rgba(5, 9, 20, ${(1 - vis) * 0.76})`;
+          phaseCtx.fillRect(c * cw, r * ch, cw + 0.6, ch + 0.6);
         }
       }
     }
@@ -4530,6 +4772,7 @@
     }
 
     const invScale = L.invScale * dpr;
+    const radarSources = isFog ? [walker, ...extraWalkers, ...(hotReplica ? [hotReplica] : [])] : [];
     for (const inv of invaders) {
       const ix = qToX(inv.q, w), iy = pToY(inv.p, h);
       const rot = L.viewRot(animTime, inv.phase);
@@ -4541,6 +4784,29 @@
         phaseCtx.lineWidth = 1.5 * dpr;
         phaseCtx.beginPath(); phaseCtx.arc(ix, iy, 17 * dpr, 0, Math.PI * 2); phaseCtx.stroke();
         phaseCtx.restore();
+      } else if (isFog && !inv.revealed) {
+        // Hidden in fog — show faint radar ping only if a walker/replica is moderately close
+        let minD = Infinity;
+        for (const s of radarSources) {
+          const d = Math.hypot((inv.q - s.q) / 1.55, (inv.p - s.p) / 2.2);
+          if (d < minD) minD = d;
+        }
+        if (minD < 1.0) {
+          const pulse = 0.25 + 0.35 * (1 - minD) * (0.6 + 0.4 * Math.sin(animTime * 5 + inv.phase));
+          phaseCtx.save();
+          phaseCtx.strokeStyle = '#c084fc';
+          phaseCtx.fillStyle = '#c084fc';
+          phaseCtx.globalAlpha = pulse;
+          phaseCtx.lineWidth = 1.4 * dpr;
+          phaseCtx.setLineDash([3 * dpr, 3 * dpr]);
+          phaseCtx.beginPath(); phaseCtx.arc(ix, iy, 13 * dpr, 0, Math.PI * 2); phaseCtx.stroke();
+          phaseCtx.setLineDash([]);
+          phaseCtx.font = `bold ${12 * dpr}px ui-monospace, SFMono-Regular, monospace`;
+          phaseCtx.textAlign = 'center';
+          phaseCtx.textBaseline = 'middle';
+          phaseCtx.fillText('?', ix, iy);
+          phaseCtx.restore();
+        }
       } else {
         drawCPKMolecule(phaseCtx, inv.mol, ix, iy, invScale, rot.rx, rot.ry, rot.rz, 1, 'rgba(56, 189, 248, 0.22)');
       }
@@ -4732,7 +4998,8 @@
   });
 
   lvlSelect.addEventListener('change', () => {
-    if (lvlSelect.value === 'random') loadRandomLevel();
+    if (lvlSelect.value === 'random') loadRandomLevel(false, false);
+    else if (lvlSelect.value === 'blind') loadRandomLevel(false, true);
     else loadLevel(Number(lvlSelect.value));
   });
   btnPrevLvl.addEventListener('click', () => {
@@ -4743,7 +5010,8 @@
     const next = activeRandomLevel ? levelIdx : (levelIdx + 1) % LEVELS.length;
     loadLevel(next);
   });
-  btnRandom.addEventListener('click', () => loadRandomLevel(false));
+  btnRandom.addEventListener('click', () => loadRandomLevel(false, false));
+  btnBlind.addEventListener('click', () => loadRandomLevel(false, true));
 
   btnSandbox.addEventListener('click', () => {
     sandboxMode = !sandboxMode;
@@ -4752,9 +5020,9 @@
     showToast(tr().toastSandbox(sandboxMode));
   });
 
-  btnReset.addEventListener('click', () => activeRandomLevel ? loadRandomLevel(true) : loadLevel(levelIdx));
-  ovRetry.addEventListener('click', () => activeRandomLevel ? loadRandomLevel(true) : loadLevel(levelIdx));
-  ovNext.addEventListener('click', () => activeRandomLevel ? loadRandomLevel(false) : loadLevel((levelIdx + 1) % LEVELS.length));
+  btnReset.addEventListener('click', () => activeRandomLevel ? loadRandomLevel(true, activeRandomLevel.fogOfWar) : loadLevel(levelIdx));
+  ovRetry.addEventListener('click', () => activeRandomLevel ? loadRandomLevel(true, activeRandomLevel.fogOfWar) : loadLevel(levelIdx));
+  ovNext.addEventListener('click', () => activeRandomLevel ? loadRandomLevel(false, activeRandomLevel.fogOfWar) : loadLevel((levelIdx + 1) % LEVELS.length));
 
   const dropAllWalkerHills = () => {
     if (!hasMeta()) return;
@@ -4826,7 +5094,8 @@
     }
   });
 
-  if (initIsRandom) loadRandomLevel(false);
+  if (initIsBlind) loadRandomLevel(false, true);
+  else if (initIsRandom) loadRandomLevel(false, false);
   else loadLevel(levelIdx);
   requestAnimationFrame(loop);
 })();
