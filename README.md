@@ -9,10 +9,10 @@ Interactive **CPK molecular dynamics & enhanced sampling** browser game. Pilot a
 - 🇩🇪 **Deutsch**: https://karelberka.github.io/phase-space-invaders/?lang=de
 - 🇫🇷 **Français**: https://karelberka.github.io/phase-space-invaders/?lang=fr
 
-You can also deep-link a specific process (`&level=1..7`) or Sandbox mode (`&mode=sandbox`), e.g.:
-`https://karelberka.github.io/phase-space-invaders/?lang=en&level=5&mode=sandbox`
+You can also deep-link a specific process (`&level=1..14`) or Sandbox mode (`&mode=sandbox`), e.g.:
+`https://karelberka.github.io/phase-space-invaders/?lang=en&level=14&mode=sandbox`
 
-## 10 Molecular Processes & Progressive Unlocks
+## 14 Molecular Processes & Progressive Unlocks
 
 1. **Water Bending ($\text{H}_2\text{O}$)** — Velocity Verlet ($\Delta t$) + momentum kicks ($\pm\Delta p$)
 2. **Ammonia Umbrella Inversion ($\text{NH}_3$)** — *Unlocks:* Langevin Thermostat ($T$)
@@ -24,6 +24,10 @@ You can also deep-link a specific process (`&level=1..7`) or Sandbox mode (`&mod
 8. **Chlorocyclohexane Ring Flip** — Chair (axial) $\leftrightarrow$ Half-Chair $\text{TS}^\ddagger$ $\leftrightarrow$ Twist-Boat $\leftrightarrow$ Chair (equatorial)
 9. **Cis–Trans Isomerization (1,2-Dichloroethene)** — High $\text{C=C}$ $\pi$-bond rotation barrier ($90^\circ$ twist $\text{TS}^\ddagger$)
 10. **Membrane Permeation (Lipid Bilayer)** — Bulk water $\to$ headgroup interface $\to$ hydrophobic core desolvation barrier $\to$ bulk water
+11. **Keto–Enol Tautomerism (Acetaldehyde)** — Asymmetric proton & $\pi$-bond shift ($\text{CH}_3\text{–CH=O} \leftrightarrow \text{CH}_2\text{=CH–OH}$)
+12. **E2 Anti-Periplanar Elimination** — Concerted $\text{C–H}$ / $\text{C–Cl}$ cleavage & $\text{C=C}$ formation ($\text{HO}^- + \text{CH}_3\text{CH}_2\text{Cl}$)
+13. **Ligand Unbinding (Protein Pocket)** — Deep narrow binding pocket $\to$ entry gate $\text{TS}^\ddagger$ $\to$ flat bulk solvent
+14. **Peptide Folding Funnel** — Rugged 4-well folding landscape (unfolded coil $\leftrightarrow$ kinetic misfold traps $\leftrightarrow$ H-bonded native fold)
 
 ## Features
 

@@ -256,6 +256,10 @@
         <button data-level="7" class="lvl-btn"></button>
         <button data-level="8" class="lvl-btn"></button>
         <button data-level="9" class="lvl-btn"></button>
+        <button data-level="10" class="lvl-btn"></button>
+        <button data-level="11" class="lvl-btn"></button>
+        <button data-level="12" class="lvl-btn"></button>
+        <button data-level="13" class="lvl-btn"></button>
       </div>
     </header>
 
@@ -510,7 +514,7 @@
       toastMetaLocked: 'Metadynamics se odemkne v 5. ději (Sₙ2) — nebo zapni Sandbox',
       footerGoogle: 'This work was supported in part by complimentary access to <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a> and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.',
       footerPodcast: 'Inspirováno podcastem <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a>.',
-      tabs: ['1. Ohyb H₂O', '2. Inverze NH₃', '3. Rotace butanu', '4. Přenos H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Karbokationt', '7. Diels–Alder', '8. Cyklohexan', '9. Cis–Trans', '10. Membrána'],
+      tabs: ['1. Ohyb H₂O', '2. Inverze NH₃', '3. Rotace butanu', '4. Přenos H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Karbokationt', '7. Diels–Alder', '8. Cyklohexan', '9. Cis–Trans', '10. Membrána', '11. Keto–Enol', '12. E2 Eliminace', '13. Odvázání ligandu', '14. Sbalování peptidu'],
       levels: [
         { name: 'Ohyb molekuly vody (H₂O)', subtitle: 'Vibrace · q = úhel H–O–H (68° → 104.5° → 172°)', unlockTitle: 'Verletův integrátor (Δt) + Impulsy ±Δp', unlockHint: 'Najdi rychlý Δt bez exploze!' },
         { name: 'Deštníková inverze amoniaku (NH₃)', subtitle: 'Konformace · Pyramida ↑ ↔ Planární TS‡ ↔ Pyramida ↓', unlockTitle: 'Langevinův termostat (T) — ohřátí přes bariéru & chlazení', unlockHint: 'Posuvník T nebo šipky ↑/↓' },
@@ -521,7 +525,11 @@
         { name: 'Diels–Alder cykloadice (Butadien + Ethen)', subtitle: 'Reaktivní exotermní · Butadien + Ethen → Pericyklický TS‡ → Cyklohexen', unlockTitle: 'Plný MD arzenál — exotermní cykloadice!', unlockHint: 'Pozor na hlubokou past cyklohexenu' },
         { name: 'Překlápění chlorcyklohexanu (Ring Flip)', subtitle: 'Konformace (3 jámy) · Židlička (ax) ↔ Křížená vanička ↔ Židlička (eq)', unlockTitle: 'Konformační bariéry kruhu — kombinuj Metadynamics & REMD', unlockHint: 'Vanička leží mezi dvěma vysokými polovičními židličkami' },
         { name: 'Cis–Trans izomerizace (1,2-dichlorethen)', subtitle: 'Reaktivní π-bariéra · Cis ↔ 90° Twist TS‡ ↔ Trans', unlockTitle: 'Vysoká rotační bariéra dvojné vazby C=C!', unlockHint: 'Bez Multi-Walkers nebo REMD se přes π-bariéru nedostaneš' },
-        { name: 'Průchod ligandu lipidovou membránou', subtitle: 'Biofyzika · Voda → Hlavy lipidů → Hydrofobní jádro → Voda', unlockTitle: 'Finální boss: Desolvatační bariéra dvojvrstvy!', unlockHint: 'Oba hydratační kyslíky se v jádru odpojí' }
+        { name: 'Průchod ligandu lipidovou membránou', subtitle: 'Biofyzika · Voda → Hlavy lipidů → Hydrofobní jádro → Voda', unlockTitle: 'Desolvatační bariéra dvojvrstvy!', unlockHint: 'Oba hydratační kyslíky se v jádru odpojí' },
+        { name: 'Keto–Enol tautomerie (Acetaldehyd)', subtitle: 'Reaktivní přesmyk · CH₃–CH=O ↔ TS‡ ↔ CH₂=CH–OH', unlockTitle: 'Asymetrická bariéra přesunu protonu & π-vazby!', unlockHint: 'Enolová jáma je mělká — zkus Metadynamics + chlazení' },
+        { name: 'E2 Anti-periplanární eliminace', subtitle: 'Reaktivní (součinná) · HO⁻ + CH₃CH₂Cl → H₂O + CH₂=CH₂ + Cl⁻', unlockTitle: 'Současné štěpení C–H a C–Cl + vznik dvojné vazby C=C!', unlockHint: 'Pozor na hluboký exotermní pád do produktů' },
+        { name: 'Odvázání ligandu z proteinové kapsy', subtitle: 'Drug Discovery · Hluboká kapsa → Brána → Volný roztok', unlockTitle: 'Steered MD + Metadynamics pro únik z úzké vazebné kapsy!', unlockHint: 'Přetáhni ligand přes vstupní bariéru do bulku' },
+        { name: 'Sbalování peptidu (Folding Funnel)', subtitle: 'Finální boss (4 jámy) · Rozbalený ↔ Kinetické pasti ↔ Nativní stav', unlockTitle: 'Drsná energetická krajina — využij celý MD arzenál!', unlockHint: 'Multi-Walkers + Auto-Meta + REMD pro únik z pastí' }
       ],
       states: {
         h2oComp: (d) => `Stlačený (${d}°)`, h2oLin: (d) => `Lineární (${d}°)`, h2oEq: (d) => `Rovnovážný (${d}°)`,
@@ -533,7 +541,11 @@
         daR: 'Butadien + Ethen', daTs: 'Pericyklický TS‡', daP: 'Cyklohexen (produkt)',
         cycAx: 'Židlička (Cl axiální)', cycEq: 'Židlička (Cl ekvatoriální)', cycHc: 'Poloviční židlička TS‡', cycTb: 'Křížená vanička',
         ctCis: (d) => `Cis (${d}°)`, ctTrans: (d) => `Trans (${d}°)`, ctTs: (d) => `Twist TS‡ (${d}°)`,
-        memBulkL: 'Vodná fáze (vlevo)', memBulkR: 'Vodná fáze (vpravo)', memHead: 'Rozhraní hlav lipidů', memCore: 'Hydrofobní jádro (desolv.)'
+        memBulkL: 'Vodná fáze (vlevo)', memBulkR: 'Vodná fáze (vpravo)', memHead: 'Rozhraní hlav lipidů', memCore: 'Hydrofobní jádro (desolv.)',
+        keKeto: 'Keto (CH₃–CH=O)', keTs: 'Tautomerní TS‡', keEnol: 'Enol (CH₂=CH–OH)',
+        e2R: 'HO⁻ + CH₃CH₂Cl', e2Ts: 'Součinný E2 TS‡', e2P: 'H₂O + Ethen + Cl⁻',
+        ligBound: 'Vázán v kapse', ligGate: 'Vstupní brána TS‡', ligBulk: 'Volný v roztoku',
+        foldCoil: 'Rozbalený řetězec', foldTrap: 'Kinetická past (misfold)', foldNative: 'Nativní sbalený stav (H-vazba)'
       }
     },
 
@@ -620,7 +632,7 @@
       toastMetaLocked: 'Metadynamics unlocks in Level 5 (Sₙ2) — or toggle Sandbox',
       footerGoogle: 'This work was supported in part by complimentary access to <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a> and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.',
       footerPodcast: 'Inspired by the <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a> podcast.',
-      tabs: ['1. H₂O Bend', '2. NH₃ Inversion', '3. Butane Torsion', '4. H⁺ Transfer', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane'],
+      tabs: ['1. H₂O Bend', '2. NH₃ Inversion', '3. Butane Torsion', '4. H⁺ Transfer', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Keto–Enol', '12. E2 Elimination', '13. Ligand Unbinding', '14. Peptide Folding'],
       levels: [
         { name: 'Water Bending (H₂O)', subtitle: 'Vibration · q = H–O–H angle (68° → 104.5° → 172°)', unlockTitle: 'Velocity Verlet (Δt) + ±Δp Kicks', unlockHint: 'Find a fast Δt without blowing up!' },
         { name: 'Ammonia Umbrella Inversion (NH₃)', subtitle: 'Conformation · Pyramid ↑ ↔ Planar TS‡ ↔ Pyramid ↓', unlockTitle: 'Langevin Thermostat (T) — heat over barriers & anneal', unlockHint: 'T slider or ↑/↓ keys' },
@@ -631,7 +643,11 @@
         { name: 'Diels–Alder Cycloaddition (Butadiene + Ethene)', subtitle: 'Reactive exothermic · Butadiene + Ethene → Pericyclic TS‡ → Cyclohexene', unlockTitle: 'Full MD Arsenal — exothermic cycloaddition!', unlockHint: 'Watch out for the deep cyclohexene sink' },
         { name: 'Chlorocyclohexane Ring Flip', subtitle: 'Conformation (3 wells) · Chair (ax) ↔ Twist-Boat ↔ Chair (eq)', unlockTitle: 'Ring-flip barriers — combine Metadynamics & REMD', unlockHint: 'Twist-boat sits between two high half-chair barriers' },
         { name: 'Cis–Trans Isomerization (1,2-Dichloroethene)', subtitle: 'Reactive π-barrier · Cis ↔ 90° Twist TS‡ ↔ Trans', unlockTitle: 'High C=C double-bond rotation barrier!', unlockHint: 'Use Multi-Walkers or REMD to cross the π-barrier' },
-        { name: 'Membrane Permeation (Lipid Bilayer)', subtitle: 'Biophysics · Water → Headgroups → Hydrophobic Core → Water', unlockTitle: 'Final Boss: Bilayer Desolvation Barrier!', unlockHint: 'Hydration waters strip off inside the hydrophobic core' }
+        { name: 'Membrane Permeation (Lipid Bilayer)', subtitle: 'Biophysics · Water → Headgroups → Hydrophobic Core → Water', unlockTitle: 'Bilayer Desolvation Barrier!', unlockHint: 'Hydration waters strip off inside the hydrophobic core' },
+        { name: 'Keto–Enol Tautomerism (Acetaldehyde)', subtitle: 'Reactive shift · CH₃–CH=O ↔ TS‡ ↔ CH₂=CH–OH', unlockTitle: 'Asymmetric proton + π-bond tautomerization!', unlockHint: 'The enol well is shallow — try Metadynamics + cooling' },
+        { name: 'E2 Anti-Periplanar Elimination', subtitle: 'Reactive (concerted) · HO⁻ + CH₃CH₂Cl → H₂O + CH₂=CH₂ + Cl⁻', unlockTitle: 'Simultaneous C–H / C–Cl cleavage & C=C double-bond formation!', unlockHint: 'Watch out for the deep exothermic product sink' },
+        { name: 'Ligand Unbinding from Protein Pocket', subtitle: 'Drug Discovery · Deep Pocket → Gate TS‡ → Bulk Solvent', unlockTitle: 'Steered MD + Metadynamics to escape a narrow binding pocket!', unlockHint: 'Pull the ligand over the entry gate into bulk solvent' },
+        { name: 'Peptide Folding Funnel', subtitle: 'Final Boss (4 wells) · Unfolded ↔ Misfold Traps ↔ Native Fold', unlockTitle: 'Rugged energy landscape — unleash the full MD arsenal!', unlockHint: 'Multi-Walkers + Auto-Meta + REMD to escape kinetic traps' }
       ],
       states: {
         h2oComp: (d) => `Compressed (${d}°)`, h2oLin: (d) => `Linear (${d}°)`, h2oEq: (d) => `Equilibrium (${d}°)`,
@@ -643,7 +659,11 @@
         daR: 'Butadiene + Ethene', daTs: 'Pericyclic TS‡', daP: 'Cyclohexene (Product)',
         cycAx: 'Chair (Cl axial)', cycEq: 'Chair (Cl equatorial)', cycHc: 'Half-Chair TS‡', cycTb: 'Twist-Boat',
         ctCis: (d) => `Cis (${d}°)`, ctTrans: (d) => `Trans (${d}°)`, ctTs: (d) => `Twist TS‡ (${d}°)`,
-        memBulkL: 'Bulk Water (left)', memBulkR: 'Bulk Water (right)', memHead: 'Lipid Headgroups', memCore: 'Hydrophobic Core (desolv.)'
+        memBulkL: 'Bulk Water (left)', memBulkR: 'Bulk Water (right)', memHead: 'Lipid Headgroups', memCore: 'Hydrophobic Core (desolv.)',
+        keKeto: 'Keto (CH₃–CH=O)', keTs: 'Tautomeric TS‡', keEnol: 'Enol (CH₂=CH–OH)',
+        e2R: 'HO⁻ + CH₃CH₂Cl', e2Ts: 'Concerted E2 TS‡', e2P: 'H₂O + Ethene + Cl⁻',
+        ligBound: 'Bound in Pocket', ligGate: 'Entry Gate TS‡', ligBulk: 'Unbound in Bulk',
+        foldCoil: 'Unfolded Coil', foldTrap: 'Kinetic Trap (Misfold)', foldNative: 'Native Fold (H-bond)'
       }
     },
 
@@ -730,7 +750,7 @@
       toastMetaLocked: 'Metadynamics wird in Level 5 (Sₙ2) freigeschaltet — oder Sandbox aktivieren',
       footerGoogle: 'This work was supported in part by complimentary access to <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a> and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.',
       footerPodcast: 'Inspiriert vom Podcast <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a>.',
-      tabs: ['1. H₂O-Biegung', '2. NH₃-Inversion', '3. Butan-Torsion', '4. H⁺-Transfer', '5. Sₙ2-Walden', '6. Sₙ1-Carbokation', '7. Diels–Alder', '8. Cyclohexan', '9. Cis–Trans', '10. Membran'],
+      tabs: ['1. H₂O-Biegung', '2. NH₃-Inversion', '3. Butan-Torsion', '4. H⁺-Transfer', '5. Sₙ2-Walden', '6. Sₙ1-Carbokation', '7. Diels–Alder', '8. Cyclohexan', '9. Cis–Trans', '10. Membran', '11. Keto–Enol', '12. E2-Eliminierung', '13. Ligand-Dissoz.', '14. Peptidfaltung'],
       levels: [
         { name: 'Wasser-Biegeschwingung (H₂O)', subtitle: 'Schwingung · q = H–O–H-Winkel (68° → 104.5° → 172°)', unlockTitle: 'Velocity-Verlet (Δt) + ±Δp-Stöße', unlockHint: 'Finde ein schnelles Δt ohne Explosion!' },
         { name: 'Ammoniak-Regenschirminversion (NH₃)', subtitle: 'Konformation · Pyramide ↑ ↔ Planarer TS‡ ↔ Pyramide ↓', unlockTitle: 'Langevin-Thermostat (T) — über Barrieren heizen & abkühlen', unlockHint: 'T-Regler oder ↑/↓-Tasten' },
@@ -741,7 +761,11 @@
         { name: 'Diels–Alder-Cycloaddition (Butadien + Ethen)', subtitle: 'Reaktiv exotherm · Butadien + Ethen → Perizyklischer TS‡ → Cyclohexen', unlockTitle: 'Volles MD-Arsenal — exotherme Cycloaddition!', unlockHint: 'Vorsicht vor dem tiefen Cyclohexen-Minimum' },
         { name: 'Chlorcyclohexan-Ringinversion', subtitle: 'Konformation (3 Minima) · Sessel (ax) ↔ Twist-Boot ↔ Sessel (eq)', unlockTitle: 'Ringinversions-Barrieren — kombiniere Metadynamics & REMD', unlockHint: 'Twist-Boot liegt zwischen zwei hohen Halbsessel-Barrieren' },
         { name: 'Cis–Trans-Isomerisierung (1,2-Dichlorethen)', subtitle: 'Reaktive π-Barriere · Cis ↔ 90° Twist TS‡ ↔ Trans', unlockTitle: 'Hohe C=C-Doppelbindungs-Rotationsbarriere!', unlockHint: 'Nutze Multi-Walker oder REMD für die π-Barriere' },
-        { name: 'Membranpermeation (Lipiddoppelschicht)', subtitle: 'Biophysik · Wasser → Kopfgruppen → Hydrophober Kern → Wasser', unlockTitle: 'Endboss: Desolvatationsbarriere der Membran!', unlockHint: 'Hydratationswasser löst sich im hydrophoben Kern ab' }
+        { name: 'Membranpermeation (Lipiddoppelschicht)', subtitle: 'Biophysik · Wasser → Kopfgruppen → Hydrophober Kern → Wasser', unlockTitle: 'Desolvatationsbarriere der Membran!', unlockHint: 'Hydratationswasser löst sich im hydrophoben Kern ab' },
+        { name: 'Keto–Enol-Tautomerie (Acetaldehyd)', subtitle: 'Reaktive Umlagerung · CH₃–CH=O ↔ TS‡ ↔ CH₂=CH–OH', unlockTitle: 'Asymmetrische Protonen- & π-Bindungswanderung!', unlockHint: 'Das Enol-Minimum ist flach — Metadynamics + Kühlen' },
+        { name: 'E2 Anti-periplanare Eliminierung', subtitle: 'Reaktiv (konzertiert) · HO⁻ + CH₃CH₂Cl → H₂O + CH₂=CH₂ + Cl⁻', unlockTitle: 'Gleichzeitige C–H/C–Cl-Spaltung & C=C-Bildung!', unlockHint: 'Vorsicht vor dem tiefen exothermen Produktminimum' },
+        { name: 'Liganden-Dissoziation aus Proteintasche', subtitle: 'Drug Discovery · Tiefe Tasche → Tor TS‡ → Lösungsmittel', unlockTitle: 'Steered MD + Metadynamics zum Verlassen der Bindetasche!', unlockHint: 'Ziehe den Liganden über das Eingangstor ins Bulk' },
+        { name: 'Peptidfaltung (Folding Funnel)', subtitle: 'Endboss (4 Minima) · Entfaltet ↔ Misfold-Fallen ↔ Nativ', unlockTitle: 'Raue Energielandschaft — nutze das gesamte MD-Arsenal!', unlockHint: 'Multi-Walker + Auto-Meta + REMD gegen kinetische Fallen' }
       ],
       states: {
         h2oComp: (d) => `Gestaucht (${d}°)`, h2oLin: (d) => `Linear (${d}°)`, h2oEq: (d) => `Gleichgewicht (${d}°)`,
@@ -753,7 +777,11 @@
         daR: 'Butadien + Ethen', daTs: 'Perizyklischer TS‡', daP: 'Cyclohexen (Produkt)',
         cycAx: 'Sessel (Cl axial)', cycEq: 'Sessel (Cl äquatorial)', cycHc: 'Halbsessel TS‡', cycTb: 'Twist-Boot',
         ctCis: (d) => `Cis (${d}°)`, ctTrans: (d) => `Trans (${d}°)`, ctTs: (d) => `Twist TS‡ (${d}°)`,
-        memBulkL: 'Wasserphase (links)', memBulkR: 'Wasserphase (rechts)', memHead: 'Lipid-Kopfgruppen', memCore: 'Hydrophober Kern (desolv.)'
+        memBulkL: 'Wasserphase (links)', memBulkR: 'Wasserphase (rechts)', memHead: 'Lipid-Kopfgruppen', memCore: 'Hydrophober Kern (desolv.)',
+        keKeto: 'Keto (CH₃–CH=O)', keTs: 'Tautomerie TS‡', keEnol: 'Enol (CH₂=CH–OH)',
+        e2R: 'HO⁻ + CH₃CH₂Cl', e2Ts: 'Konzertierter E2 TS‡', e2P: 'H₂O + Ethen + Cl⁻',
+        ligBound: 'Gebunden in Tasche', ligGate: 'Eingangstor TS‡', ligBulk: 'Frei in Lösung',
+        foldCoil: 'Entfaltete Kette', foldTrap: 'Kinetische Falle (Misfold)', foldNative: 'Native Faltung (H-Brücke)'
       }
     },
 
@@ -840,7 +868,7 @@
       toastMetaLocked: 'Métadynamique débloquée au Niv. 5 (Sₙ2) — ou activez Sandbox',
       footerGoogle: 'This work was supported in part by complimentary access to <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a> and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.',
       footerPodcast: 'Inspiré par le podcast <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a>.',
-      tabs: ['1. Flexion H₂O', '2. Inversion NH₃', '3. Torsion butane', '4. Transfert H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane'],
+      tabs: ['1. Flexion H₂O', '2. Inversion NH₃', '3. Torsion butane', '4. Transfert H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Céto–Énol', '12. Élimination E2', '13. Dissoc. ligand', '14. Repliement'],
       levels: [
         { name: 'Flexion de l’eau (H₂O)', subtitle: 'Vibration · q = angle H–O–H (68° → 104.5° → 172°)', unlockTitle: 'Intégrateur Verlet (Δt) + Impulsions ±Δp', unlockHint: 'Trouvez un Δt rapide sans exploser !' },
         { name: 'Inversion parapluie de l’ammoniac (NH₃)', subtitle: 'Conformation · Pyramide ↑ ↔ TS‡ planaire ↔ Pyramide ↓', unlockTitle: 'Thermostat de Langevin (T) — chauffer & refroidir', unlockHint: 'Curseur T ou flèches ↑/↓' },
@@ -851,7 +879,11 @@
         { name: 'Cycloaddition de Diels–Alder (Butadiène + Éthène)', subtitle: 'Réactif exothermique · Butadiène + Éthène → TS‡ péricyclique → Cyclohexène', unlockTitle: 'Arsenal DM complet — cycloaddition exothermique !', unlockHint: 'Attention au puits profond du cyclohexène' },
         { name: 'Inversion de cycle (Chlorocyclohexane)', subtitle: 'Conformation (3 puits) · Chaise (ax) ↔ Bateau-croisé ↔ Chaise (eq)', unlockTitle: 'Barrières d’inversion — combinez Métadynamique & REMD', unlockHint: 'Le bateau-croisé se trouve entre deux demi-chaises' },
         { name: 'Isomérisation Cis–Trans (1,2-Dichloroéthène)', subtitle: 'Réactif barrière π · Cis ↔ TS‡ 90° ↔ Trans', unlockTitle: 'Haute barrière de rotation de la double liaison C=C !', unlockHint: 'Utilisez Multi-Walkers ou REMD pour franchir la barrière π' },
-        { name: 'Perméation membranaire (Bicouche lipidique)', subtitle: 'Biophysique · Eau → Têtes polaires → Cœur hydrophobe → Eau', unlockTitle: 'Boss final : Barrière de désolvatation membranaire !', unlockHint: 'Les molécules d’eau se détachent dans le cœur hydrophobe' }
+        { name: 'Perméation membranaire (Bicouche lipidique)', subtitle: 'Biophysique · Eau → Têtes polaires → Cœur hydrophobe → Eau', unlockTitle: 'Barrière de désolvatation membranaire !', unlockHint: 'Les molécules d’eau se détachent dans le cœur hydrophobe' },
+        { name: 'Tautomérie Céto–Énol (Acétaldéhyde)', subtitle: 'Réactif · CH₃–CH=O ↔ TS‡ ↔ CH₂=CH–OH', unlockTitle: 'Migration asymétrique de proton & liaison π !', unlockHint: 'Le puits énol est peu profond — Métadynamique + refroidissement' },
+        { name: 'Élimination E2 Anti-périplanaire', subtitle: 'Réactif (concerté) · HO⁻ + CH₃CH₂Cl → H₂O + CH₂=CH₂ + Cl⁻', unlockTitle: 'Rupture simultanée C–H/C–Cl & formation de C=C !', unlockHint: 'Attention au puits exothermique profond des produits' },
+        { name: 'Dissociation d’un ligand (Poche protéique)', subtitle: 'Drug Discovery · Poche profonde → Porte TS‡ → Solvant libre', unlockTitle: 'Steered MD + Métadynamique pour sortir de la poche !', unlockHint: 'Tirez le ligand au-delà de la porte vers le solvant' },
+        { name: 'Entonnoir de repliement peptidique', subtitle: 'Boss final (4 puits) · Déplié ↔ Pièges cinétiques ↔ État natif', unlockTitle: 'Paysage énergétique rugueux — utilisez tout l’arsenal DM !', unlockHint: 'Multi-Walkers + Auto-Méta + REMD contre les pièges' }
       ],
       states: {
         h2oComp: (d) => `Comprimé (${d}°)`, h2oLin: (d) => `Linéaire (${d}°)`, h2oEq: (d) => `Équilibre (${d}°)`,
@@ -863,7 +895,11 @@
         daR: 'Butadiène + Éthène', daTs: 'TS‡ péricyclique', daP: 'Cyclohexène (Produit)',
         cycAx: 'Chaise (Cl axial)', cycEq: 'Chaise (Cl équatorial)', cycHc: 'Demi-chaise TS‡', cycTb: 'Bateau-croisé',
         ctCis: (d) => `Cis (${d}°)`, ctTrans: (d) => `Trans (${d}°)`, ctTs: (d) => `Twist TS‡ (${d}°)`,
-        memBulkL: 'Eau libre (gauche)', memBulkR: 'Eau libre (droite)', memHead: 'Têtes lipidiques', memCore: 'Cœur hydrophobe (désolv.)'
+        memBulkL: 'Eau libre (gauche)', memBulkR: 'Eau libre (droite)', memHead: 'Têtes lipidiques', memCore: 'Cœur hydrophobe (désolv.)',
+        keKeto: 'Céto (CH₃–CH=O)', keTs: 'TS‡ tautomère', keEnol: 'Énol (CH₂=CH–OH)',
+        e2R: 'HO⁻ + CH₃CH₂Cl', e2Ts: 'TS‡ E2 concerté', e2P: 'H₂O + Éthène + Cl⁻',
+        ligBound: 'Lié dans la poche', ligGate: 'Porte d’entrée TS‡', ligBulk: 'Libre en solution',
+        foldCoil: 'Chaîne dépliée', foldTrap: 'Piège cinétique (misfold)', foldNative: 'Repliement natif (liaison H)'
       }
     }
   };
@@ -1178,6 +1214,116 @@
     else if (q > 1.8) label = st.memBulkR;
     else if (Math.abs(q) > 0.72) label = st.memHead;
     return { atoms, bonds, radius: 2.7, label };
+  }
+
+  // 11. Keto-Enol Tautomerism (Acetaldehyde CH3-CH=O <-> Vinyl alcohol CH2=CH-OH)
+  function buildKetoEnolState(q) {
+    const u = 0.5 * (1 + Math.tanh(q / 1.15)); // 0 = keto, 0.5 = TS, 1 = enol
+    // Transferring H moves from C1 (left-top) across an arc onto O (right-top)
+    const hx = -1.15 + u * 2.45;
+    const hy = -1.05 - Math.sin(u * Math.PI) * 0.42;
+    const atoms = [
+      { el: 'C', x: -1.10, y:  0.15, z: 0 }, // 0: C1
+      { el: 'C', x:  0.15, y:  0.42, z: 0 }, // 1: C2
+      { el: 'O', x:  1.25, y: -0.22, z: 0 }, // 2: O
+      { el: 'H', x: hx,    y: hy,    z: 0 }, // 3: migrating proton!
+      { el: 'H', x: -1.65, y:  0.85, z:  0.42 },
+      { el: 'H', x: -1.65, y:  0.85, z: -0.42 },
+      { el: 'H', x:  0.22, y:  1.42, z: 0 }
+    ];
+    const ccOrder = u > 0.58 ? 2 : 1;
+    const coOrder = u < 0.42 ? 2 : 1;
+    const bonds = [[0, 1, ccOrder], [1, 2, coOrder], [0, 4, 1], [0, 5, 1], [1, 6, 1]];
+    if (u < 0.35) bonds.push([0, 3, 1]);
+    else if (u > 0.65) bonds.push([2, 3, 1]);
+    else { bonds.push([0, 3, 0.5]); bonds.push([2, 3, 0.5]); }
+    const st = tr().states;
+    const label = u < 0.35 ? st.keKeto : u > 0.65 ? st.keEnol : st.keTs;
+    return { atoms, bonds, radius: 2.55, label };
+  }
+
+  // 12. E2 Anti-Periplanar Elimination: HO- + CH3-CH2-Cl -> H2O + CH2=CH2 + Cl-
+  function buildE2State(q) {
+    const u = 0.5 * (1 + Math.tanh((q + 0.1) / 1.2)); // 0 = reactant, 0.5 = concerted TS, 1 = products
+    // Anti-periplanar geometry: H on C1 goes UP toward OH-, Cl on C2 leaves DOWN
+    const xO  = -0.95 - (1 - u) * 0.55;
+    const yO  = -1.95 - (1 - u) * 0.55;
+    const yH  = -0.95 - u * 0.42;
+    const yCl =  1.25 + u * 1.15;
+    const atoms = [
+      { el: 'C',  x: -0.68, y: 0, z: 0 },        // 0: C1
+      { el: 'C',  x:  0.68, y: 0, z: 0 },        // 1: C2
+      { el: 'H',  x: -0.82, y: yH, z: 0 },       // 2: beta-H being abstracted
+      { el: 'O',  x: xO,    y: yO, z: 0 },       // 3: attacking OH-
+      { el: 'H',  x: xO - 0.65, y: yO - 0.35, z: 0 }, // 4: H on OH-
+      { el: 'Cl', x:  0.88, y: yCl, z: 0 },      // 5: leaving Cl- (anti!)
+      { el: 'H',  x: -1.32, y:  0.62, z:  0.35 },
+      { el: 'H',  x:  1.32, y: -0.62, z: -0.35 }
+    ];
+    const ccOrder = u > 0.58 ? 2 : 1;
+    const bonds = [[0, 1, ccOrder], [3, 4, 1], [0, 6, 1], [1, 7, 1]];
+    if (u < 0.38) { bonds.push([0, 2, 1], [1, 5, 1]); }
+    else if (u < 0.65) { bonds.push([0, 2, 0.5], [3, 2, 0.5], [1, 5, 0.5]); }
+    else { bonds.push([3, 2, 1]); } // H2O formed, Cl- departed!
+    const st = tr().states;
+    const label = u < 0.35 ? st.e2R : u > 0.65 ? st.e2P : st.e2Ts;
+    return { atoms, bonds, radius: 2.85, label };
+  }
+
+  // 13. Ligand Unbinding from Protein Pocket (Narrow deep pocket -> Gate -> Bulk)
+  function buildLigandUnbindingState(q) {
+    const u = Math.max(0, Math.min(1, (q + 2.2) / 4.4)); // 0 = deep pocket, 1 = bulk solvent
+    const shift = u * 2.25;
+    const atoms = [
+      // Protein binding pocket wall on the left (N, C, O arc)
+      { el: 'N', x: -1.65, y: -0.95, z:  0.2 }, // 0
+      { el: 'C', x: -2.05, y:  0.0,  z: -0.1 }, // 1
+      { el: 'O', x: -1.65, y:  0.95, z:  0.2 }, // 2
+      // Small drug-like ligand (C-F + O) moving right out of the pocket!
+      { el: 'C', x: -0.55 + shift, y:  0.0,  z: 0 }, // 3
+      { el: 'F', x: -0.55 + shift, y: -0.95, z: 0 }, // 4
+      { el: 'O', x:  0.38 + shift, y:  0.48, z: 0 }  // 5
+    ];
+    const bonds = [[0, 1, 1], [1, 2, 1], [3, 4, 1], [3, 5, 1]];
+    if (u < 0.42) { bonds.push([0, 4, 0.5], [2, 3, 0.5]); } // pocket H-bonds!
+    const st = tr().states;
+    const label = q < -1.1 ? st.ligBound : q < 0.3 ? st.ligGate : st.ligBulk;
+    return { atoms, bonds, radius: 2.9, label };
+  }
+
+  // 14. Peptide Folding Funnel (Extended random coil -> Kinetic traps -> Compact H-bonded hairpin/helix)
+  function buildPeptideFoldingState(q) {
+    const f = 0.5 * (1 + Math.tanh(q / 1.45)); // 0 = unfolded chain, 1 = compact native hairpin!
+    // Interpolate 6 backbone atoms from linear extended chain to folded U-turn hairpin with N-H...O=C H-bond!
+    const ext = [
+      { el: 'N', x: -2.2, y:  0.15, z: 0 },
+      { el: 'C', x: -1.3, y: -0.25, z: 0.1 },
+      { el: 'C', x: -0.4, y:  0.25, z: -0.1 },
+      { el: 'N', x:  0.5, y: -0.25, z: 0.1 },
+      { el: 'C', x:  1.4, y:  0.25, z: -0.1 },
+      { el: 'O', x:  2.2, y: -0.20, z: 0 },
+      { el: 'H', x: -2.5, y: -0.55, z: 0 } // amide H on N0
+    ];
+    const fold = [
+      { el: 'N', x: -0.75, y:  0.95, z:  0.15 },
+      { el: 'C', x: -1.25, y:  0.05, z: -0.25 },
+      { el: 'C', x: -0.65, y: -0.95, z:  0.20 },
+      { el: 'N', x:  0.55, y: -0.95, z: -0.15 },
+      { el: 'C', x:  1.15, y:  0.05, z:  0.25 },
+      { el: 'O', x:  0.65, y:  0.95, z: -0.15 },
+      { el: 'H', x: -0.05, y:  0.98, z:  0.05 } // pointing right at O5 to form H-bond!
+    ];
+    const atoms = ext.map((a, i) => ({
+      el: a.el,
+      x: a.x * (1 - f) + fold[i].x * f,
+      y: a.y * (1 - f) + fold[i].y * f,
+      z: a.z * (1 - f) + fold[i].z * f
+    }));
+    const bonds = [[0, 1, 1], [1, 2, 1], [2, 3, 1], [3, 4, 1], [4, 5, 2], [0, 6, 1]];
+    if (f > 0.68) bonds.push([6, 5, 0.5]); // Native intramolecular H-bond!
+    const st = tr().states;
+    const label = q < -1.5 ? st.foldCoil : q > 1.55 ? st.foldNative : st.foldTrap;
+    return { atoms, bonds, radius: 2.75, label };
   }
 
   function drawCPKSphere(ctx, x, y, r, el, alpha = 1) {
@@ -1509,6 +1655,111 @@
         { q: -2.45, p: 1.1 }, { q: -1.45, p: 1.5 }, { q: -1.45, p: -1.4 },
         { q: 0.0, p: 1.75 }, { q: 0.0, p: -1.75 },
         { q: 1.45, p: 1.5 }, { q: 1.45, p: -1.4 }, { q: 2.45, p: 0.0 }, { q: 2.45, p: -1.1 }
+      ]
+    },
+    {
+      // 11. Keto-Enol Tautomerism (Deep keto well -> high TS -> shallow enol well)
+      budget: 3800, startQ: -1.9, startP: 0.2, defaultT: 300, maxSafeDt: 2.7,
+      invScale: 7.4, prevScale: 13.5,
+      V: (q) => {
+        const wall = 0.045 * Math.pow(q, 4);
+        const keto = -3.4 * Math.exp(-Math.pow((q + 1.9) / 0.68, 2));
+        const ts   =  1.4 * Math.exp(-Math.pow((q - 0.1) / 0.56, 2));
+        const enol = -1.9 * Math.exp(-Math.pow((q - 1.9) / 0.62, 2));
+        return wall + keto + ts + enol + 3.7;
+      },
+      dV: (q) => {
+        const wall = 0.18 * Math.pow(q, 3);
+        const dK =  3.4 * (2 * (q + 1.9) / (0.68 * 0.68)) * Math.exp(-Math.pow((q + 1.9) / 0.68, 2));
+        const dT = -1.4 * (2 * (q - 0.1) / (0.56 * 0.56)) * Math.exp(-Math.pow((q - 0.1) / 0.56, 2));
+        const dE =  1.9 * (2 * (q - 1.9) / (0.62 * 0.62)) * Math.exp(-Math.pow((q - 1.9) / 0.62, 2));
+        return wall + dK + dT + dE;
+      },
+      buildState: buildKetoEnolState,
+      viewRot: (t, ph) => ({ rx: 0.22, ry: Math.sin(t * 0.6 + ph) * 0.28, rz: 0 }),
+      invaders: [
+        { q: -1.9, p: 1.5 }, { q: -1.9, p: -1.5 },
+        { q: 0.1, p: 1.6 }, { q: 0.1, p: -1.6 },
+        { q: 1.9, p: 0.0 }, { q: 1.9, p: 1.3 }, { q: 1.9, p: -1.3 }, { q: 2.55, p: 0.4 }
+      ]
+    },
+    {
+      // 12. E2 Anti-Periplanar Elimination (Reactants -> concerted TS -> deep exothermic products)
+      budget: 3800, startQ: -1.95, startP: 0.2, defaultT: 300, maxSafeDt: 2.7,
+      invScale: 6.8, prevScale: 12.2,
+      V: (q) => {
+        const wall = 0.044 * Math.pow(q, 4);
+        const rW   = -2.1 * Math.exp(-Math.pow((q + 1.95) / 0.68, 2));
+        const ts   =  1.5 * Math.exp(-Math.pow((q + 0.1) / 0.58, 2));
+        const pW   = -3.6 * Math.exp(-Math.pow((q - 1.95) / 0.72, 2));
+        return wall + rW + ts + pW + 3.9;
+      },
+      dV: (q) => {
+        const wall = 0.176 * Math.pow(q, 3);
+        const dR =  2.1 * (2 * (q + 1.95) / (0.68 * 0.68)) * Math.exp(-Math.pow((q + 1.95) / 0.68, 2));
+        const dT = -1.5 * (2 * (q + 0.1) / (0.58 * 0.58)) * Math.exp(-Math.pow((q + 0.1) / 0.58, 2));
+        const dP =  3.6 * (2 * (q - 1.95) / (0.72 * 0.72)) * Math.exp(-Math.pow((q - 1.95) / 0.72, 2));
+        return wall + dR + dT + dP;
+      },
+      buildState: buildE2State,
+      viewRot: (t, ph) => ({ rx: 0.25, ry: Math.sin(t * 0.55 + ph) * 0.3, rz: 0 }),
+      invaders: [
+        { q: -1.95, p: 1.4 }, { q: -1.95, p: -1.4 },
+        { q: -0.1, p: 1.65 }, { q: -0.1, p: -1.65 },
+        { q: 1.95, p: 0.0 }, { q: 1.95, p: 1.7 }, { q: 1.95, p: -1.7 }, { q: 2.6, p: 0.2 }
+      ]
+    },
+    {
+      // 13. Ligand Unbinding (Deep narrow pocket -> Entry gate barrier -> Flat wide bulk solvent!)
+      budget: 4000, startQ: -2.1, startP: 0.15, defaultT: 310, maxSafeDt: 2.7,
+      invScale: 6.8, prevScale: 12.4,
+      V: (q) => {
+        const wall   = 0.032 * Math.pow(q, 4);
+        const pocket = -3.7 * Math.exp(-Math.pow((q + 2.15) / 0.48, 2)); // narrow deep pocket!
+        const gate   =  1.45 * Math.exp(-Math.pow((q + 0.55) / 0.52, 2)); // entry gate barrier
+        return wall + pocket + gate + 3.85;
+      },
+      dV: (q) => {
+        const wall = 0.128 * Math.pow(q, 3);
+        const dP =  3.7 * (2 * (q + 2.15) / (0.48 * 0.48)) * Math.exp(-Math.pow((q + 2.15) / 0.48, 2));
+        const dG = -1.45 * (2 * (q + 0.55) / (0.52 * 0.52)) * Math.exp(-Math.pow((q + 0.55) / 0.52, 2));
+        return wall + dP + dG;
+      },
+      buildState: buildLigandUnbindingState,
+      viewRot: (t, ph) => ({ rx: 0.22, ry: Math.sin(t * 0.5 + ph) * 0.25, rz: 0 }),
+      invaders: [
+        { q: -2.15, p: 1.6 }, { q: -2.15, p: -1.5 },
+        { q: -0.55, p: 1.65 }, { q: -0.55, p: -1.65 },
+        { q: 0.85, p: 1.1 }, { q: 1.75, p: 0.0 }, { q: 1.75, p: -1.2 }, { q: 2.55, p: 0.9 }
+      ]
+    },
+    {
+      // 14. Peptide Folding Funnel (4-well rugged landscape: Coil -> Trap1 -> Trap2 -> Deep Native Fold!)
+      budget: 4600, startQ: -2.35, startP: 0.2, defaultT: 310, maxSafeDt: 2.65,
+      invScale: 7.0, prevScale: 13.0,
+      V: (q) => {
+        const wall   = 0.036 * Math.pow(q, 4);
+        const coil   = -1.55 * Math.exp(-Math.pow((q + 2.35) / 0.50, 2));
+        const trap1  = -2.15 * Math.exp(-Math.pow((q + 0.85) / 0.44, 2));
+        const trap2  = -2.45 * Math.exp(-Math.pow((q - 0.70) / 0.44, 2));
+        const native = -3.85 * Math.exp(-Math.pow((q - 2.25) / 0.52, 2));
+        return wall + coil + trap1 + trap2 + native + 4.1;
+      },
+      dV: (q) => {
+        const wall = 0.144 * Math.pow(q, 3);
+        const d0 = 1.55 * (2 * (q + 2.35) / (0.50 * 0.50)) * Math.exp(-Math.pow((q + 2.35) / 0.50, 2));
+        const d1 = 2.15 * (2 * (q + 0.85) / (0.44 * 0.44)) * Math.exp(-Math.pow((q + 0.85) / 0.44, 2));
+        const d2 = 2.45 * (2 * (q - 0.70) / (0.44 * 0.44)) * Math.exp(-Math.pow((q - 0.70) / 0.44, 2));
+        const d3 = 3.85 * (2 * (q - 2.25) / (0.52 * 0.52)) * Math.exp(-Math.pow((q - 2.25) / 0.52, 2));
+        return wall + d0 + d1 + d2 + d3;
+      },
+      buildState: buildPeptideFoldingState,
+      viewRot: (t, ph) => ({ rx: 0.25, ry: t * 0.5 + ph, rz: 0 }),
+      invaders: [
+        { q: -2.35, p: 1.2 }, { q: -1.6, p: 1.45 },
+        { q: -0.85, p: 0.0 }, { q: -0.85, p: -1.4 },
+        { q:  0.0,  p: 1.55 }, { q: 0.70, p: 0.0 }, { q: 0.70, p: -1.5 },
+        { q:  1.5,  p: 1.55 }, { q: 2.25, p: 0.0 }, { q: 2.25, p: 1.75 }
       ]
     }
   ];
