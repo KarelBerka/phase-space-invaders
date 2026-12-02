@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Phase Space Invaders — CPK Molecular Dynamics Game</title>
   <meta name="description" content="Interactive CPK molecular dynamics & enhanced sampling arcade game: explore vibrational, conformational, and reactive phase spaces with Velocity Verlet, Langevin thermostat, Monte Carlo, Steered MD, REMD, Metadynamics, and Multiple Walkers." />
+  <script src="analytics.js" data-game="phase-space-invaders"></script>
   <style>
     :root {
       --bg: #0b0f17;
@@ -1599,9 +1600,26 @@
     syncCapabilityUI();
   }
 
+  const ANALYTICS_LEVEL_IDS = [
+    '1_water_bend',
+    '2_ammonia_inversion',
+    '3_butane',
+    '4_proton_transfer',
+    '5_sn2',
+    '6_sn1',
+    '7_diels_alder'
+  ];
+
+  function getAnalyticsLevelId(idx) {
+    return ANALYTICS_LEVEL_IDS[idx] || ('level_' + (idx + 1));
+  }
+
   function loadLevel(idx) {
     levelIdx = idx;
     const L = LEVELS[levelIdx];
+    if (window.GameAnalytics) {
+      window.GameAnalytics.start(getAnalyticsLevelId(levelIdx), { lang });
+    }
     walker = { q: L.startQ, p: L.startP, heading: 0, roll: 0 };
     trail = [];
     extraWalkers = [];
@@ -1961,6 +1979,9 @@
 
   function endGameWin() {
     gameOver = true;
+    if (window.GameAnalytics) {
+      window.GameAnalytics.complete(getAnalyticsLevelId(levelIdx), { lang });
+    }
     const t = tr();
     if (levelIdx + 1 > highestUnlocked && levelIdx + 1 < LEVELS.length) highestUnlocked = levelIdx + 1;
     syncCapabilityUI();
