@@ -9,10 +9,10 @@ Interactive **CPK molecular dynamics & enhanced sampling** browser game. Pilot a
 - 🇩🇪 **Deutsch**: https://karelberka.github.io/phase-space-invaders/?lang=de
 - 🇫🇷 **Français**: https://karelberka.github.io/phase-space-invaders/?lang=fr
 
-You can also deep-link a specific process (`&level=1..20`) or Sandbox mode (`&mode=sandbox`), e.g.:
-`https://karelberka.github.io/phase-space-invaders/?lang=en&level=20&mode=sandbox`
+You can also deep-link a specific process (`&level=1..30`) or Sandbox mode (`&mode=sandbox`), e.g.:
+`https://karelberka.github.io/phase-space-invaders/?lang=en&level=30&mode=sandbox`
 
-## 20 Molecular Processes & Progressive Unlocks
+## 30 Molecular Processes & Progressive Unlocks
 
 1. **Water Bending ($\text{H}_2\text{O}$)** — Velocity Verlet ($\Delta t$) + momentum kicks ($\pm\Delta p$)
 2. **Ammonia Umbrella Inversion ($\text{NH}_3$)** — *Unlocks:* Langevin Thermostat ($T$)
@@ -34,6 +34,16 @@ You can also deep-link a specific process (`&level=1..20`) or Sandbox mode (`&mo
 18. **Disulfide Bridge Cleavage ($\text{R–S–S–R} \leftrightarrow 2\,\text{R–SH}$)** — Covalent $\text{S–S}$ bond cleavage
 19. **$\text{K}^+$ Ion Channel Selectivity Filter** — Periodic 4-well hopping landscape ($\text{S1} \leftrightarrow \text{S2} \leftrightarrow \text{S3} \leftrightarrow \text{S4}$)
 20. **DNA Base-Pair Opening (Base Flipping)** — Watson–Crick (3 H-bonds) $\to$ Wobble intermediate $\to$ Flipped base in solvent
+21. **ATP Hydrolysis ($\text{ATP} + \text{H}_2\text{O} \to \text{ADP} + \text{P}_i$)** — Exothermic phosphoanhydride $\text{P–O–P}$ cleavage
+22. **Aldol Addition** — New $\text{C–C}$ covalent bond formation (enolate + aldehyde)
+23. **Cope [3,3]-Sigmatropic Rearrangement** — Symmetric pericyclic 6-membered aromatic $\text{TS}^\ddagger$
+24. **Heme $\text{O}_2$ Binding (Myoglobin $\text{Fe}^{2+}$)** — Domed deoxy-heme $\leftrightarrow$ planar oxy-heme
+25. **Benzene $\pi$–$\pi$ Stacking** — Parallel sandwich $\leftrightarrow$ T-shaped minimum $\leftrightarrow$ dissociated
+26. **Marcus Electron Transfer ($\text{Fe}^{2+}/\text{Fe}^{3+}$)** — Avoided crossing of two Marcus parabolas & shell reorganization
+27. **Epoxide Ring Opening (Oxirane)** — Massive exothermic payoff from 3-membered ring strain release
+28. **Host–Guest Complexation (18-Crown-6 + $\text{K}^+$)** — Supramolecular capture in a 6-oxygen coordination cage
+29. **Crystal Nucleation (Gas $\to$ Critical Nucleus $\to$ Crystal)** — Classical nucleation barrier
+30. **Allosteric Protein Switch ($\text{T} \leftrightarrow \text{R}$)** — Grand Finale 5-well allosteric landscape
 
 ## Features
 
