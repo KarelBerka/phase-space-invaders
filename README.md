@@ -9,10 +9,10 @@ Interactive **CPK molecular dynamics & enhanced sampling** browser game. Pilot a
 - 🇩🇪 **Deutsch**: https://karelberka.github.io/phase-space-invaders/?lang=de
 - 🇫🇷 **Français**: https://karelberka.github.io/phase-space-invaders/?lang=fr
 
-You can also deep-link a specific process (`&level=1..14`) or Sandbox mode (`&mode=sandbox`), e.g.:
-`https://karelberka.github.io/phase-space-invaders/?lang=en&level=14&mode=sandbox`
+You can also deep-link a specific process (`&level=1..20`) or Sandbox mode (`&mode=sandbox`), e.g.:
+`https://karelberka.github.io/phase-space-invaders/?lang=en&level=20&mode=sandbox`
 
-## 14 Molecular Processes & Progressive Unlocks
+## 20 Molecular Processes & Progressive Unlocks
 
 1. **Water Bending ($\text{H}_2\text{O}$)** — Velocity Verlet ($\Delta t$) + momentum kicks ($\pm\Delta p$)
 2. **Ammonia Umbrella Inversion ($\text{NH}_3$)** — *Unlocks:* Langevin Thermostat ($T$)
@@ -28,6 +28,12 @@ You can also deep-link a specific process (`&level=1..14`) or Sandbox mode (`&mo
 12. **E2 Anti-Periplanar Elimination** — Concerted $\text{C–H}$ / $\text{C–Cl}$ cleavage & $\text{C=C}$ formation ($\text{HO}^- + \text{CH}_3\text{CH}_2\text{Cl}$)
 13. **Ligand Unbinding (Protein Pocket)** — Deep narrow binding pocket $\to$ entry gate $\text{TS}^\ddagger$ $\to$ flat bulk solvent
 14. **Peptide Folding Funnel** — Rugged 4-well folding landscape (unfolded coil $\leftrightarrow$ kinetic misfold traps $\leftrightarrow$ H-bonded native fold)
+15. **Peptide Bond Isomerization (Proline $\omega$)** — Partial $\text{C–N}$ double-bond rotation (*cis* $\leftrightarrow$ *trans*)
+16. **Electrophilic Aromatic Substitution ($\text{S}_\text{E}\text{Ar}$)** — Benzene + $\text{Cl}^+$ $\to$ Wheland $\sigma$-complex $\to$ Chlorobenzene
+17. **Enzyme Catalysis (Serine Protease)** — Oxyanion-stabilized tetrahedral $sp^3$ intermediate
+18. **Disulfide Bridge Cleavage ($\text{R–S–S–R} \leftrightarrow 2\,\text{R–SH}$)** — Covalent $\text{S–S}$ bond cleavage
+19. **$\text{K}^+$ Ion Channel Selectivity Filter** — Periodic 4-well hopping landscape ($\text{S1} \leftrightarrow \text{S2} \leftrightarrow \text{S3} \leftrightarrow \text{S4}$)
+20. **DNA Base-Pair Opening (Base Flipping)** — Watson–Crick (3 H-bonds) $\to$ Wobble intermediate $\to$ Flipped base in solvent
 
 ## Features
 

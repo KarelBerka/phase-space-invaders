@@ -260,6 +260,12 @@
         <button data-level="11" class="lvl-btn"></button>
         <button data-level="12" class="lvl-btn"></button>
         <button data-level="13" class="lvl-btn"></button>
+        <button data-level="14" class="lvl-btn"></button>
+        <button data-level="15" class="lvl-btn"></button>
+        <button data-level="16" class="lvl-btn"></button>
+        <button data-level="17" class="lvl-btn"></button>
+        <button data-level="18" class="lvl-btn"></button>
+        <button data-level="19" class="lvl-btn"></button>
       </div>
     </header>
 
@@ -408,6 +414,8 @@
               <span><span class="cpk-dot" style="background:#2f6fe4"></span>N</span>
               <span><span class="cpk-dot" style="background:#20c997"></span>F</span>
               <span><span class="cpk-dot" style="background:#2f9e44"></span>Cl</span>
+              <span><span class="cpk-dot" style="background:#f0b429"></span>S</span>
+              <span><span class="cpk-dot" style="background:#9775fa"></span>K⁺</span>
               <span><span class="cpk-dot" style="background:#f76707"></span>Clash</span>
             </div>
           </div>
@@ -514,7 +522,7 @@
       toastMetaLocked: 'Metadynamics se odemkne v 5. ději (Sₙ2) — nebo zapni Sandbox',
       footerGoogle: 'This work was supported in part by complimentary access to <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a> and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.',
       footerPodcast: 'Inspirováno podcastem <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a>.',
-      tabs: ['1. Ohyb H₂O', '2. Inverze NH₃', '3. Rotace butanu', '4. Přenos H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Karbokationt', '7. Diels–Alder', '8. Cyklohexan', '9. Cis–Trans', '10. Membrána', '11. Keto–Enol', '12. E2 Eliminace', '13. Odvázání ligandu', '14. Sbalování peptidu'],
+      tabs: ['1. Ohyb H₂O', '2. Inverze NH₃', '3. Rotace butanu', '4. Přenos H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Karbokationt', '7. Diels–Alder', '8. Cyklohexan', '9. Cis–Trans', '10. Membrána', '11. Keto–Enol', '12. E2 Eliminace', '13. Odvázání ligandu', '14. Sbalování peptidu', '15. Peptidová vazba ω', '16. SₑAr Benzen', '17. Enzym (TS)', '18. Disulfid S–S', '19. Iontový kanál K⁺', '20. DNA Base Flip'],
       levels: [
         { name: 'Ohyb molekuly vody (H₂O)', subtitle: 'Vibrace · q = úhel H–O–H (68° → 104.5° → 172°)', unlockTitle: 'Verletův integrátor (Δt) + Impulsy ±Δp', unlockHint: 'Najdi rychlý Δt bez exploze!' },
         { name: 'Deštníková inverze amoniaku (NH₃)', subtitle: 'Konformace · Pyramida ↑ ↔ Planární TS‡ ↔ Pyramida ↓', unlockTitle: 'Langevinův termostat (T) — ohřátí přes bariéru & chlazení', unlockHint: 'Posuvník T nebo šipky ↑/↓' },
@@ -529,7 +537,13 @@
         { name: 'Keto–Enol tautomerie (Acetaldehyd)', subtitle: 'Reaktivní přesmyk · CH₃–CH=O ↔ TS‡ ↔ CH₂=CH–OH', unlockTitle: 'Asymetrická bariéra přesunu protonu & π-vazby!', unlockHint: 'Enolová jáma je mělká — zkus Metadynamics + chlazení' },
         { name: 'E2 Anti-periplanární eliminace', subtitle: 'Reaktivní (součinná) · HO⁻ + CH₃CH₂Cl → H₂O + CH₂=CH₂ + Cl⁻', unlockTitle: 'Současné štěpení C–H a C–Cl + vznik dvojné vazby C=C!', unlockHint: 'Pozor na hluboký exotermní pád do produktů' },
         { name: 'Odvázání ligandu z proteinové kapsy', subtitle: 'Drug Discovery · Hluboká kapsa → Brána → Volný roztok', unlockTitle: 'Steered MD + Metadynamics pro únik z úzké vazebné kapsy!', unlockHint: 'Přetáhni ligand přes vstupní bariéru do bulku' },
-        { name: 'Sbalování peptidu (Folding Funnel)', subtitle: 'Finální boss (4 jámy) · Rozbalený ↔ Kinetické pasti ↔ Nativní stav', unlockTitle: 'Drsná energetická krajina — využij celý MD arzenál!', unlockHint: 'Multi-Walkers + Auto-Meta + REMD pro únik z pastí' }
+        { name: 'Sbalování peptidu (Folding Funnel)', subtitle: 'Biofyzika (4 jámy) · Rozbalený ↔ Kinetické pasti ↔ Nativní stav', unlockTitle: 'Drsná energetická krajina — využij celý MD arzenál!', unlockHint: 'Multi-Walkers + Auto-Meta + REMD pro únik z pastí' },
+        { name: 'Izomerizace peptidové vazby (Prolin ω)', subtitle: 'Biofyzika · Cis (0°) ↔ 90° Amid TS‡ ↔ Trans (180°)', unlockTitle: 'Parciální dvojný charakter vazby C–N má vysokou bariéru!', unlockHint: 'Trans jáma je hlubší než cis' },
+        { name: 'Elektrofilní substituce SₑAr (Benzen + Cl⁺)', subtitle: 'Reaktivní (2-kroková) · Benzen → Whelandův σ-komplex → Chlorbenzen', unlockTitle: 'Klasický aromatický meziprodukt (σ-komplex)!', unlockHint: 'Dočasná ztráta aromaticity vytváří vysoký vrchol' },
+        { name: 'Enzymová katalýza (Serinová proteáza)', subtitle: 'Enzymologie · Ester → Tetraedrický meziprodukt → Hydrolýza', unlockTitle: 'Oxyaniontová díra stabilizuje tetraedrický sp³ meziprodukt!', unlockHint: 'Překonej obě bariéry acylačního kroku' },
+        { name: 'Štěpení disulfidového můstku (R–S–S–R)', subtitle: 'Redoxní chemie · Disulfid S–S ↔ TS‡ ↔ Dva thioly 2 R–SH', unlockTitle: 'Štěpení zlaté kovalentní vazby S–S!', unlockHint: 'Hluboká disulfidová jáma vyžaduje silný bias' },
+        { name: 'Iontový kanál K⁺ (Selektivní filtr)', subtitle: 'Biofyzika (4 místa) · S1 ↔ S2 ↔ S3 ↔ S4 (Knock-on)', unlockTitle: 'Periodická 4-jámová krajina selektivního filtru!', unlockHint: 'Fialový K⁺ přeskakuje mezi čtyřmi karbonylovými klecemi' },
+        { name: 'DNA Base-Pair Opening (Base Flipping)', subtitle: 'Finální boss · Watson–Crick (3 H-vazby) → Wobble → Vyklopená báze', unlockTitle: 'Ultimátní výzva: Otevření DNA páru bází!', unlockHint: 'Přetrhni všechny 3 vodíkové můstky bez exploze simulace' }
       ],
       states: {
         h2oComp: (d) => `Stlačený (${d}°)`, h2oLin: (d) => `Lineární (${d}°)`, h2oEq: (d) => `Rovnovážný (${d}°)`,
@@ -545,7 +559,13 @@
         keKeto: 'Keto (CH₃–CH=O)', keTs: 'Tautomerní TS‡', keEnol: 'Enol (CH₂=CH–OH)',
         e2R: 'HO⁻ + CH₃CH₂Cl', e2Ts: 'Součinný E2 TS‡', e2P: 'H₂O + Ethen + Cl⁻',
         ligBound: 'Vázán v kapse', ligGate: 'Vstupní brána TS‡', ligBulk: 'Volný v roztoku',
-        foldCoil: 'Rozbalený řetězec', foldTrap: 'Kinetická past (misfold)', foldNative: 'Nativní sbalený stav (H-vazba)'
+        foldCoil: 'Rozbalený řetězec', foldTrap: 'Kinetická past (misfold)', foldNative: 'Nativní sbalený stav (H-vazba)',
+        omCis: (d) => `Cis peptid (${d}°)`, omTrans: (d) => `Trans peptid (${d}°)`, omTs: (d) => `Amid TS‡ (${d}°)`,
+        searR: 'Benzen + Cl⁺', searSig: 'Whelandův σ-komplex', searP: 'Chlorbenzen + H⁺',
+        enzR: 'Substrát + Ser–OH', enzTet: 'Tetraedrický sp³ mezipr.', enzP: 'Acyl-enzym + R–OH',
+        ssBond: 'Disulfid R–S–S–R', ssTs: 'Štěpení S⋯S TS‡', ssThiol: 'Dva thioly 2 R–SH',
+        ionSite: (n) => `Selektivní filtr S${n}`, ionBar: 'Přeskok K⁺ přes bariéru',
+        dnaWc: 'Watson–Crick (3 H-vazby)', dnaWob: 'Wobble meziprodukt', dnaFlip: 'Vyklopená báze (Base-Flip)'
       }
     },
 
@@ -632,7 +652,7 @@
       toastMetaLocked: 'Metadynamics unlocks in Level 5 (Sₙ2) — or toggle Sandbox',
       footerGoogle: 'This work was supported in part by complimentary access to <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a> and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.',
       footerPodcast: 'Inspired by the <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a> podcast.',
-      tabs: ['1. H₂O Bend', '2. NH₃ Inversion', '3. Butane Torsion', '4. H⁺ Transfer', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Keto–Enol', '12. E2 Elimination', '13. Ligand Unbinding', '14. Peptide Folding'],
+      tabs: ['1. H₂O Bend', '2. NH₃ Inversion', '3. Butane Torsion', '4. H⁺ Transfer', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Keto–Enol', '12. E2 Elimination', '13. Ligand Unbinding', '14. Peptide Folding', '15. Peptide Bond ω', '16. SₑAr Benzene', '17. Enzyme (TS)', '18. Disulfide S–S', '19. K⁺ Ion Channel', '20. DNA Base Flip'],
       levels: [
         { name: 'Water Bending (H₂O)', subtitle: 'Vibration · q = H–O–H angle (68° → 104.5° → 172°)', unlockTitle: 'Velocity Verlet (Δt) + ±Δp Kicks', unlockHint: 'Find a fast Δt without blowing up!' },
         { name: 'Ammonia Umbrella Inversion (NH₃)', subtitle: 'Conformation · Pyramid ↑ ↔ Planar TS‡ ↔ Pyramid ↓', unlockTitle: 'Langevin Thermostat (T) — heat over barriers & anneal', unlockHint: 'T slider or ↑/↓ keys' },
@@ -647,7 +667,13 @@
         { name: 'Keto–Enol Tautomerism (Acetaldehyde)', subtitle: 'Reactive shift · CH₃–CH=O ↔ TS‡ ↔ CH₂=CH–OH', unlockTitle: 'Asymmetric proton + π-bond tautomerization!', unlockHint: 'The enol well is shallow — try Metadynamics + cooling' },
         { name: 'E2 Anti-Periplanar Elimination', subtitle: 'Reactive (concerted) · HO⁻ + CH₃CH₂Cl → H₂O + CH₂=CH₂ + Cl⁻', unlockTitle: 'Simultaneous C–H / C–Cl cleavage & C=C double-bond formation!', unlockHint: 'Watch out for the deep exothermic product sink' },
         { name: 'Ligand Unbinding from Protein Pocket', subtitle: 'Drug Discovery · Deep Pocket → Gate TS‡ → Bulk Solvent', unlockTitle: 'Steered MD + Metadynamics to escape a narrow binding pocket!', unlockHint: 'Pull the ligand over the entry gate into bulk solvent' },
-        { name: 'Peptide Folding Funnel', subtitle: 'Final Boss (4 wells) · Unfolded ↔ Misfold Traps ↔ Native Fold', unlockTitle: 'Rugged energy landscape — unleash the full MD arsenal!', unlockHint: 'Multi-Walkers + Auto-Meta + REMD to escape kinetic traps' }
+        { name: 'Peptide Folding Funnel', subtitle: 'Biophysics (4 wells) · Unfolded ↔ Misfold Traps ↔ Native Fold', unlockTitle: 'Rugged energy landscape — unleash the full MD arsenal!', unlockHint: 'Multi-Walkers + Auto-Meta + REMD to escape kinetic traps' },
+        { name: 'Peptide Bond Isomerization (Proline ω)', subtitle: 'Biophysics · Cis (0°) ↔ 90° Amide TS‡ ↔ Trans (180°)', unlockTitle: 'Partial C–N double-bond character creates a high ω barrier!', unlockHint: 'The trans basin is deeper than cis' },
+        { name: 'Electrophilic Aromatic Substitution (SₑAr)', subtitle: 'Reactive (2-step) · Benzene + Cl⁺ → Wheland σ-Complex → Chlorobenzene', unlockTitle: 'Classic Wheland arenium σ-complex intermediate!', unlockHint: 'Temporary loss of aromaticity creates a steep peak' },
+        { name: 'Enzyme Catalysis (Serine Protease)', subtitle: 'Enzymology · Ester → Tetrahedral Intermediate → Hydrolysis', unlockTitle: 'Oxyanion hole stabilizes the tetrahedral sp³ intermediate!', unlockHint: 'Cross both barriers of the acylation step' },
+        { name: 'Disulfide Bridge Cleavage (R–S–S–R)', subtitle: 'Redox Chemistry · Disulfide S–S ↔ TS‡ ↔ Two Thiols 2 R–SH', unlockTitle: 'Cleaving the golden covalent S–S bridge!', unlockHint: 'Deep disulfide basin requires strong bias' },
+        { name: 'K⁺ Ion Channel (Selectivity Filter)', subtitle: 'Biophysics (4 sites) · S1 ↔ S2 ↔ S3 ↔ S4 (Knock-on)', unlockTitle: 'Periodic 4-well selectivity filter landscape!', unlockHint: 'Purple K⁺ hops across four carbonyl oxygen cages' },
+        { name: 'DNA Base-Pair Opening (Base Flipping)', subtitle: 'Final Boss · Watson–Crick (3 H-bonds) → Wobble → Flipped Base', unlockTitle: 'Ultimate Challenge: Opening a DNA Base Pair!', unlockHint: 'Break all 3 hydrogen bonds without blowing up the simulation' }
       ],
       states: {
         h2oComp: (d) => `Compressed (${d}°)`, h2oLin: (d) => `Linear (${d}°)`, h2oEq: (d) => `Equilibrium (${d}°)`,
@@ -663,7 +689,13 @@
         keKeto: 'Keto (CH₃–CH=O)', keTs: 'Tautomeric TS‡', keEnol: 'Enol (CH₂=CH–OH)',
         e2R: 'HO⁻ + CH₃CH₂Cl', e2Ts: 'Concerted E2 TS‡', e2P: 'H₂O + Ethene + Cl⁻',
         ligBound: 'Bound in Pocket', ligGate: 'Entry Gate TS‡', ligBulk: 'Unbound in Bulk',
-        foldCoil: 'Unfolded Coil', foldTrap: 'Kinetic Trap (Misfold)', foldNative: 'Native Fold (H-bond)'
+        foldCoil: 'Unfolded Coil', foldTrap: 'Kinetic Trap (Misfold)', foldNative: 'Native Fold (H-bond)',
+        omCis: (d) => `Cis Peptide (${d}°)`, omTrans: (d) => `Trans Peptide (${d}°)`, omTs: (d) => `Amide TS‡ (${d}°)`,
+        searR: 'Benzene + Cl⁺', searSig: 'Wheland σ-Complex', searP: 'Chlorobenzene + H⁺',
+        enzR: 'Substrate + Ser–OH', enzTet: 'Tetrahedral sp³ Interm.', enzP: 'Acyl-Enzyme + R–OH',
+        ssBond: 'Disulfide R–S–S–R', ssTs: 'S⋯S Cleavage TS‡', ssThiol: 'Two Thiols 2 R–SH',
+        ionSite: (n) => `Filter Site S${n}`, ionBar: 'K⁺ Hopping Barrier',
+        dnaWc: 'Watson–Crick (3 H-bonds)', dnaWob: 'Wobble Intermediate', dnaFlip: 'Flipped Base (Bulk)'
       }
     },
 
@@ -750,7 +782,7 @@
       toastMetaLocked: 'Metadynamics wird in Level 5 (Sₙ2) freigeschaltet — oder Sandbox aktivieren',
       footerGoogle: 'This work was supported in part by complimentary access to <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a> and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.',
       footerPodcast: 'Inspiriert vom Podcast <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a>.',
-      tabs: ['1. H₂O-Biegung', '2. NH₃-Inversion', '3. Butan-Torsion', '4. H⁺-Transfer', '5. Sₙ2-Walden', '6. Sₙ1-Carbokation', '7. Diels–Alder', '8. Cyclohexan', '9. Cis–Trans', '10. Membran', '11. Keto–Enol', '12. E2-Eliminierung', '13. Ligand-Dissoz.', '14. Peptidfaltung'],
+      tabs: ['1. H₂O-Biegung', '2. NH₃-Inversion', '3. Butan-Torsion', '4. H⁺-Transfer', '5. Sₙ2-Walden', '6. Sₙ1-Carbokation', '7. Diels–Alder', '8. Cyclohexan', '9. Cis–Trans', '10. Membran', '11. Keto–Enol', '12. E2-Eliminierung', '13. Ligand-Dissoz.', '14. Peptidfaltung', '15. Peptidbindung ω', '16. SₑAr Benzol', '17. Enzym (TS)', '18. Disulfid S–S', '19. K⁺-Ionenkanal', '20. DNA Base Flip'],
       levels: [
         { name: 'Wasser-Biegeschwingung (H₂O)', subtitle: 'Schwingung · q = H–O–H-Winkel (68° → 104.5° → 172°)', unlockTitle: 'Velocity-Verlet (Δt) + ±Δp-Stöße', unlockHint: 'Finde ein schnelles Δt ohne Explosion!' },
         { name: 'Ammoniak-Regenschirminversion (NH₃)', subtitle: 'Konformation · Pyramide ↑ ↔ Planarer TS‡ ↔ Pyramide ↓', unlockTitle: 'Langevin-Thermostat (T) — über Barrieren heizen & abkühlen', unlockHint: 'T-Regler oder ↑/↓-Tasten' },
@@ -765,7 +797,13 @@
         { name: 'Keto–Enol-Tautomerie (Acetaldehyd)', subtitle: 'Reaktive Umlagerung · CH₃–CH=O ↔ TS‡ ↔ CH₂=CH–OH', unlockTitle: 'Asymmetrische Protonen- & π-Bindungswanderung!', unlockHint: 'Das Enol-Minimum ist flach — Metadynamics + Kühlen' },
         { name: 'E2 Anti-periplanare Eliminierung', subtitle: 'Reaktiv (konzertiert) · HO⁻ + CH₃CH₂Cl → H₂O + CH₂=CH₂ + Cl⁻', unlockTitle: 'Gleichzeitige C–H/C–Cl-Spaltung & C=C-Bildung!', unlockHint: 'Vorsicht vor dem tiefen exothermen Produktminimum' },
         { name: 'Liganden-Dissoziation aus Proteintasche', subtitle: 'Drug Discovery · Tiefe Tasche → Tor TS‡ → Lösungsmittel', unlockTitle: 'Steered MD + Metadynamics zum Verlassen der Bindetasche!', unlockHint: 'Ziehe den Liganden über das Eingangstor ins Bulk' },
-        { name: 'Peptidfaltung (Folding Funnel)', subtitle: 'Endboss (4 Minima) · Entfaltet ↔ Misfold-Fallen ↔ Nativ', unlockTitle: 'Raue Energielandschaft — nutze das gesamte MD-Arsenal!', unlockHint: 'Multi-Walker + Auto-Meta + REMD gegen kinetische Fallen' }
+        { name: 'Peptidfaltung (Folding Funnel)', subtitle: 'Biophysik (4 Minima) · Entfaltet ↔ Misfold-Fallen ↔ Nativ', unlockTitle: 'Raue Energielandschaft — nutze das gesamte MD-Arsenal!', unlockHint: 'Multi-Walker + Auto-Meta + REMD gegen kinetische Fallen' },
+        { name: 'Peptidbindungs-Isomerisierung (Prolin ω)', subtitle: 'Biophysik · Cis (0°) ↔ 90° Amid TS‡ ↔ Trans (180°)', unlockTitle: 'Partieller C–N-Doppelbindungscharakter erzeugt hohe ω-Barriere!', unlockHint: 'Das Trans-Minimum ist tiefer als Cis' },
+        { name: 'Elektrophile Aromatische Substitution (SₑAr)', subtitle: 'Reaktiv (2-stufig) · Benzol + Cl⁺ → Wheland-σ-Komplex → Chlorbenzol', unlockTitle: 'Klassischer Wheland-σ-Komplex als Intermediat!', unlockHint: 'Temporärer Aromatizitätsverlust erzeugt hohen Berg' },
+        { name: 'Enzymkatalyse (Serinprotease)', subtitle: 'Enzymologie · Ester → Tetraedrisches Intermediat → Hydrolyse', unlockTitle: 'Oxyanion-Loch stabilisiert das tetraedrische sp³-Intermediat!', unlockHint: 'Überwinde beide Barrieren der Acylierung' },
+        { name: 'Disulfidbrücken-Spaltung (R–S–S–R)', subtitle: 'Redoxchemie · Disulfid S–S ↔ TS‡ ↔ Zwei Thiole 2 R–SH', unlockTitle: 'Spaltung der goldenen kovalenten S–S-Brücke!', unlockHint: 'Tiefes Disulfid-Minimum braucht starken Bias' },
+        { name: 'K⁺-Ionenkanal (Selektivitätsfilter)', subtitle: 'Biophysik (4 Plätze) · S1 ↔ S2 ↔ S3 ↔ S4 (Knock-on)', unlockTitle: 'Periodische 4-Minima-Landschaft des Selektivitätsfilters!', unlockHint: 'Violettes K⁺ springt zwischen vier Carbonylkäfigen' },
+        { name: 'DNA Base-Pair Opening (Base Flipping)', subtitle: 'Endboss · Watson–Crick (3 H-Brücken) → Wobble → Ausgeklappte Base', unlockTitle: 'Ultimative Herausforderung: Öffnung eines DNA-Basenpaars!', unlockHint: 'Brich alle 3 H-Brücken ohne Simulationsexplosion' }
       ],
       states: {
         h2oComp: (d) => `Gestaucht (${d}°)`, h2oLin: (d) => `Linear (${d}°)`, h2oEq: (d) => `Gleichgewicht (${d}°)`,
@@ -781,7 +819,13 @@
         keKeto: 'Keto (CH₃–CH=O)', keTs: 'Tautomerie TS‡', keEnol: 'Enol (CH₂=CH–OH)',
         e2R: 'HO⁻ + CH₃CH₂Cl', e2Ts: 'Konzertierter E2 TS‡', e2P: 'H₂O + Ethen + Cl⁻',
         ligBound: 'Gebunden in Tasche', ligGate: 'Eingangstor TS‡', ligBulk: 'Frei in Lösung',
-        foldCoil: 'Entfaltete Kette', foldTrap: 'Kinetische Falle (Misfold)', foldNative: 'Native Faltung (H-Brücke)'
+        foldCoil: 'Entfaltete Kette', foldTrap: 'Kinetische Falle (Misfold)', foldNative: 'Native Faltung (H-Brücke)',
+        omCis: (d) => `Cis-Peptid (${d}°)`, omTrans: (d) => `Trans-Peptid (${d}°)`, omTs: (d) => `Amid TS‡ (${d}°)`,
+        searR: 'Benzol + Cl⁺', searSig: 'Wheland-σ-Komplex', searP: 'Chlorbenzol + H⁺',
+        enzR: 'Substrat + Ser–OH', enzTet: 'Tetraedrisches sp³-Interm.', enzP: 'Acyl-Enzym + R–OH',
+        ssBond: 'Disulfid R–S–S–R', ssTs: 'S⋯S-Spaltung TS‡', ssThiol: 'Zwei Thiole 2 R–SH',
+        ionSite: (n) => `Filterplatz S${n}`, ionBar: 'K⁺-Sprungbarriere',
+        dnaWc: 'Watson–Crick (3 H-Brücken)', dnaWob: 'Wobble-Intermediat', dnaFlip: 'Ausgeklappte Base'
       }
     },
 
@@ -868,7 +912,7 @@
       toastMetaLocked: 'Métadynamique débloquée au Niv. 5 (Sₙ2) — ou activez Sandbox',
       footerGoogle: 'This work was supported in part by complimentary access to <a href="https://antigravity.google/" target="_blank" rel="noopener noreferrer">Google Antigravity</a> and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.',
       footerPodcast: 'Inspiré par le podcast <a href="https://phasespaceinvaders.com" target="_blank" rel="noopener noreferrer">Phase Space Invaders</a>.',
-      tabs: ['1. Flexion H₂O', '2. Inversion NH₃', '3. Torsion butane', '4. Transfert H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Céto–Énol', '12. Élimination E2', '13. Dissoc. ligand', '14. Repliement'],
+      tabs: ['1. Flexion H₂O', '2. Inversion NH₃', '3. Torsion butane', '4. Transfert H⁺', '5. Sₙ2 Walden', '6. Sₙ1 Carbocation', '7. Diels–Alder', '8. Cyclohexane', '9. Cis–Trans', '10. Membrane', '11. Céto–Énol', '12. Élimination E2', '13. Dissoc. ligand', '14. Repliement', '15. Liaison ω', '16. SₑAr Benzène', '17. Enzyme (TS)', '18. Disulfure S–S', '19. Canal K⁺', '20. DNA Base Flip'],
       levels: [
         { name: 'Flexion de l’eau (H₂O)', subtitle: 'Vibration · q = angle H–O–H (68° → 104.5° → 172°)', unlockTitle: 'Intégrateur Verlet (Δt) + Impulsions ±Δp', unlockHint: 'Trouvez un Δt rapide sans exploser !' },
         { name: 'Inversion parapluie de l’ammoniac (NH₃)', subtitle: 'Conformation · Pyramide ↑ ↔ TS‡ planaire ↔ Pyramide ↓', unlockTitle: 'Thermostat de Langevin (T) — chauffer & refroidir', unlockHint: 'Curseur T ou flèches ↑/↓' },
@@ -883,7 +927,13 @@
         { name: 'Tautomérie Céto–Énol (Acétaldéhyde)', subtitle: 'Réactif · CH₃–CH=O ↔ TS‡ ↔ CH₂=CH–OH', unlockTitle: 'Migration asymétrique de proton & liaison π !', unlockHint: 'Le puits énol est peu profond — Métadynamique + refroidissement' },
         { name: 'Élimination E2 Anti-périplanaire', subtitle: 'Réactif (concerté) · HO⁻ + CH₃CH₂Cl → H₂O + CH₂=CH₂ + Cl⁻', unlockTitle: 'Rupture simultanée C–H/C–Cl & formation de C=C !', unlockHint: 'Attention au puits exothermique profond des produits' },
         { name: 'Dissociation d’un ligand (Poche protéique)', subtitle: 'Drug Discovery · Poche profonde → Porte TS‡ → Solvant libre', unlockTitle: 'Steered MD + Métadynamique pour sortir de la poche !', unlockHint: 'Tirez le ligand au-delà de la porte vers le solvant' },
-        { name: 'Entonnoir de repliement peptidique', subtitle: 'Boss final (4 puits) · Déplié ↔ Pièges cinétiques ↔ État natif', unlockTitle: 'Paysage énergétique rugueux — utilisez tout l’arsenal DM !', unlockHint: 'Multi-Walkers + Auto-Méta + REMD contre les pièges' }
+        { name: 'Entonnoir de repliement peptidique', subtitle: 'Biophysique (4 puits) · Déplié ↔ Pièges cinétiques ↔ État natif', unlockTitle: 'Paysage énergétique rugueux — utilisez tout l’arsenal DM !', unlockHint: 'Multi-Walkers + Auto-Méta + REMD contre les pièges' },
+        { name: 'Isomérisation peptidique (Proline ω)', subtitle: 'Biophysique · Cis (0°) ↔ TS‡ Amide 90° ↔ Trans (180°)', unlockTitle: 'Caractère double partiel de C–N : haute barrière ω !', unlockHint: 'Le puits trans est plus profond que cis' },
+        { name: 'Substitution aromatique SₑAr (Benzène + Cl⁺)', subtitle: 'Réactif (2 étapes) · Benzène → Complexe σ de Wheland → Chlorobenzène', unlockTitle: 'Intermédiaire classique de Wheland (complexe σ) !', unlockHint: 'La perte temporaire d’aromaticité crée un haut sommet' },
+        { name: 'Catalyse enzymatique (Sérine protéase)', subtitle: 'Enzymologie · Ester → Intermédiaire tétraédrique → Hydrolyse', unlockTitle: 'Le trou oxyanion stabilise l’intermédiaire tétraédrique sp³ !', unlockHint: 'Franchissez les deux barrières de l’acylation' },
+        { name: 'Clivage d’un pont disulfure (R–S–S–R)', subtitle: 'Chimie redox · Disulfure S–S ↔ TS‡ ↔ Deux thiols 2 R–SH', unlockTitle: 'Rupture de la liaison covalente dorée S–S !', unlockHint: 'Le puits disulfure profond exige un biais fort' },
+        { name: 'Canal ionique K⁺ (Filtre de sélectivité)', subtitle: 'Biophysique (4 sites) · S1 ↔ S2 ↔ S3 ↔ S4 (Knock-on)', unlockTitle: 'Paysage périodique à 4 puits du filtre de sélectivité !', unlockHint: 'Le K⁺ violet saute entre quatre cages carbonyles' },
+        { name: 'Ouverture de paire de bases ADN (Base Flip)', subtitle: 'Boss final · Watson–Crick (3 liaisons H) → Wobble → Base basculée', unlockTitle: 'Défi ultime : Ouverture d’une paire de bases ADN !', unlockHint: 'Rompez les 3 liaisons H sans faire exploser la simulation' }
       ],
       states: {
         h2oComp: (d) => `Comprimé (${d}°)`, h2oLin: (d) => `Linéaire (${d}°)`, h2oEq: (d) => `Équilibre (${d}°)`,
@@ -899,7 +949,13 @@
         keKeto: 'Céto (CH₃–CH=O)', keTs: 'TS‡ tautomère', keEnol: 'Énol (CH₂=CH–OH)',
         e2R: 'HO⁻ + CH₃CH₂Cl', e2Ts: 'TS‡ E2 concerté', e2P: 'H₂O + Éthène + Cl⁻',
         ligBound: 'Lié dans la poche', ligGate: 'Porte d’entrée TS‡', ligBulk: 'Libre en solution',
-        foldCoil: 'Chaîne dépliée', foldTrap: 'Piège cinétique (misfold)', foldNative: 'Repliement natif (liaison H)'
+        foldCoil: 'Chaîne dépliée', foldTrap: 'Piège cinétique (misfold)', foldNative: 'Repliement natif (liaison H)',
+        omCis: (d) => `Peptide Cis (${d}°)`, omTrans: (d) => `Peptide Trans (${d}°)`, omTs: (d) => `TS‡ Amide (${d}°)`,
+        searR: 'Benzène + Cl⁺', searSig: 'Complexe σ de Wheland', searP: 'Chlorobenzène + H⁺',
+        enzR: 'Substrat + Ser–OH', enzTet: 'Interm. tétraédrique sp³', enzP: 'Acyl-enzyme + R–OH',
+        ssBond: 'Disulfure R–S–S–R', ssTs: 'Clivage S⋯S TS‡', ssThiol: 'Deux thiols 2 R–SH',
+        ionSite: (n) => `Site filtre S${n}`, ionBar: 'Barrière saut K⁺',
+        dnaWc: 'Watson–Crick (3 liaisons H)', dnaWob: 'Intermédiaire Wobble', dnaFlip: 'Base basculée (Flip)'
       }
     }
   };
@@ -953,6 +1009,8 @@
     N:  { base: '#2f6fe4', light: '#8cb4ff', dark: '#133170', r: 0.98 },
     F:  { base: '#20c997', light: '#96f2d7', dark: '#0b6b50', r: 0.90 },
     Cl: { base: '#2f9e44', light: '#8ce99a', dark: '#144d20', r: 1.15 },
+    S:  { base: '#f0b429', light: '#ffe082', dark: '#8a5d05', r: 1.12 },
+    K:  { base: '#9775fa', light: '#d0bfff', dark: '#4c1d95', r: 1.24 },
     P:  { base: '#f76707', light: '#ffa94d', dark: '#8c3100', r: 1.08 }
   };
 
@@ -1324,6 +1382,163 @@
     const st = tr().states;
     const label = q < -1.5 ? st.foldCoil : q > 1.55 ? st.foldNative : st.foldTrap;
     return { atoms, bonds, radius: 2.75, label };
+  }
+
+  // 15. Peptide Bond Isomerization (Proline omega: Cis 0° <-> 90° Amide TS <-> Trans 180°)
+  function buildPeptideOmegaState(q) {
+    const u = 0.5 * (1 + Math.tanh(q / 1.15)); // 0 = cis, 1 = trans
+    const phi = u * Math.PI;
+    const deg = Math.round(phi * 180 / Math.PI);
+    const atoms = [
+      { el: 'C', x: -0.62, y:  0.0,  z: 0 }, // 0: carbonyl C
+      { el: 'N', x:  0.65, y:  0.0,  z: 0 }, // 1: amide N
+      { el: 'O', x: -1.18, y: -1.08, z: 0 }, // 2: carbonyl O (up-left)
+      { el: 'C', x: -1.35, y:  0.98, z: 0 }, // 3: C_alpha1 (down-left)
+      // Right side rotates around C-N bond! At cis (phi=0), C_alpha2 is down-right (same side as C_alpha1)
+      { el: 'C', x:  1.38, y:  1.05 * Math.cos(phi), z:  1.05 * Math.sin(phi) }, // 4: C_alpha2
+      { el: 'H', x:  1.15, y: -0.95 * Math.cos(phi), z: -0.95 * Math.sin(phi) }  // 5: amide H / C_delta
+    ];
+    const cnOrder = (deg > 60 && deg < 120) ? 1 : 0.5; // partial double bond lost at 90° TS
+    const bonds = [[0, 1, cnOrder === 1 ? 1 : 2], [0, 2, 2], [0, 3, 1], [1, 4, 1], [1, 5, 1]];
+    const st = tr().states;
+    const label = deg < 50 ? st.omCis(deg) : deg > 130 ? st.omTrans(deg) : st.omTs(deg);
+    return { atoms, bonds, radius: 2.6, label };
+  }
+
+  // 16. SEAr Electrophilic Aromatic Substitution (Benzene + Cl+ -> Wheland sigma-complex -> Chlorobenzene + H+)
+  function buildSEArState(q) {
+    const u1 = Math.max(0, Math.min(1, (q + 2.1) / 2.1)); // 0->1: Cl+ attacks C0
+    const u2 = Math.max(0, Math.min(1, q / 2.1));         // 0->1: H+ departs from C0
+    const R = 1.25;
+    const atoms = [];
+    for (let i = 0; i < 6; i++) {
+      const a = (i * Math.PI) / 3;
+      atoms.push({ el: 'C', x: R * Math.cos(a) - 0.35, y: R * Math.sin(a), z: 0 });
+    }
+    // C0 is at (R - 0.35, 0, 0). Cl approaches from right, H tilts out of plane in sigma-complex then leaves!
+    const c0x = atoms[0].x;
+    const clX = c0x + 2.35 - u1 * 1.05;
+    const clZ = (1 - u2) * 0.55 * u1; // out-of-plane sp3 tetrahedral in Wheland complex!
+    const hX  = c0x + 0.95 + u2 * 1.45;
+    const hZ  = -0.75 * u1 * (1 - u2) - 0.45 * u2;
+    atoms.push({ el: 'Cl', x: clX, y: 0, z: clZ }); // 6
+    atoms.push({ el: 'H',  x: hX,  y: 0.45 * u2, z: hZ }); // 7
+
+    const inSigma = u1 > 0.45 && u2 < 0.55;
+    const bonds = [
+      [0, 1, 1], [1, 2, inSigma ? 2 : 2], [2, 3, 1],
+      [3, 4, 2], [4, 5, 1], [5, 0, inSigma ? 1 : 2]
+    ];
+    if (u1 > 0.55) bonds.push([0, 6, 1]); else if (u1 > 0.22) bonds.push([0, 6, 0.5]);
+    if (u2 < 0.45) bonds.push([0, 7, 1]); else if (u2 < 0.78) bonds.push([0, 7, 0.5]);
+    const st = tr().states;
+    const label = q < -1.1 ? st.searR : q > 1.1 ? st.searP : st.searSig;
+    return { atoms, bonds, radius: 2.85, label };
+  }
+
+  // 17. Enzyme Catalysis — Tetrahedral Oxyanion Intermediate (Ser-O attacks C=O -> sp3 -> R-O leaves)
+  function buildTetrahedralState(q) {
+    const u1 = Math.max(0, Math.min(1, (q + 2.1) / 2.1)); // Ser-O attacks C
+    const u2 = Math.max(0, Math.min(1, q / 2.1));         // Leaving O-R departs
+    const tet = Math.exp(-q * q * 0.9);                   // peaks at tetrahedral intermediate (q=0)
+    const atoms = [
+      { el: 'C', x: 0, y: 0.15 * tet, z: 0 },             // 0: carbonyl C
+      { el: 'O', x: 0, y: -1.15 - 0.15 * tet, z: 0.25 * tet }, // 1: oxyanion O
+      { el: 'C', x: 0, y: 0.85, z: -0.95 },               // 2: R1 substrate
+      { el: 'O', x: -2.45 + u1 * 1.25, y: 0.35, z: 0.35 },// 3: attacking Ser-O
+      { el: 'O', x:  1.22 + u2 * 1.35, y: 0.35, z: 0.35 },// 4: leaving group O-R
+      { el: 'H', x: -2.95 + u1 * 1.15, y: -0.25, z: 0.55 }// 5: H on Ser-O
+    ];
+    const coOrder = tet > 0.45 ? 1 : 2;
+    const bonds = [[0, 1, coOrder], [0, 2, 1], [3, 5, 1]];
+    if (u1 > 0.58) bonds.push([0, 3, 1]); else if (u1 > 0.25) bonds.push([0, 3, 0.5]);
+    if (u2 < 0.42) bonds.push([0, 4, 1]); else if (u2 < 0.75) bonds.push([0, 4, 0.5]);
+    const st = tr().states;
+    const label = q < -1.1 ? st.enzR : q > 1.1 ? st.enzP : st.enzTet;
+    return { atoms, bonds, radius: 2.8, label };
+  }
+
+  // 18. Disulfide Bridge Cleavage (R-S-S-R <-> 2 R-SH)
+  function buildDisulfideState(q) {
+    const u = 0.5 * (1 + Math.tanh(q / 1.25)); // 0 = S-S bond, 1 = cleaved 2 R-SH
+    const halfDist = 0.72 + u * 1.05;
+    const atoms = [
+      { el: 'S', x: -halfDist, y:  0.0, z: 0 }, // 0: S1
+      { el: 'S', x:  halfDist, y:  0.0, z: 0 }, // 1: S2
+      { el: 'C', x: -halfDist - 0.95, y: -0.82, z:  0.3 }, // 2: R1
+      { el: 'C', x:  halfDist + 0.95, y:  0.82, z: -0.3 }, // 3: R2
+      { el: 'H', x: -halfDist + 0.25, y:  1.15 - u * 0.25, z: 0.2 }, // 4: H1
+      { el: 'H', x:  halfDist - 0.25, y: -1.15 + u * 0.25, z: -0.2 } // 5: H2
+    ];
+    const bonds = [[0, 2, 1], [1, 3, 1]];
+    if (u < 0.35) bonds.push([0, 1, 1]);
+    else if (u < 0.65) bonds.push([0, 1, 0.5], [0, 4, 0.5], [1, 5, 0.5]);
+    else bonds.push([0, 4, 1], [1, 5, 1]);
+    const st = tr().states;
+    const label = u < 0.35 ? st.ssBond : u > 0.65 ? st.ssThiol : st.ssTs;
+    return { atoms, bonds, radius: 2.85, label };
+  }
+
+  // 19. K+ Ion Channel Selectivity Filter (Purple K+ hopping through 4 carbonyl O cages S1..S4)
+  function buildIonChannelState(q) {
+    const kx = Math.max(-2.2, Math.min(2.2, q * 0.85));
+    const atoms = [
+      { el: 'K', x: kx, y: 0, z: 0 } // 0: purple K+ ion!
+    ];
+    const sites = [-1.8, -0.6, 0.6, 1.8];
+    const bonds = [];
+    for (let i = 0; i < sites.length; i++) {
+      const sx = sites[i];
+      const idxTop = atoms.length;
+      atoms.push({ el: 'O', x: sx, y: -1.15, z:  0.25 });
+      atoms.push({ el: 'O', x: sx, y:  1.15, z: -0.25 });
+      if (Math.abs(kx - sx) < 0.72) {
+        bonds.push([0, idxTop, 0.5], [0, idxTop + 1, 0.5]); // coordination cage!
+      }
+    }
+    const st = tr().states;
+    let nearest = -1, minD = 99;
+    sites.forEach((sx, i) => { const d = Math.abs(kx - sx); if (d < minD) { minD = d; nearest = i + 1; } });
+    const label = minD < 0.36 ? st.ionSite(nearest) : st.ionBar;
+    return { atoms, bonds, radius: 2.85, label };
+  }
+
+  // 20. DNA Base-Pair Opening / Flipping (Watson-Crick 3 H-bonds -> Wobble -> Flipped Base)
+  function buildBaseFlipState(q) {
+    const u = Math.max(0, Math.min(1, (q + 2.15) / 4.3)); // 0 = WC pair, 0.5 = wobble, 1 = base-flipped!
+    const flipAng = u * 1.45; // right base swings out by ~83°
+    const gap = u * 1.15;
+    const atoms = [
+      // Left base edge (Cytosine-like donor/acceptor column: N-H, N, O)
+      { el: 'N', x: -1.25, y: -1.05, z: 0 }, // 0
+      { el: 'C', x: -1.75, y:  0.0,  z: 0 }, // 1
+      { el: 'O', x: -1.25, y:  1.05, z: 0 }, // 2
+      { el: 'H', x: -0.35, y: -1.05, z: 0 }, // 3: H-bond 1
+      { el: 'H', x: -0.35, y:  0.0,  z: 0 }  // 4: H-bond 2
+    ];
+    // Right base (Guanine-like) pivots around bottom-right hinge (1.8, 1.2)
+    const hingeX = 1.65, hingeY = 1.15;
+    const rotPt = (px, py) => {
+      const dx = px - hingeX, dy = py - hingeY;
+      const cA = Math.cos(flipAng), sA = Math.sin(flipAng);
+      return { x: hingeX + dx * cA - dy * sA + gap, y: hingeY + dx * sA + dy * cA, z: u * 0.45 };
+    };
+    const r0 = rotPt(0.75, -1.05);
+    const r1 = rotPt(1.25,  0.0);
+    const r2 = rotPt(0.75,  1.05);
+    atoms.push({ el: 'O', ...r0 }); // 5
+    atoms.push({ el: 'N', ...r1 }); // 6
+    atoms.push({ el: 'N', ...r2 }); // 7
+
+    const bonds = [[0, 1, 1], [1, 2, 1], [0, 3, 1], [1, 4, 1], [5, 6, 1], [6, 7, 1]];
+    if (u < 0.35) {
+      bonds.push([3, 5, 0.5], [4, 6, 0.5], [2, 7, 0.5]); // All 3 Watson-Crick H-bonds!
+    } else if (u < 0.65) {
+      bonds.push([2, 7, 0.5]); // Wobble / partially open!
+    }
+    const st = tr().states;
+    const label = u < 0.35 ? st.dnaWc : u < 0.68 ? st.dnaWob : st.dnaFlip;
+    return { atoms, bonds, radius: 2.95, label };
   }
 
   function drawCPKSphere(ctx, x, y, r, el, alpha = 1) {
@@ -1760,6 +1975,168 @@
         { q: -0.85, p: 0.0 }, { q: -0.85, p: -1.4 },
         { q:  0.0,  p: 1.55 }, { q: 0.70, p: 0.0 }, { q: 0.70, p: -1.5 },
         { q:  1.5,  p: 1.55 }, { q: 2.25, p: 0.0 }, { q: 2.25, p: 1.75 }
+      ]
+    },
+    {
+      // 15. Peptide Bond Isomerization (Proline omega: Cis -> high amide barrier -> deeper Trans)
+      budget: 3900, startQ: -1.85, startP: 0.2, defaultT: 300, maxSafeDt: 2.7,
+      invScale: 7.4, prevScale: 13.5,
+      V: (q) => {
+        const wall  = 0.046 * Math.pow(q, 4);
+        const cis   = -2.3 * Math.exp(-Math.pow((q + 1.85) / 0.62, 2));
+        const bar   =  1.9 * Math.exp(-Math.pow(q / 0.60, 2));
+        const trans = -3.4 * Math.exp(-Math.pow((q - 1.85) / 0.66, 2));
+        return wall + cis + bar + trans + 3.7;
+      },
+      dV: (q) => {
+        const wall = 0.184 * Math.pow(q, 3);
+        const dC =  2.3 * (2 * (q + 1.85) / (0.62 * 0.62)) * Math.exp(-Math.pow((q + 1.85) / 0.62, 2));
+        const dB = -1.9 * (2 * q / (0.60 * 0.60)) * Math.exp(-Math.pow(q / 0.60, 2));
+        const dT =  3.4 * (2 * (q - 1.85) / (0.66 * 0.66)) * Math.exp(-Math.pow((q - 1.85) / 0.66, 2));
+        return wall + dC + dB + dT;
+      },
+      buildState: buildPeptideOmegaState,
+      viewRot: (t, ph) => ({ rx: 0.25 + Math.sin(t * 0.55 + ph) * 0.22, ry: 0.25, rz: 0 }),
+      invaders: [
+        { q: -1.85, p: 1.4 }, { q: -1.85, p: -1.4 },
+        { q: 0.0, p: 1.7 }, { q: 0.0, p: -1.7 },
+        { q: 1.85, p: 0.0 }, { q: 1.85, p: 1.65 }, { q: 1.85, p: -1.65 }, { q: 2.55, p: 0.3 }
+      ]
+    },
+    {
+      // 16. SEAr Electrophilic Aromatic Substitution (Benzene + Cl+ -> Wheland sigma-complex -> Chlorobenzene)
+      budget: 4100, startQ: -2.1, startP: 0.2, defaultT: 300, maxSafeDt: 2.7,
+      invScale: 7.0, prevScale: 12.6,
+      V: (q) => {
+        const wall = 0.044 * Math.pow(q, 4);
+        const rW   = -3.2 * Math.exp(-Math.pow((q + 2.1) / 0.60, 2));
+        const sigW = -1.3 * Math.exp(-Math.pow(q / 0.45, 2)); // Wheland sigma-complex intermediate
+        const pW   = -3.5 * Math.exp(-Math.pow((q - 2.1) / 0.62, 2));
+        return wall + rW + sigW + pW + 3.9;
+      },
+      dV: (q) => {
+        const wall = 0.176 * Math.pow(q, 3);
+        const dR = 3.2 * (2 * (q + 2.1) / (0.60 * 0.60)) * Math.exp(-Math.pow((q + 2.1) / 0.60, 2));
+        const dS = 1.3 * (2 * q / (0.45 * 0.45)) * Math.exp(-Math.pow(q / 0.45, 2));
+        const dP = 3.5 * (2 * (q - 2.1) / (0.62 * 0.62)) * Math.exp(-Math.pow((q - 2.1) / 0.62, 2));
+        return wall + dR + dS + dP;
+      },
+      buildState: buildSEArState,
+      viewRot: (t, ph) => ({ rx: 0.38, ry: t * 0.5 + ph, rz: 0 }),
+      invaders: [
+        { q: -2.1, p: 1.5 }, { q: -1.05, p: 1.55 },
+        { q: 0.0, p: 0.0 }, { q: 0.0, p: -1.4 },
+        { q: 1.05, p: 1.5 }, { q: 2.1, p: 0.0 }, { q: 2.1, p: 1.65 }, { q: 2.1, p: -1.6 }
+      ]
+    },
+    {
+      // 17. Enzyme Catalysis (Serine Protease — Oxyanion-stabilized Tetrahedral Intermediate)
+      budget: 3900, startQ: -2.05, startP: 0.2, defaultT: 310, maxSafeDt: 2.7,
+      invScale: 7.0, prevScale: 12.8,
+      V: (q) => {
+        const wall = 0.042 * Math.pow(q, 4);
+        const sub  = -2.8 * Math.exp(-Math.pow((q + 2.05) / 0.62, 2));
+        const tet  = -2.2 * Math.exp(-Math.pow(q / 0.50, 2)); // stabilized tetrahedral intermediate!
+        const prod = -3.2 * Math.exp(-Math.pow((q - 2.05) / 0.62, 2));
+        return wall + sub + tet + prod + 3.5;
+      },
+      dV: (q) => {
+        const wall = 0.168 * Math.pow(q, 3);
+        const dS = 2.8 * (2 * (q + 2.05) / (0.62 * 0.62)) * Math.exp(-Math.pow((q + 2.05) / 0.62, 2));
+        const dT = 2.2 * (2 * q / (0.50 * 0.50)) * Math.exp(-Math.pow(q / 0.50, 2));
+        const dP = 3.2 * (2 * (q - 2.05) / (0.62 * 0.62)) * Math.exp(-Math.pow((q - 2.05) / 0.62, 2));
+        return wall + dS + dT + dP;
+      },
+      buildState: buildTetrahedralState,
+      viewRot: (t, ph) => ({ rx: 0.25, ry: t * 0.45 + ph, rz: 0 }),
+      invaders: [
+        { q: -2.05, p: 1.45 }, { q: -1.05, p: 1.4 },
+        { q: 0.0, p: 0.0 }, { q: 0.0, p: 1.5 }, { q: 0.0, p: -1.4 },
+        { q: 1.05, p: -1.4 }, { q: 2.05, p: 0.0 }, { q: 2.05, p: 1.55 }
+      ]
+    },
+    {
+      // 18. Disulfide Bridge Cleavage (Deep S-S covalent well -> TS -> 2 Thiols)
+      budget: 3900, startQ: -2.0, startP: 0.2, defaultT: 300, maxSafeDt: 2.7,
+      invScale: 6.9, prevScale: 12.6,
+      V: (q) => {
+        const wall = 0.044 * Math.pow(q, 4);
+        const ss   = -3.6 * Math.exp(-Math.pow((q + 2.0) / 0.62, 2));
+        const ts   =  1.45 * Math.exp(-Math.pow((q - 0.1) / 0.56, 2));
+        const sh   = -2.3 * Math.exp(-Math.pow((q - 2.0) / 0.68, 2));
+        return wall + ss + ts + sh + 3.9;
+      },
+      dV: (q) => {
+        const wall = 0.176 * Math.pow(q, 3);
+        const dS =  3.6 * (2 * (q + 2.0) / (0.62 * 0.62)) * Math.exp(-Math.pow((q + 2.0) / 0.62, 2));
+        const dT = -1.45 * (2 * (q - 0.1) / (0.56 * 0.56)) * Math.exp(-Math.pow((q - 0.1) / 0.56, 2));
+        const dH =  2.3 * (2 * (q - 2.0) / (0.68 * 0.68)) * Math.exp(-Math.pow((q - 2.0) / 0.68, 2));
+        return wall + dS + dT + dH;
+      },
+      buildState: buildDisulfideState,
+      viewRot: (t, ph) => ({ rx: 0.28, ry: Math.sin(t * 0.6 + ph) * 0.35, rz: 0 }),
+      invaders: [
+        { q: -2.0, p: 1.6 }, { q: -2.0, p: -1.5 },
+        { q: 0.1, p: 1.65 }, { q: 0.1, p: -1.65 },
+        { q: 2.0, p: 0.0 }, { q: 2.0, p: 1.45 }, { q: 2.0, p: -1.45 }, { q: 2.6, p: 0.4 }
+      ]
+    },
+    {
+      // 19. K+ Ion Channel Selectivity Filter (Periodic 4-well hopping landscape S1..S4!)
+      budget: 4300, startQ: -2.15, startP: 0.2, defaultT: 310, maxSafeDt: 2.7,
+      invScale: 6.9, prevScale: 12.6,
+      V: (q) => {
+        const wall = 0.036 * Math.pow(q, 4);
+        const s1 = -2.35 * Math.exp(-Math.pow((q + 2.15) / 0.42, 2));
+        const s2 = -2.45 * Math.exp(-Math.pow((q + 0.72) / 0.42, 2));
+        const s3 = -2.45 * Math.exp(-Math.pow((q - 0.72) / 0.42, 2));
+        const s4 = -2.35 * Math.exp(-Math.pow((q - 2.15) / 0.42, 2));
+        return wall + s1 + s2 + s3 + s4 + 2.9;
+      },
+      dV: (q) => {
+        const wall = 0.144 * Math.pow(q, 3);
+        const d1 = 2.35 * (2 * (q + 2.15) / (0.42 * 0.42)) * Math.exp(-Math.pow((q + 2.15) / 0.42, 2));
+        const d2 = 2.45 * (2 * (q + 0.72) / (0.42 * 0.42)) * Math.exp(-Math.pow((q + 0.72) / 0.42, 2));
+        const d3 = 2.45 * (2 * (q - 0.72) / (0.42 * 0.42)) * Math.exp(-Math.pow((q - 0.72) / 0.42, 2));
+        const d4 = 2.35 * (2 * (q - 2.15) / (0.42 * 0.42)) * Math.exp(-Math.pow((q - 2.15) / 0.42, 2));
+        return wall + d1 + d2 + d3 + d4;
+      },
+      buildState: buildIonChannelState,
+      viewRot: (t, ph) => ({ rx: 0.28 + Math.sin(t * 0.5 + ph) * 0.2, ry: 0.18, rz: 0 }),
+      invaders: [
+        { q: -2.15, p: 1.45 }, { q: -1.45, p: 1.45 },
+        { q: -0.72, p: 0.0 },  { q: -0.72, p: -1.45 },
+        { q:  0.0,  p: 1.5 },  { q:  0.72, p: 0.0 }, { q: 0.72, p: -1.45 },
+        { q:  1.45, p: 1.45 }, { q:  2.15, p: 0.0 }, { q: 2.15, p: 1.45 }
+      ]
+    },
+    {
+      // 20. DNA Base-Pair Opening / Base Flipping (Deep 3-H-bond WC well -> high break barrier -> Wobble -> Flipped!)
+      budget: 4800, startQ: -2.2, startP: 0.15, defaultT: 310, maxSafeDt: 2.65,
+      invScale: 6.7, prevScale: 12.0,
+      V: (q) => {
+        const wall = 0.036 * Math.pow(q, 4);
+        const wc   = -3.9 * Math.exp(-Math.pow((q + 2.2) / 0.52, 2));  // Deep 3-H-bond WC pair
+        const brk  =  1.55 * Math.exp(-Math.pow((q + 0.8) / 0.46, 2)); // H-bond breaking barrier
+        const wob  = -1.75 * Math.exp(-Math.pow((q - 0.35) / 0.48, 2));// Wobble intermediate
+        const flip = -2.25 * Math.exp(-Math.pow((q - 2.1) / 0.60, 2)); // Base-flipped in solvent
+        return wall + wc + brk + wob + flip + 4.15;
+      },
+      dV: (q) => {
+        const wall = 0.144 * Math.pow(q, 3);
+        const dW  =  3.9 * (2 * (q + 2.2) / (0.52 * 0.52)) * Math.exp(-Math.pow((q + 2.2) / 0.52, 2));
+        const dB  = -1.55 * (2 * (q + 0.8) / (0.46 * 0.46)) * Math.exp(-Math.pow((q + 0.8) / 0.46, 2));
+        const dWb =  1.75 * (2 * (q - 0.35) / (0.48 * 0.48)) * Math.exp(-Math.pow((q - 0.35) / 0.48, 2));
+        const dF  =  2.25 * (2 * (q - 2.1) / (0.60 * 0.60)) * Math.exp(-Math.pow((q - 2.1) / 0.60, 2));
+        return wall + dW + dB + dWb + dF;
+      },
+      buildState: buildBaseFlipState,
+      viewRot: (t, ph) => ({ rx: 0.30, ry: Math.sin(t * 0.5 + ph) * 0.28, rz: 0 }),
+      invaders: [
+        { q: -2.2, p: 1.65 }, { q: -2.2, p: -1.55 },
+        { q: -0.8, p: 1.75 }, { q: -0.8, p: -1.75 },
+        { q:  0.35, p: 0.0 }, { q: 0.35, p: 1.45 },
+        { q:  1.3, p: -1.45 }, { q: 2.1, p: 0.0 }, { q: 2.1, p: 1.55 }, { q: 2.65, p: -0.5 }
       ]
     }
   ];
