@@ -52,24 +52,24 @@
     }
     .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
     .tabular { font-variant-numeric: tabular-nums; }
-    .container { max-width: 1040px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 10px 14px; display: flex; flex-direction: column; gap: 10px; }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 12px 14px;
+      padding: 10px 12px;
     }
     .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .gap-sm { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
 
-    h1 { margin: 0; font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
+    h1 { margin: 0; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
     h2 { margin: 0; font-size: 1.15rem; font-weight: 700; }
     p { margin: 0; }
     .muted { color: var(--muted); }
     .text-xs { font-size: 12px; }
     .text-sm { font-size: 13px; }
-    .text-base { font-size: 15px; }
+    .text-base { font-size: 14px; }
     .font-semibold { font-weight: 600; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
@@ -114,41 +114,57 @@
     }
     .lang-btn.active { background: var(--primary); color: var(--primary-fg); }
 
-    .tabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-top: 10px; }
-    .lvl-btn { flex-shrink: 0; white-space: nowrap; }
+    .tabs { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding-bottom: 2px; margin-top: 8px; }
+    .lvl-btn { flex-shrink: 0; white-space: nowrap; padding: 5px 10px; }
     .lvl-btn.active { background: var(--primary); color: var(--primary-fg); border-color: transparent; }
 
-    .unlock-bar {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 8px 14px; font-size: 12px;
+    /* 2-Column Cockpit Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 330px;
+      gap: 10px;
+      align-items: start;
+    }
+    .vis-col { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .ctrl-col { display: flex; flex-direction: column; gap: 8px; position: sticky; top: 10px; min-width: 0; }
+
+    .unlock-box {
+      display: flex; flex-direction: column; gap: 4px;
+      padding: 9px 12px; font-size: 12px;
+      border-left: 3px solid var(--primary);
     }
     .unlock-badge {
+      display: inline-block; align-self: flex-start;
       background: var(--primary); color: var(--primary-fg);
-      font-weight: 700; font-size: 11px; padding: 2px 8px; border-radius: 6px; flex-shrink: 0;
+      font-weight: 700; font-size: 10.5px; padding: 1px 7px; border-radius: 5px;
     }
 
-    .hud-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-    .hud-card { padding: 8px 12px; }
-    .stab-track { width: 100%; height: 8px; border-radius: 999px; background: var(--secondary); overflow: hidden; margin-top: 6px; }
+    .hud-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+    .hud-card { padding: 6px 10px; }
+    .stab-track { width: 100%; height: 7px; border-radius: 999px; background: var(--secondary); overflow: hidden; margin-top: 5px; }
     .stab-fill { height: 100%; border-radius: 999px; transition: width 0.1s; }
 
     .vis-top { display: grid; grid-template-columns: 3fr 1fr; gap: 8px; }
     .canvas-box { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; position: relative; background: var(--canvas-bg); }
     canvas { display: block; width: 100%; touch-action: none; }
+    #pot-canvas, #mol-preview { height: 98px; }
+    #phase-canvas { height: clamp(320px, 50vh, 430px); }
 
-    .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .arsenal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin-top: 8px; }
-    .arsenal-grid button { padding: 8px 8px; text-align: center; }
+    .kick-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 6px; }
+    .kick-grid button { padding: 7px 6px; font-weight: 600; }
+
+    .arsenal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
+    .arsenal-grid button { padding: 8px 6px; text-align: center; font-weight: 600; }
 
     .divider-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
       padding-top: 8px; margin-top: 8px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted);
     }
 
     .slider-block { margin-top: 8px; }
     .slider-block input[type="range"] { width: 100%; accent-color: var(--primary); margin-top: 4px; cursor: pointer; }
 
-    .cpk-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; vertical-align: middle; margin-right: 3px; }
+    .cpk-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: middle; margin-right: 3px; }
 
     .overlay {
       position: absolute; inset: 0;
@@ -190,12 +206,13 @@
     footer a { color: var(--link); text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
 
-    @media (max-width: 720px) {
+    @media (max-width: 920px) {
+      .workspace { grid-template-columns: 1fr; }
+      .ctrl-col { position: static; }
       .hud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .hud-card.stab-card { grid-column: span 2; }
       .vis-top { grid-template-columns: 1fr; }
-      .controls-grid { grid-template-columns: 1fr; }
-      .arsenal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      #phase-canvas { height: 340px; }
       .hide-sm { display: none; }
     }
   </style>
@@ -203,7 +220,7 @@
 <body>
   <div class="container">
 
-    <!-- Header & Process Selector -->
+    <!-- Compact Header & Process Selector -->
     <header class="card">
       <div class="row">
         <div style="min-width:0">
@@ -212,10 +229,9 @@
             <h1>Phase Space Invaders</h1>
             <span id="hdr-pill" class="pill">CPK Molecular MD</span>
           </div>
-          <p id="hdr-sub" class="text-xs muted" style="margin-top:3px"></p>
+          <p id="hdr-sub" class="text-xs muted" style="margin-top:2px"></p>
         </div>
         <div class="gap-sm">
-          <!-- Language Switcher -->
           <div class="lang-group" role="group" aria-label="Language">
             <button data-lang="cs" class="lang-btn">CS</button>
             <button data-lang="en" class="lang-btn">EN</button>
@@ -229,7 +245,6 @@
         </div>
       </div>
 
-      <!-- 7 Process Tabs -->
       <div class="tabs">
         <button data-level="0" class="lvl-btn"></button>
         <button data-level="1" class="lvl-btn"></button>
@@ -241,154 +256,157 @@
       </div>
     </header>
 
-    <!-- Unlock Banner -->
-    <div class="card unlock-bar">
-      <div class="gap-sm" style="min-width:0; flex:1">
-        <span id="unlock-badge" class="unlock-badge">NEW METHOD</span>
-        <span id="unlock-text" class="truncate"></span>
-      </div>
-      <span id="unlock-hint" class="font-mono muted hide-sm" style="flex-shrink:0"></span>
-    </div>
+    <!-- Main 2-Column Cockpit: Visualization (Left) + Always-Visible Controls (Right) -->
+    <main class="workspace">
 
-    <!-- HUD Telemetry Strip -->
-    <div class="hud-grid">
-      <div class="card hud-card">
-        <div id="lbl-hud-sampled" class="text-xs muted"></div>
-        <div id="hud-sampled" class="text-base font-semibold font-mono tabular">0 / 0</div>
-      </div>
-      <div class="card hud-card">
-        <div id="lbl-hud-steps" class="text-xs muted"></div>
-        <div id="hud-steps" class="text-base font-semibold font-mono tabular">2000</div>
-      </div>
-      <div class="card hud-card">
-        <div id="lbl-hud-temp" class="text-xs muted"></div>
-        <div id="hud-temp" class="text-base font-semibold font-mono tabular">240 K</div>
-      </div>
-      <div class="card hud-card">
-        <div id="lbl-hud-state" class="text-xs muted"></div>
-        <div id="hud-state" class="text-sm font-semibold truncate">—</div>
-      </div>
-      <div class="card hud-card stab-card">
-        <div class="row text-xs muted">
-          <span id="lbl-hud-stab"></span>
-          <span id="hud-stab-pct" class="font-mono tabular">100%</span>
+      <!-- Left Column: HUD + V(q) + Phase Space -->
+      <section class="vis-col">
+        <div class="hud-grid">
+          <div class="card hud-card">
+            <div id="lbl-hud-sampled" class="text-xs muted"></div>
+            <div id="hud-sampled" class="text-base font-semibold font-mono tabular">0 / 0</div>
+          </div>
+          <div class="card hud-card">
+            <div id="lbl-hud-steps" class="text-xs muted"></div>
+            <div id="hud-steps" class="text-base font-semibold font-mono tabular">2000</div>
+          </div>
+          <div class="card hud-card">
+            <div id="lbl-hud-temp" class="text-xs muted"></div>
+            <div id="hud-temp" class="text-base font-semibold font-mono tabular">240 K</div>
+          </div>
+          <div class="card hud-card">
+            <div id="lbl-hud-state" class="text-xs muted"></div>
+            <div id="hud-state" class="text-sm font-semibold truncate">—</div>
+          </div>
+          <div class="card hud-card stab-card">
+            <div class="row text-xs muted">
+              <span id="lbl-hud-stab"></span>
+              <span id="hud-stab-pct" class="font-mono tabular">100%</span>
+            </div>
+            <div class="stab-track">
+              <div id="hud-stab-bar" class="stab-fill" style="width:100%; background:var(--success)"></div>
+            </div>
+          </div>
         </div>
-        <div class="stab-track">
-          <div id="hud-stab-bar" class="stab-fill" style="width:100%; background:var(--success)"></div>
-        </div>
-      </div>
-    </div>
 
-    <!-- Main Visualization Card -->
-    <div class="card" style="display:flex; flex-direction:column; gap:8px;">
-      <div class="row text-xs muted">
-        <span id="pot-title" class="truncate"></span>
-        <span id="toast-msg" class="font-mono font-semibold" style="color:var(--primary); flex-shrink:0"></span>
-      </div>
-      <div class="vis-top">
-        <div class="canvas-box">
-          <canvas id="pot-canvas" style="height:116px"></canvas>
-        </div>
-        <div class="canvas-box">
-          <canvas id="mol-preview" style="height:116px"></canvas>
-        </div>
-      </div>
+        <div class="card" style="display:flex; flex-direction:column; gap:7px;">
+          <div class="row text-xs muted">
+            <span id="pot-title" class="truncate"></span>
+            <span id="toast-msg" class="font-mono font-semibold" style="color:var(--primary); flex-shrink:0"></span>
+          </div>
+          <div class="vis-top">
+            <div class="canvas-box">
+              <canvas id="pot-canvas"></canvas>
+            </div>
+            <div class="canvas-box">
+              <canvas id="mol-preview"></canvas>
+            </div>
+          </div>
 
-      <div class="row text-xs muted" style="padding-top:2px">
-        <span id="phase-hint"></span>
-        <span class="font-mono hide-sm">W/S: ±Δp · P: Pause</span>
-      </div>
-      <div class="canvas-box">
-        <canvas id="phase-canvas" style="height:390px"></canvas>
-        <!-- Win / Lose / Explosion Overlay -->
-        <div id="overlay" class="overlay hidden">
-          <div class="ov-card">
-            <div id="ov-badge" class="ov-badge font-mono"></div>
-            <h2 id="ov-title"></h2>
-            <p id="ov-desc" class="text-xs muted"></p>
-            <div class="ov-stats">
-              <div class="ov-stat">
-                <div id="lbl-ov-cov" class="muted"></div>
-                <div id="ov-cov" class="font-mono font-semibold text-sm">100%</div>
+          <div class="row text-xs muted" style="padding-top:1px">
+            <span id="phase-hint"></span>
+            <span class="font-mono hide-sm">W/S: ±Δp · P: Pause</span>
+          </div>
+          <div class="canvas-box">
+            <canvas id="phase-canvas"></canvas>
+            <!-- Win / Lose / Explosion Overlay -->
+            <div id="overlay" class="overlay hidden">
+              <div class="ov-card">
+                <div id="ov-badge" class="ov-badge font-mono"></div>
+                <h2 id="ov-title"></h2>
+                <p id="ov-desc" class="text-xs muted"></p>
+                <div class="ov-stats">
+                  <div class="ov-stat">
+                    <div id="lbl-ov-cov" class="muted"></div>
+                    <div id="ov-cov" class="font-mono font-semibold text-sm">100%</div>
+                  </div>
+                  <div class="ov-stat">
+                    <div id="lbl-ov-steps" class="muted"></div>
+                    <div id="ov-steps" class="font-mono font-semibold text-sm">0</div>
+                  </div>
+                </div>
+                <div class="ov-term font-mono">
+                  <div id="ov-term-head" class="ov-term-head"></div>
+                  <div id="ov-term-quote" class="ov-term-quote"></div>
+                </div>
+                <div class="gap-sm" style="justify-content:center; padding-top:4px">
+                  <button id="ov-retry"></button>
+                  <button id="ov-next" class="btn-primary"></button>
+                </div>
               </div>
-              <div class="ov-stat">
-                <div id="lbl-ov-steps" class="muted"></div>
-                <div id="ov-steps" class="font-mono font-semibold text-sm">0</div>
-              </div>
-            </div>
-            <div class="ov-term font-mono">
-              <div id="ov-term-head" class="ov-term-head"></div>
-              <div id="ov-term-quote" class="ov-term-quote"></div>
-            </div>
-            <div class="gap-sm" style="justify-content:center; padding-top:4px">
-              <button id="ov-retry"></button>
-              <button id="ov-next" class="btn-primary"></button>
             </div>
           </div>
         </div>
-      </div>
-    </div>
+      </section>
 
-    <!-- Enhanced Sampling & MD Controls -->
-    <div class="controls-grid">
-      <!-- Action Arsenal -->
-      <div class="card">
-        <div class="row">
-          <span id="lbl-arsenal" class="text-xs font-semibold muted" style="text-transform:uppercase; letter-spacing:0.05em"></span>
-          <span id="steered-badge" class="text-xs font-mono muted"></span>
+      <!-- Right Column: Always-Visible Control Cockpit -->
+      <aside class="ctrl-col">
+        <!-- Active Method / Unlock Card -->
+        <div class="card unlock-box">
+          <div class="row">
+            <span id="unlock-badge" class="unlock-badge">NEW METHOD</span>
+            <span id="steered-badge" class="text-xs font-mono muted"></span>
+          </div>
+          <div id="unlock-text" class="font-semibold" style="margin-top:2px"></div>
+          <div id="unlock-hint" class="font-mono muted" style="font-size:11px"></div>
         </div>
-        <div class="arsenal-grid">
-          <button id="btn-hill" class="btn-primary"></button>
-          <button id="btn-mc"></button>
-          <button id="btn-remd"></button>
-          <button id="btn-walkers"></button>
-          <button id="btn-auto-meta"></button>
-          <button id="btn-clear-bias"></button>
-        </div>
-        <div class="divider-row">
-          <span id="lbl-kick"></span>
-          <div class="gap-sm">
-            <button id="btn-kick-up" class="font-mono">+Δp [W]</button>
-            <button id="btn-kick-dn" class="font-mono">-Δp [S]</button>
-            <button id="btn-pause" class="font-mono"></button>
+
+        <!-- Flight Controls & Integrator -->
+        <div class="card">
+          <div id="lbl-integrator" class="text-xs font-semibold muted" style="text-transform:uppercase; letter-spacing:0.05em"></div>
+
+          <div style="margin-top:6px">
+            <div id="lbl-kick" class="text-xs muted"></div>
+            <div class="kick-grid">
+              <button id="btn-kick-up" class="font-mono">+Δp [W]</button>
+              <button id="btn-kick-dn" class="font-mono">-Δp [S]</button>
+              <button id="btn-pause" class="font-mono"></button>
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <div class="row text-xs">
+              <label for="sl-dt" id="lbl-dt" class="muted"></label>
+              <span id="val-dt" class="font-mono tabular">1.8 fs</span>
+            </div>
+            <input id="sl-dt" type="range" min="0.5" max="4.8" step="0.1" value="1.8" />
+          </div>
+
+          <div class="slider-block">
+            <div class="row text-xs">
+              <label for="sl-temp" id="lbl-temp" class="muted"></label>
+              <span id="val-temp" class="font-mono tabular">240 K</span>
+            </div>
+            <input id="sl-temp" type="range" min="10" max="900" step="10" value="240" />
           </div>
         </div>
-      </div>
 
-      <!-- Simulation Parameters -->
-      <div class="card">
-        <div id="lbl-integrator" class="text-xs font-semibold muted" style="text-transform:uppercase; letter-spacing:0.05em"></div>
-
-        <div class="slider-block">
-          <div class="row text-xs">
-            <label for="sl-temp" id="lbl-temp" class="muted"></label>
-            <span id="val-temp" class="font-mono tabular">240 K</span>
+        <!-- Enhanced Sampling Arsenal -->
+        <div class="card">
+          <div id="lbl-arsenal" class="text-xs font-semibold muted" style="text-transform:uppercase; letter-spacing:0.05em"></div>
+          <div class="arsenal-grid">
+            <button id="btn-hill" class="btn-primary"></button>
+            <button id="btn-mc"></button>
+            <button id="btn-remd"></button>
+            <button id="btn-walkers"></button>
+            <button id="btn-auto-meta"></button>
+            <button id="btn-clear-bias"></button>
           </div>
-          <input id="sl-temp" type="range" min="10" max="900" step="10" value="240" />
-        </div>
-
-        <div class="slider-block">
-          <div class="row text-xs">
-            <label for="sl-dt" id="lbl-dt" class="muted"></label>
-            <span id="val-dt" class="font-mono tabular">1.8 fs</span>
-          </div>
-          <input id="sl-dt" type="range" min="0.5" max="4.8" step="0.1" value="1.8" />
-        </div>
-
-        <div class="divider-row">
-          <div class="gap-sm" style="gap:10px">
-            <span class="font-semibold" style="color:var(--fg)">CPK:</span>
-            <span><span class="cpk-dot" style="background:#3d444d;border:1px solid #6b7280"></span>C</span>
-            <span><span class="cpk-dot" style="background:#f1f5f9;border:1px solid #94a3b8"></span>H</span>
-            <span><span class="cpk-dot" style="background:#e03131"></span>O</span>
-            <span><span class="cpk-dot" style="background:#2f6fe4"></span>N</span>
-            <span><span class="cpk-dot" style="background:#20c997"></span>F</span>
-            <span><span class="cpk-dot" style="background:#2f9e44"></span>Cl</span>
-            <span><span class="cpk-dot" style="background:#f76707"></span>Clash</span>
+          <div class="divider-row">
+            <div class="gap-sm" style="gap:8px; font-size:11.5px">
+              <span class="font-semibold" style="color:var(--fg)">CPK:</span>
+              <span><span class="cpk-dot" style="background:#3d444d;border:1px solid #6b7280"></span>C</span>
+              <span><span class="cpk-dot" style="background:#f1f5f9;border:1px solid #94a3b8"></span>H</span>
+              <span><span class="cpk-dot" style="background:#e03131"></span>O</span>
+              <span><span class="cpk-dot" style="background:#2f6fe4"></span>N</span>
+              <span><span class="cpk-dot" style="background:#20c997"></span>F</span>
+              <span><span class="cpk-dot" style="background:#2f9e44"></span>Cl</span>
+              <span><span class="cpk-dot" style="background:#f76707"></span>Clash</span>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
+      </aside>
+    </main>
 
     <!-- Acknowledgements Footer -->
     <footer class="card">
