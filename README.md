@@ -83,7 +83,7 @@ You can also deep-link a specific process (`&level=1..55`), **Random System mode
 ## Acknowledgements
 
 - This work was supported in part by complimentary access to [Google Antigravity](https://antigravity.google/) and Gemini 4 Argon, Carbon, Neon and Hydrogen to accelerate scientific workflows.
-- Inspired by the **[Phase Space Invaders](https://phasespaceinvaders.com)** podcast.
+- Inspired by the **[Phase Space Invaders (ψ)](https://phasespaceinvaders.buzzsprout.com/)** podcast by Miłosz Wieczór.
 
 ## License
 
